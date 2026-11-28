@@ -74,9 +74,9 @@
     const stages = [
       [
         "Extract requirements",
-        "Separate required and preferred qualifications.",
-        "Job description",
-        "Validated requirements",
+        "Validate the job description and check the request limit. Reuse a cached result when available. For new input, request structured requirements from Gemini and validate them. A transient failure or malformed result permits one retry.",
+        "Job description only. The CV stays in the browser.",
+        "Required and preferred items with eligibility flags, or a typed error with recovery options",
         "src/app/api/extract/route.ts",
       ],
       [

@@ -871,3 +871,147 @@
   align-items: center;
   justify-content: center;
 }
+.extractionHelper {
+  font-size: 12px !important;
+}
+.extractionStatus {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  min-height: 24px;
+  margin: 8px 0 24px;
+}
+.extractionStatus:empty {
+  display: none;
+}
+.extractionSpinner {
+  animation: extraction-spin 1s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes extraction-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.extractionError {
+  background: #fbe6df;
+  color: #9e3828;
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 24px;
+}
+.extractionErrorHeading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.extractionErrorHeading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.extractionErrorHeading svg {
+  flex-shrink: 0;
+}
+.extractionError p {
+  margin: 12px 0 20px;
+  font-size: 14px;
+}
+.extractionErrorActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.extractionResults {
+  margin-top: 32px;
+}
+.extractionScope {
+  color: #60635e;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+.requirementGroup + .requirementGroup {
+  margin-top: 32px;
+}
+.requirementGroup > h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+.requirementGroup > h3 span {
+  color: #60635e;
+  font-size: 14px;
+}
+.requirementList {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.requirementList > li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid #e5e5e1;
+}
+.requirementList > li:last-child {
+  border-bottom: 0;
+}
+.requirementList h4 {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+.requirementList p {
+  color: #60635e;
+  font-size: 14px;
+  margin: 0 0 8px;
+  max-width: 72ch;
+}
+.requirementCategory {
+  color: #60635e;
+  font-size: 12px;
+}
+.requirementBadges {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 170px;
+}
+.eligibilityBadge {
+  color: #79551d;
+  background: #f7edda;
+}
+.extractionEmpty {
+  font-size: 14px;
+  color: #60635e;
+  padding: 12px 0;
+}
+@media (max-width: 767px) {
+  .requirementList > li {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .requirementBadges {
+    min-width: 0;
+    justify-content: flex-start;
+  }
+  .extractionErrorActions {
+    flex-direction: column;
+  }
+  .extractionErrorActions > * {
+    width: 100%;
+  }
+  .extractionError,
+  .extractionResults {
+    padding: 20px;
+  }
+  .fieldHelp.extractionHelper {
+    flex-wrap: wrap;
+  }
+  .extractionHelper {
+    font-size: 12px !important;
+  }
+}

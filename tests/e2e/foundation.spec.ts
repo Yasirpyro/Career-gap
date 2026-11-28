@@ -17,7 +17,7 @@ test("foundation input and sample report work without API calls", async ({ page 
 
   const cv = page.getByRole("textbox", { name: "Your CV" });
   const job = page.getByRole("textbox", { name: "Target Job" });
-  const check = page.getByRole("button", { name: "Check my input" });
+  const check = page.getByRole("button", { name: "Extract job requirements", exact: true });
   await expect(check).toBeDisabled();
   await cv.fill("Too short");
   await job.fill("Too short");
@@ -33,8 +33,6 @@ test("foundation input and sample report work without API calls", async ({ page 
   await expect(check).toBeEnabled();
   await expect(cv).toHaveAttribute("maxlength", "12000");
   await expect(job).toHaveAttribute("maxlength", "12000");
-  await check.click();
-  await expect(page.getByRole("status")).toContainText("Your input meets the format requirements.");
   await expect(page).toHaveURL(/\/analyze$/);
 
   await page.getByLabel("Daily learning time").selectOption("4");
@@ -43,9 +41,8 @@ test("foundation input and sample report work without API calls", async ({ page 
   expect((await job.inputValue()).length).toBeGreaterThanOrEqual(200);
   await expect(page.getByLabel("Daily learning time")).toHaveValue("2");
   await expect(check).toBeEnabled();
-  await expect(page.getByRole("status")).toHaveCount(0);
-  await check.click();
-  await page.getByRole("link", { name: "View sample report", exact: true }).click();
+  await expect(page.getByRole("status", { includeHidden: true })).toBeEmpty();
+  await page.getByRole("link", { name: "Try example report", exact: true }).click();
   await expect(page).toHaveURL(/\/report$/);
   const summary = page.getByRole("region", { name: "Readiness summary" });
   await expect(summary.getByText("49%", { exact: true })).toBeVisible();

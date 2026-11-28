@@ -1,23 +1,141 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { z } from "zod";
 import Link from "next/link";
-import { ArrowUpRight, FileText } from "lucide-react";
+import {
+  ArrowUpRight,
+  FileText,
+  LoaderCircle,
+  TriangleAlert,
+} from "lucide-react";
 import { inputSchema } from "@/lib/schemas";
+import { extractOutputSchema, routeErrorSchema } from "@/lib/schemas/routes";
 import { sample } from "./sample";
 import { Button } from "./ui/button";
 import styles from "./screens.module.css";
+
+type Extraction = z.infer<typeof extractOutputSchema>;
+type ExtractionError = z.infer<typeof routeErrorSchema>;
+type ExtractionState =
+  | { stage: "idle" | "loading" }
+  | { stage: "success"; result: Extraction }
+  | { stage: "error"; error: ExtractionError };
 
 export function InputForm() {
   const [cvText, setCvText] = useState("");
   const [jobDescription, setJobDescription] = useState("");
   const [hoursPerDay, setHours] = useState(2);
-  const [checked, setChecked] = useState(false);
+  const [extraction, setExtraction] = useState<ExtractionState>({
+    stage: "idle",
+  });
+  const request = useRef<{ id: number; controller: AbortController } | null>(
+    null,
+  );
+  const requestSequence = useRef(0);
   const valid = inputSchema.safeParse({
     cvText,
     jobDescription,
     hoursPerDay,
   }).success;
+  const loading = extraction.stage === "loading";
+
+  useEffect(
+    () => () => {
+      request.current?.controller.abort();
+      request.current = null;
+    },
+    [],
+  );
+
+  function resetExtraction() {
+    requestSequence.current += 1;
+    request.current?.controller.abort();
+    request.current = null;
+    setExtraction({ stage: "idle" });
+  }
+
+  async function extractRequirements() {
+    if (!valid || request.current) return;
+    const id = ++requestSequence.current;
+    const controller = new AbortController();
+    request.current = { id, controller };
+    setExtraction({ stage: "loading" });
+    let timedOut = false;
+    const timeout = window.setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 65000);
+    try {
+      const response = await fetch("/api/extract", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jobDescription }),
+        signal: controller.signal,
+      });
+      const body: unknown = await response.json().catch(() => null);
+      if (request.current?.id !== id) return;
+      if (!response.ok) {
+        const parsedError = routeErrorSchema.safeParse(body);
+        setExtraction({
+          stage: "error",
+          error: parsedError.success
+            ? parsedError.data
+            : {
+                code:
+                  response.status === 429
+                    ? "RATE_LIMITED"
+                    : "SERVICE_UNAVAILABLE",
+                message:
+                  response.status === 429
+                    ? "Too many requests. Wait a moment, then retry."
+                    : "We couldn’t extract requirements. Please retry or explore the sample report.",
+              },
+        });
+        return;
+      }
+      const parsed = extractOutputSchema.safeParse(body);
+      if (!parsed.success) {
+        setExtraction({
+          stage: "error",
+          error: {
+            code: "INVALID_OUTPUT",
+            message:
+              "The response did not contain valid job requirements. Please retry or explore the sample report.",
+          },
+        });
+        return;
+      }
+      setExtraction({ stage: "success", result: parsed.data });
+    } catch {
+      if (request.current?.id !== id) return;
+      setExtraction({
+        stage: "error",
+        error: timedOut
+          ? {
+              code: "TIMEOUT",
+              message:
+                "Extraction took too long. Please retry or explore the sample report.",
+            }
+          : {
+              code: "SERVICE_UNAVAILABLE",
+              message:
+                "We couldn’t connect. Check your connection, then retry. The sample report does not need Gemini.",
+            },
+      });
+    } finally {
+      window.clearTimeout(timeout);
+      if (request.current?.id === id) request.current = null;
+    }
+  }
+
+  function tryExample() {
+    resetExtraction();
+    setCvText(sample.cvText);
+    setJobDescription(sample.jobDescription);
+    setHours(sample.hoursPerDay);
+  }
+
   const fields = [
     {
       id: "cv",
@@ -36,12 +154,7 @@ export function InputForm() {
         "Paste the complete job description. Include required skills, qualifications and preferred experience.",
     },
   ];
-  function tryExample() {
-    setCvText(sample.cvText);
-    setJobDescription(sample.jobDescription);
-    setHours(sample.hoursPerDay);
-    setChecked(false);
-  }
+
   return (
     <>
       <div className={styles.sectionTop}>
@@ -59,10 +172,9 @@ export function InputForm() {
         </Button>
       </div>
       <div className={styles.notice}>
-        <strong>You’re exploring the foundation preview.</strong>
         <p>
-          Custom analysis is planned. You can check your input or explore the
-          complete sample report today.
+          Start by extracting the job’s requirements. CV evidence matching and
+          readiness scoring are not available yet.
         </p>
         <Link href="/report" className={styles.textLink}>
           Try example report <ArrowUpRight size={16} />
@@ -71,8 +183,9 @@ export function InputForm() {
       <form
         onSubmit={(event) => {
           event.preventDefault();
-          setChecked(true);
+          void extractRequirements();
         }}
+        aria-busy={loading}
       >
         <div className={styles.inputGrid}>
           {fields.map((field) => {
@@ -92,8 +205,8 @@ export function InputForm() {
                   className="text-field"
                   value={field.value}
                   onChange={(event) => {
+                    resetExtraction();
                     field.setter(event.target.value);
-                    setChecked(false);
                   }}
                   placeholder={field.placeholder}
                   maxLength={12000}
@@ -104,7 +217,7 @@ export function InputForm() {
                 />
                 <div
                   id={`${field.id}-help`}
-                  className={`${styles.fieldHelp} ${invalid ? styles.fieldError : ""}`}
+                  className={`${styles.fieldHelp} ${styles.extractionHelper} ${invalid ? styles.fieldError : ""}`}
                 >
                   <span>
                     {invalid
@@ -126,7 +239,10 @@ export function InputForm() {
               id="hours"
               className="text-field"
               value={hoursPerDay}
-              onChange={(event) => setHours(Number(event.target.value))}
+              onChange={(event) => {
+                resetExtraction();
+                setHours(Number(event.target.value));
+              }}
             >
               {[1, 2, 3, 4].map((hours) => (
                 <option key={hours} value={hours}>
@@ -136,26 +252,129 @@ export function InputForm() {
             </select>
           </label>
           <div className={styles.submitArea}>
-            <p className="muted-copy">
-              Both text fields need at least 200 characters.
-            </p>
-            <Button disabled={!valid} type="submit">
-              Check my input <ArrowUpRight size={17} />
+            {!valid && (
+              <p className={`muted-copy ${styles.extractionHelper}`}>
+                Both text fields need at least 200 characters.
+              </p>
+            )}
+            <Button disabled={!valid || loading} type="submit">
+              {loading
+                ? "Extracting job requirements"
+                : "Extract job requirements"}
+              {!loading && <ArrowUpRight size={17} />}
             </Button>
           </div>
         </div>
-        {checked && (
-          <p role="status" className={styles.notice}>
-            Your input meets the format requirements. Custom analysis will be
-            available in a later sprint.{" "}
-            <Link href="/report">View sample report</Link>.
-          </p>
-        )}
       </form>
-      <p className={styles.privacy}>
-        This preview sends nothing to Gemini and saves no CV text. Planned
-        analysis sends your CV and job description to Gemini. Reports will stay
-        in this browser.
+      <div role="status" aria-live="polite" className={styles.extractionStatus}>
+        {loading && (
+          <>
+            <LoaderCircle
+              size={16}
+              className={styles.extractionSpinner}
+              aria-hidden="true"
+            />
+            Extracting job requirements
+          </>
+        )}
+        {extraction.stage === "success" &&
+          `${extraction.result.requirements.length} job requirements extracted.`}
+      </div>
+      {extraction.stage === "error" && (
+        <div role="alert" className={styles.extractionError}>
+          <div className={styles.extractionErrorHeading}>
+            <TriangleAlert size={20} aria-hidden="true" />
+            <h2>Requirements couldn’t be extracted</h2>
+          </div>
+          <p>{extraction.error.message}</p>
+          <div className={styles.extractionErrorActions}>
+            <Button
+              onClick={() => void extractRequirements()}
+              disabled={!valid}
+            >
+              Retry
+            </Button>
+            <Button variant="secondary" asChild>
+              <Link href="/report">
+                View sample report <ArrowUpRight size={16} />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      )}
+      {extraction.stage === "success" && (
+        <section
+          className={`surface ${styles.extractionResults}`}
+          aria-labelledby="requirements-title"
+        >
+          <div className={styles.sectionTop}>
+            <div>
+              <h2 id="requirements-title">Job requirements</h2>
+              <p className="muted-copy">
+                {extraction.result.jobTitle || "Target job"}
+                {extraction.result.company
+                  ? ` · ${extraction.result.company}`
+                  : ""}
+              </p>
+            </div>
+            <span className="muted-copy">
+              {extraction.result.requirements.length} requirements
+            </span>
+          </div>
+          <p className={styles.extractionScope}>
+            These are job requirements only. They do not assess your CV or
+            eligibility.
+          </p>
+          {(["required", "preferred"] as const).map((importance) => {
+            const requirements = extraction.result.requirements.filter(
+              (requirement) => requirement.importance === importance,
+            );
+            const label = importance === "required" ? "Required" : "Preferred";
+            return (
+              <div key={importance} className={styles.requirementGroup}>
+                <h3>
+                  {label} <span>({requirements.length})</span>
+                </h3>
+                {requirements.length === 0 ? (
+                  <p className={styles.extractionEmpty}>
+                    No {importance} requirements were identified in this job
+                    description.
+                  </p>
+                ) : (
+                  <ul className={styles.requirementList}>
+                    {requirements.map((requirement) => (
+                      <li key={requirement.id}>
+                        <div>
+                          <h4>{requirement.name}</h4>
+                          <p>{requirement.description}</p>
+                          <span className={styles.requirementCategory}>
+                            {requirement.category}
+                          </span>
+                        </div>
+                        <div className={styles.requirementBadges}>
+                          <span className="status-badge status-unknown">
+                            {label}
+                          </span>
+                          {requirement.mandatory && (
+                            <span
+                              className={`status-badge ${styles.eligibilityBadge}`}
+                            >
+                              Eligibility
+                            </span>
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            );
+          })}
+        </section>
+      )}
+      <p className={`${styles.privacy} ${styles.extractionHelper}`}>
+        Extraction sends only your job description to Gemini. Your CV stays in
+        this browser and is not sent during this step. Nothing is saved here.
       </p>
     </>
   );

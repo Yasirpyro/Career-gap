@@ -177,3 +177,71 @@ Source also confirms the hero heading no longer has a restrictive maximum width.
 Final acceptance: ship the Sprint 0 visual foundation.
 This verdict covers reference fidelity and the two corrected findings.
 Later-sprint functionality and the recorded small-text recommendation remain outside this acceptance.
+
+## Sprint 1 extraction states
+
+Mode: Operate. References remain both supplied images and the approved input captures.
+Preserve the current shell, two input panels, typography, spacing, and pill controls.
+Replace the foundation notice with a concise explanation of extraction scope.
+The primary action reads Extract job requirements. Its pending label reads Extracting job requirements.
+
+### Processing
+
+Place one inline status region below the form actions.
+Use a 16px Lucide spinner and 14px text. Set `role=status` and `aria-live=polite`.
+Show only Extracting job requirements during this sprint.
+Do not show percentages, countdowns, matching, scoring, or roadmap stages that have not run.
+Prevent duplicate submission. Respect reduced motion and retain a readable static pending label.
+
+### Successful extraction
+
+Append one white result panel below the form. Use 24px padding and a 16px radius.
+Title it Job requirements. Show the total count as ordinary supporting text.
+Group results under Required and Preferred headings. Hide an empty group or state that none were found.
+Use ruled rows rather than nested cards.
+Each row shows the requirement name, description, category, importance, and eligibility flag.
+Use 16px medium names, 14px descriptions, and 12px metadata.
+Use explicit Required, Preferred, and Eligibility text in compact badges.
+Explain eligibility as a qualification to check. Do not imply the user meets it.
+Do not show a readiness score before CV matching.
+Keep entered text available for review and a new extraction.
+Announce successful completion through the same live region.
+
+### Errors
+
+Show a full tinted panel below the form actions: background `#fbe6df`, text `#9e3828`.
+Use a clear error title, specific recovery text, Retry, and View sample report.
+Actions retain 44px minimum height. Do not clear pasted input.
+Field errors stay beside their fields. Connect them through `aria-describedby`.
+Missing requirements must produce an error, never a zero score or blank result panel.
+Rate-limit copy must explain that the user can retry later. Do not invent a wait time.
+Timeout and service errors must preserve the same recovery controls.
+
+### Mobile and privacy
+
+At 360px, preserve 20px page gutters and stack action buttons and result metadata.
+Helper text must be at least 12px for these new states.
+Long requirement names must wrap without pushing badges outside the viewport.
+During extraction, only job text goes to Gemini. CV text stays in the browser until matching exists.
+Privacy copy must describe the implemented behavior.
+
+Review pending: extraction processing, successful results, and error captures at 360px and 1280px.
+
+### Sprint 1 visual review — 2026-11-29
+
+Reviewed all six production captures from the simulated upstream-provider scenarios.
+
+| Captures | Assessment |
+|---|---|
+| `extraction-loading-360.png`, `extraction-loading-1280.png` | Actual stage name, inline spinner, disabled submission, retained input, and accurate privacy copy are visible. |
+| `extraction-requirements-360.png`, `extraction-requirements-1280.png` | White result panel, grouped ruled rows, counts, category labels, and eligibility badges match the specification. |
+| `extraction-error-360.png`, `extraction-error-1280.png` | Tinted full panel, specific recovery text, Retry, and sample fallback remain clear. Mobile actions stack correctly. |
+
+All states preserve the reference canvas, type, navigation, white panels, and pill controls.
+No visible horizontal clipping appears at either width.
+Results correctly avoid scores and explain that extraction does not assess the CV or eligibility.
+
+Final refreshed captures resolve the helper-copy finding at both widths in all three states.
+Valid populated fields no longer show the minimum-length warning. Neutral field limits remain visible.
+Verdict: ship the Sprint 1 extraction UI. Layout and reviewed state copy are accepted.
+These screenshots use a simulated provider. This review does not validate real Gemini responses.

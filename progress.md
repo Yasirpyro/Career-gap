@@ -5,7 +5,7 @@
 | Sprint | State | Done date |
 |---|---|---|
 | S0 Contract and foundation | done | 2026-11-29 |
-| S1 Extraction | todo | |
+| S1 Extraction | active | |
 | S2 Evidence matching | todo | |
 | S3 Engine | todo | |
 | S4 Roadmap | todo | |
@@ -68,3 +68,58 @@
 - Sprint 0 passed the local build, contract tests, and browser checks.
 - The project owner deferred Vercel deployment until the complete product passes end-to-end testing on localhost.
 - The next sprint covers requirement extraction.
+
+### 2026-11-29 02:48 | S1 | designer-agent | done
+
+- Task: Define loading, requirement lists, and recoverable errors for extraction.
+- Milestone: The frontend has the approved layouts and privacy copy requirements.
+- Files: docs/design/design.md.
+- Next: Review the implemented states at both target widths.
+
+### 2026-11-29 02:50 | S1 | backend-agent | done
+
+- Task: Implement the extraction route and Gemini client.
+- Milestone: The route validates requirements, handles errors, and shares duplicate requests.
+- Files: `src/app/api/extract/route.ts`, `src/lib/ai/`.
+- Checks: Typecheck, lint, and route tests passed.
+
+### 2026-11-29 02:50 | S1 | frontend-agent | done
+
+- Task: Connect the input form to extraction.
+- Milestone: The page submits only the job description and groups validated results.
+- Files: `src/components/input-form.tsx`, `src/components/screens.module.css`.
+- Checks: Typecheck, lint, and contract tests passed.
+
+### 2026-11-29 02:51 | S1 | designer-agent | done
+
+- Task: Review loading, results, and recoverable errors.
+- Milestone: Both screen widths passed layout review. One hint needed a copy correction.
+- Files: `docs/design/design.md`.
+
+### 2026-11-29 02:52 | S1 | frontend-agent | done
+
+- Task: Hide the minimum-length hint once both inputs are valid.
+- Milestone: Valid input clears the hint.
+- Files: `src/components/input-form.tsx`.
+- Checks: Typecheck, lint, and contract tests passed.
+
+### 2026-11-29 02:54 | S1 | designer-agent | done
+
+- Task: Verify the corrected production screenshots.
+- Milestone: Final screenshots passed at 360 and 1280 pixels.
+- Files: `docs/design/design.md`, `docs/design/screenshots/extraction-*.png`.
+- Checks: Loading, success, and error states passed visual review with a simulated provider.
+
+### 2026-11-29 02:55 | S1 | qa-agent | done
+
+- Task: Verify the extraction and offline sample flows at both widths.
+- Milestone: Eight browser tests passed against the local production server.
+- Files: `tests/e2e/`, `tests/fixtures/extraction.ts`.
+- Checks: Request privacy, loading, grouping, retry, edited inputs, and sample navigation passed.
+
+### 2026-11-29 02:55 | S1 | orchestrator | active
+
+- Task: Verify the production build and extraction pipeline on localhost.
+- Milestone: The browser and real extraction route handled success and provider failure with a simulated upstream provider.
+- Checks: Production build, typecheck, lint, 18 contract and unit tests, and eight browser tests passed.
+- Next: Run a live Gemini extraction after configuring `GEMINI_API_KEY` in the local environment.
