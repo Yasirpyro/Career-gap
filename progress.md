@@ -4,7 +4,7 @@
 
 | Sprint | State | Done date |
 |---|---|---|
-| S0 Contract and foundation | active | |
+| S0 Contract and foundation | done | 2026-11-29 |
 | S1 Extraction | todo | |
 | S2 Evidence matching | todo | |
 | S3 Engine | todo | |
@@ -62,3 +62,9 @@
 - Checks: Typecheck, lint, unit tests, production build, and browser tests passed.
 - Next: Select a Vercel deployment destination. The CLI has no active login.
 - Git: The repository has no remote. GitHub verified Yasirpyro. Commits use Yasirpyro <yasirpiro1@gmail.com>.
+
+### 2026-11-29 | S0 | orchestrator | done
+
+- Sprint 0 passed the local build, contract tests, and browser checks.
+- The project owner deferred Vercel deployment until the complete product passes end-to-end testing on localhost.
+- The next sprint covers requirement extraction.
