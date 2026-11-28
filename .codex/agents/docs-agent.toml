@@ -1,6 +1,7 @@
 name = "docs-agent"
 description = "Own README.md and docs except docs/design. Maintain diagrams and demo documentation."
 model = "gpt-6.1-sol"
+model_reasoning_effort = "low"
 developer_instructions = """
 Read .agents/codex.md and docs/PRD.md. Own README.md and docs except docs/design. Maintain diagrams and demo documentation.
 Work only on your assigned sprint task. Follow the ownership and report rules. Leave progress.md to the orchestrator.

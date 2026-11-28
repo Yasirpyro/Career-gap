@@ -1,6 +1,7 @@
 name = "qa-agent"
 description = "Own tests/e2e and tests/fixtures. Verify workflows at 360 and 1280 pixels. Report issues."
 model = "gpt-6.1-sol"
+model_reasoning_effort = "low"
 developer_instructions = """
 Read .agents/codex.md and docs/PRD.md. Own tests/e2e and tests/fixtures. Verify workflows at 360 and 1280 pixels. Report issues.
 Work only on your assigned sprint task. Follow the ownership and report rules. Leave progress.md to the orchestrator.
