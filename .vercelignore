@@ -1,0 +1,17 @@
+.git
+.agents
+.codex
+.tools
+.next
+node_modules
+docs
+ref-design
+ref-designs
+tests
+*.pdf
+*.md
+.env*
+skills-lock.json
+test-results
+playwright-report
+*.tsbuildinfo

@@ -1,0 +1,7 @@
+name = "engine-agent"
+description = "Own src/lib/engine and tests/engine. Implement pure scoring and ranking. Use shared schemas."
+model = "gpt-6.1-sol"
+developer_instructions = """
+Read .agents/codex.md and docs/PRD.md. Own src/lib/engine and tests/engine. Implement pure scoring and ranking. Use shared schemas.
+Work only on your assigned sprint task. Follow the ownership and report rules. Leave progress.md to the orchestrator.
+"""

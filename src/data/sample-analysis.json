@@ -1,0 +1,336 @@
+{
+  "id": "sample-frontend-intern",
+  "createdAt": "2026-11-29T00:00:00Z",
+  "jobTitle": "Frontend Engineering Intern",
+  "company": "Sample Studio",
+  "hoursPerDay": 2,
+  "cvText": "Built a semantic HTML directory for our campus society. Used CSS Grid to adapt event cards to phone and desktop screens. Completed introductory JavaScript coursework. BS Computer Science, Lahore, 2026. Maintained event listings with the volunteer outreach team and documented the layout for future contributors.",
+  "jobDescription": "Sample Studio seeks a frontend intern with a relevant degree. Candidates must demonstrate semantic HTML, responsive CSS, JavaScript and collaboration using Git. We prefer accessibility testing experience. Familiarity with React is a plus.",
+  "requirements": [
+    {
+      "id": "html",
+      "name": "Semantic HTML",
+      "importance": "required",
+      "description": "Demonstrate Semantic HTML for the frontend internship.",
+      "mandatory": false,
+      "category": "technical skills"
+    },
+    {
+      "id": "css",
+      "name": "Responsive CSS",
+      "importance": "required",
+      "description": "Demonstrate Responsive CSS for the frontend internship.",
+      "mandatory": false,
+      "category": "technical skills"
+    },
+    {
+      "id": "js",
+      "name": "JavaScript",
+      "importance": "required",
+      "description": "Demonstrate JavaScript for the frontend internship.",
+      "mandatory": false,
+      "category": "technical skills"
+    },
+    {
+      "id": "git",
+      "name": "Git collaboration",
+      "importance": "required",
+      "description": "Demonstrate Git collaboration for the frontend internship.",
+      "mandatory": false,
+      "category": "tools and technologies"
+    },
+    {
+      "id": "degree",
+      "name": "Relevant degree",
+      "importance": "required",
+      "description": "Demonstrate Relevant degree for the frontend internship.",
+      "mandatory": true,
+      "category": "education"
+    },
+    {
+      "id": "a11y",
+      "name": "Accessibility testing",
+      "importance": "preferred",
+      "description": "Demonstrate Accessibility testing for the frontend internship.",
+      "mandatory": false,
+      "category": "technical skills"
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "importance": "preferred",
+      "description": "Demonstrate React for the frontend internship.",
+      "mandatory": false,
+      "category": "technical skills"
+    }
+  ],
+  "matches": [
+    {
+      "requirementId": "html",
+      "status": "matched",
+      "source": "cv",
+      "evidence": "Built a semantic HTML directory for our campus society.",
+      "evidenceRejected": false,
+      "explanation": "The CV provides direct evidence.",
+      "confidence": 0.95
+    },
+    {
+      "requirementId": "css",
+      "status": "matched",
+      "source": "cv",
+      "evidence": "Used CSS Grid to adapt event cards to phone and desktop screens.",
+      "evidenceRejected": false,
+      "explanation": "The CV provides direct evidence.",
+      "confidence": 0.95
+    },
+    {
+      "requirementId": "js",
+      "status": "weak",
+      "source": "cv",
+      "evidence": "Completed introductory JavaScript coursework.",
+      "evidenceRejected": false,
+      "explanation": "Coursework shows familiarity. A project would show practical experience.",
+      "confidence": 0.95
+    },
+    {
+      "requirementId": "git",
+      "status": "missing",
+      "source": "cv",
+      "evidence": null,
+      "evidenceRejected": false,
+      "explanation": "The CV contains no supporting evidence for Git collaboration.",
+      "confidence": 0.95
+    },
+    {
+      "requirementId": "degree",
+      "status": "matched",
+      "source": "cv",
+      "evidence": "BS Computer Science, Lahore, 2026.",
+      "evidenceRejected": false,
+      "explanation": "The CV provides direct evidence.",
+      "confidence": 0.95
+    },
+    {
+      "requirementId": "a11y",
+      "status": "missing",
+      "source": "cv",
+      "evidence": null,
+      "evidenceRejected": false,
+      "explanation": "The CV contains no supporting evidence for Accessibility testing.",
+      "confidence": 0.95
+    },
+    {
+      "requirementId": "react",
+      "status": "unknown",
+      "source": "cv",
+      "evidence": null,
+      "evidenceRejected": false,
+      "explanation": "The CV describes an interface project without naming its framework.",
+      "confidence": 0.4
+    }
+  ],
+  "coverage": {
+    "total": 7,
+    "unknown": 1
+  },
+  "requiredScore": 70,
+  "preferredScore": 0,
+  "readinessScore": 49,
+  "recommendation": {
+    "type": "Apply While Learning",
+    "reasons": [
+      "The CV supports HTML, CSS and the degree requirement.",
+      "A Git collaboration example would strengthen the application."
+    ]
+  },
+  "gaps": [
+    {
+      "requirementId": "git",
+      "priority": 3.6,
+      "estimatedHours": 6,
+      "provableByProject": true
+    },
+    {
+      "requirementId": "js",
+      "priority": 1.8,
+      "estimatedHours": 8,
+      "provableByProject": true
+    },
+    {
+      "requirementId": "a11y",
+      "priority": 1.2,
+      "estimatedHours": 5,
+      "provableByProject": true
+    }
+  ],
+  "roadmap": [
+    {
+      "day": 1,
+      "title": "Create a project repository",
+      "objective": "Repository with README",
+      "activity": "Commit the campus directory and write setup instructions.",
+      "deliverable": "Repository with README",
+      "durationMinutes": 60,
+      "resourceIds": [
+        "git"
+      ],
+      "completed": false
+    },
+    {
+      "day": 2,
+      "title": "Plan a small change",
+      "objective": "Feature issue",
+      "activity": "Open an issue describing a searchable event list.",
+      "deliverable": "Feature issue",
+      "durationMinutes": 60,
+      "resourceIds": [
+        "git"
+      ],
+      "completed": false
+    },
+    {
+      "day": 3,
+      "title": "Work on a branch",
+      "objective": "Feature branch",
+      "activity": "Link a feature branch and commit a layout change.",
+      "deliverable": "Feature branch",
+      "durationMinutes": 60,
+      "resourceIds": [
+        "git"
+      ],
+      "completed": false
+    },
+    {
+      "day": 4,
+      "title": "Document a review",
+      "objective": "Reviewed pull request",
+      "activity": "Open a pull request and record review feedback.",
+      "deliverable": "Reviewed pull request",
+      "durationMinutes": 60,
+      "resourceIds": [
+        "git"
+      ],
+      "completed": false
+    },
+    {
+      "day": 5,
+      "title": "Design the filter",
+      "objective": "Search examples",
+      "activity": "Define event objects and list three search cases.",
+      "deliverable": "Search examples",
+      "durationMinutes": 60,
+      "resourceIds": [
+        "js"
+      ],
+      "completed": false
+    },
+    {
+      "day": 6,
+      "title": "Render event data",
+      "objective": "Rendered event list",
+      "activity": "Generate cards from the event array.",
+      "deliverable": "Rendered event list",
+      "durationMinutes": 60,
+      "resourceIds": [
+        "js"
+      ],
+      "completed": false
+    },
+    {
+      "day": 7,
+      "title": "Add search",
+      "objective": "Working search field",
+      "activity": "Filter the list as the visitor types.",
+      "deliverable": "Working search field",
+      "durationMinutes": 60,
+      "resourceIds": [
+        "js"
+      ],
+      "completed": false
+    },
+    {
+      "day": 8,
+      "title": "Handle empty results",
+      "objective": "Empty state",
+      "activity": "Show a helpful message for unmatched searches.",
+      "deliverable": "Empty state",
+      "durationMinutes": 60,
+      "resourceIds": [
+        "js"
+      ],
+      "completed": false
+    },
+    {
+      "day": 9,
+      "title": "Test the filter",
+      "objective": "JavaScript demo",
+      "activity": "Run the search cases and publish a short demo.",
+      "deliverable": "JavaScript demo",
+      "durationMinutes": 60,
+      "resourceIds": [
+        "js"
+      ],
+      "completed": false
+    },
+    {
+      "day": 10,
+      "title": "Audit keyboard access",
+      "objective": "Keyboard audit",
+      "activity": "Traverse the page with the keyboard and record issues.",
+      "deliverable": "Keyboard audit",
+      "durationMinutes": 60,
+      "resourceIds": [
+        "a11y"
+      ],
+      "completed": false
+    },
+    {
+      "day": 11,
+      "title": "Improve labels",
+      "objective": "Accessible search form",
+      "activity": "Label the search input and describe search results.",
+      "deliverable": "Accessible search form",
+      "durationMinutes": 60,
+      "resourceIds": [
+        "a11y"
+      ],
+      "completed": false
+    },
+    {
+      "day": 12,
+      "title": "Check focus",
+      "objective": "Before-and-after audit",
+      "activity": "Fix focus visibility and repeat the keyboard audit.",
+      "deliverable": "Before-and-after audit",
+      "durationMinutes": 60,
+      "resourceIds": [
+        "a11y"
+      ],
+      "completed": false
+    },
+    {
+      "day": 13,
+      "title": "Publish the work",
+      "objective": "Portfolio case study",
+      "activity": "Link the review, demo and accessibility audit in the repository.",
+      "deliverable": "Portfolio case study",
+      "durationMinutes": 60,
+      "resourceIds": [
+        "git"
+      ],
+      "completed": false
+    },
+    {
+      "day": 14,
+      "title": "Update your CV",
+      "objective": "Updated CV",
+      "activity": "Write evidence-based project bullets and link each deliverable.",
+      "deliverable": "Updated CV",
+      "durationMinutes": 60,
+      "resourceIds": [
+        "git"
+      ],
+      "completed": false
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "git",
+    "title": "Git Handbook",
+    "url": "https://guides.github.com/introduction/git-handbook/",
+    "skillTags": [
+      "git"
+    ],
+    "level": "beginner"
+  },
+  {
+    "id": "js",
+    "title": "JavaScript Guide",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+    "skillTags": [
+      "js"
+    ],
+    "level": "beginner"
+  },
+  {
+    "id": "a11y",
+    "title": "Accessibility tutorials",
+    "url": "https://www.w3.org/WAI/tutorials/",
+    "skillTags": [
+      "a11y"
+    ],
+    "level": "beginner"
+  }
+]

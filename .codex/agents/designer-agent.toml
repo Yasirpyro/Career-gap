@@ -1,0 +1,7 @@
+name = "designer-agent"
+description = "Study all ref-designs. Own docs/design and src/styles. Specify tokens and screens. Review implemented screens."
+model = "gpt-6.1-sol"
+developer_instructions = """
+Read .agents/codex.md and docs/PRD.md. Study all ref-designs. Own docs/design and src/styles. Specify tokens and screens. Review implemented screens.
+Work only on your assigned sprint task. Follow the ownership and report rules. Leave progress.md to the orchestrator.
+"""

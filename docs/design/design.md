@@ -1,0 +1,129 @@
+# CareerGap design specification
+
+## Visual authority
+
+Both supplied references define this system.
+
+- `ref-designs/original-3b5017d442eb4884fc29f86aa32763d9.jpg` defines desktop spacing, typography, navigation, and cards.
+- `ref-designs/Screenshot 2026-11-29 005602.png` defines the complete dashboard composition and score rings.
+
+Preserve the reference composition. Replace all source brands, claims, and recruitment content with CareerGap content.
+The photographed tablet and hands are presentation context. Do not reproduce them inside the application.
+
+## Direction contract
+
+THESIS: CareerGap shows the evidence behind career readiness in the reference's spacious, light dashboard.
+OWN-WORLD: Pale gray canvas, near-black lettering, white cards, vermilion controls, thin rules, and rounded navigation.
+STORY: Read the promise, supply two documents, then inspect evidence and improvement steps.
+FIRST VIEWPORT: Navigation sits above a left promise and right readiness visualization. Sample evidence appears below.
+FORM: seed: none (pinned). User instruction: "Copy the layout, spacing, type scale, colors, component style, and interaction exactly."
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+The project requires this specification at `docs/design/design.md`. Do not create a competing root specification.
+The Impeccable launcher failed because its engine cache was unavailable. Apply manual reference measurement and visual review.
+
+## Tokens
+
+| Role | Value |
+|---|---|
+| Canvas | `#ededeb` |
+| Card | `#ffffff` |
+| Secondary surface | `#e5e5e1` |
+| Text | `#171817` |
+| Secondary text | `#60635e` |
+| Rule | `#d2d4ce` |
+| Accent | `#ed4c2e` |
+| Accessible accent text/button | `#bd331c` |
+| Accent tint | `#fbe6df` |
+| Matched | `#376447` on `#eaf1e9` |
+| Weak | `#79551d` on `#f7edda` |
+| Missing | `#9e3828` on `#fbe6df` |
+| Unknown | `#60635e` on `#eeeeeb` |
+
+Accent is the single brand color. Status colors communicate evidence, never decoration.
+Use the darker accent for normal text and white button text. Vermilion remains suitable for chart strokes.
+
+Use a locally served geometric sans if available. Prefer the supplied application font over external font requests.
+Avenir Next, Century Gothic, and the system sans stack provide resilient fallbacks.
+Hero: 64px desktop, 44px mobile, weight 400, line-height 1.02, tracking -0.04em.
+Page heading: 42px desktop, 34px mobile. Section heading: 25px. Body: 15px, line-height 1.6.
+Small metadata: 12px. Table text: 14px. Score: 56px. Numerals use tabular figures.
+
+Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 80px.
+Cards use 16px radii. Large report summaries use 20px. Small fields use 12px.
+Navigation and compact controls use full pills. Cards use a border or a shadow, never both.
+Default cards have no shadow. A floating control may use `0 8px 24px #1718170d`.
+
+## Grid and shell
+
+At 1280px, use a centered 1200px shell with 40px side gutters.
+Use a 52px left rail, 32px rail gap, and the remaining width for content.
+Header height is 88px. Keep brand left and centered pill navigation within the content area.
+Active navigation uses a slightly darker gray pill. A white action pill sits at the far right.
+Use Lucide icons, 18px, stroke width 1.7. Rail controls need accessible labels.
+The main canvas remains gray. White surfaces must represent data or editable input.
+
+Below 768px, hide the rail. Use 20px gutters and a compact header.
+Keep navigation visible as short text controls. Stack all major columns.
+At 360px, primary actions span the content width. No horizontal page scrolling is allowed.
+Evidence can become stacked rows. Retain labels, evidence, and correction controls.
+
+## Components
+
+Buttons: 44px minimum height, 18px horizontal padding, pill radius, 14px medium text.
+Primary buttons use accessible dark vermilion. Secondary buttons use white or transparent surfaces.
+Links need visible hover feedback. Keyboard focus uses a 2px dark-accent outline with 3px offset.
+Fields: white surface, 1px rule, 12px radius, 16px padding, 15px text.
+Textareas have a 320px desktop minimum height and 240px mobile minimum height.
+Place labels above fields. Put counts and guidance below each field.
+Validation text names the issue and remedy. Never communicate errors through color alone.
+
+Cards: 24px padding, 16px radius, white background. Separate internal rows through spacing or thin rules.
+Status badges: 12px text, 6px vertical and 10px horizontal padding, pill radius, explicit status text.
+Score rings: thin tracks, clear percentage, and a written score label. Use real sample data only.
+Evidence quotations: readable body text on a subtle gray surface. Do not imply missing evidence exists.
+Tables: generous 16px vertical cells, muted header, thin separators, aligned status and action columns.
+Roadmap: full-width ruled rows with day, task, duration, deliverable, resources, and a labeled checkbox.
+
+## Landing — Persuade
+
+Reference: `original-3b5017d442eb4884fc29f86aa32763d9.jpg`.
+Use a 52/48 hero split with a 48px gap. Begin content roughly 60px below navigation.
+Left: large two-line promise, short supporting paragraph, primary Start action, secondary Try example action.
+Right: evidence-readiness graphic drawn from the sample report. Label it as a sample.
+The reference's arcs can become a genuine score visualization. Never invent market statistics or testimonials.
+Below: three compact sequential steps on the gray canvas, followed by a white sample-report preview.
+Keep the page limited to the promise, three steps, and sample preview.
+
+## Input — Operate
+
+References: both files. Inherit navigation, white panels, spacing, and large lightweight headings.
+Use heading and brief instruction, then two equal input panels with a 24px gutter.
+Name panels Your CV and Target Job. Each needs a persistent label and character counter.
+Put Try example near the heading. Put hours per day and Analyze My Fit below the panels.
+Show privacy text beside the submission area: CV and job text go to Gemini. Reports stay in this browser.
+Disable analysis until both fields contain 200–12,000 characters. Explain limits before submission.
+Processing shows the four actual stage names. Avoid invented percentages and countdowns.
+Errors offer retry and View sample report. Empty states explain the next action.
+
+## Sample report — Operate
+
+Reference: `Screenshot 2026-11-29 005602.png` for rings and horizontal cards.
+Top: report title and sample label, export action, then readiness summary and recommendation.
+Show score, required score, preferred score, status counts, and coverage together.
+Use the exact coverage sentence: Based on N of M requirements. K unknown.
+State: This is an evidence-readiness estimate, not an ATS score or hiring probability.
+Put mandatory eligibility warnings directly below the summary. Use a full tinted panel.
+Next: full-width evidence table, including all four statuses and source labels.
+Self-reported corrections must carry the visible self-reported badge.
+Then show ranked gaps, the 14-day roadmap, and free resources.
+Place Delete saved reports with report management actions. Never hide this control in a menu.
+Print removes navigation and buttons. Preserve scores, coverage, warnings, evidence, and roadmap.
+
+## Interaction and review
+
+Use 160ms color and border transitions. Avoid entrance effects on task screens.
+Honor reduced motion. Maintain visible keyboard focus and 44px action targets.
+Review landing, input, and report at 1280px and 360px after implementation.
+Compare shell, hero proportions, type weight, card radius, and spacing with both reference files.
+Record differences and remaining issues in the review report.
