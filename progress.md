@@ -5,7 +5,7 @@
 | Sprint | State | Done date |
 |---|---|---|
 | S0 Contract and foundation | done | 2026-11-29 |
-| S1 Extraction | active | |
+| S1 Extraction | done | 2026-11-29 |
 | S2 Evidence matching | todo | |
 | S3 Engine | todo | |
 | S4 Roadmap | todo | |
@@ -123,3 +123,9 @@
 - Milestone: The browser and real extraction route handled success and provider failure with a simulated upstream provider.
 - Checks: Production build, typecheck, lint, 18 contract and unit tests, and eight browser tests passed.
 - Next: Run a live Gemini extraction after configuring `GEMINI_API_KEY` in the local environment.
+
+### 2026-11-29 | S1 | orchestrator | done
+
+- Live check: The local production route sent the sample job description to Gemini.
+- Result: HTTP 200 with seven validated requirements.
+- Next: Sprint 2 covers evidence matching.
