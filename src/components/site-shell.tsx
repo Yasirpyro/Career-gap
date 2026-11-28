@@ -1,0 +1,79 @@
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  ChartNoAxesCombined,
+  FileText,
+  House,
+  MoveUpRight,
+} from "lucide-react";
+import styles from "./screens.module.css";
+
+export function SiteShell({
+  children,
+  active,
+}: {
+  children: React.ReactNode;
+  active: "home" | "analyze" | "report";
+}) {
+  const links = [
+    { href: "/", label: "Overview", key: "home", icon: House },
+    { href: "/analyze", label: "Your fit", key: "analyze", icon: FileText },
+    {
+      href: "/report",
+      label: "Sample report",
+      key: "report",
+      icon: ChartNoAxesCombined,
+    },
+  ];
+  return (
+    <div className={`page-shell ${styles.shell}`}>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <header className={styles.header}>
+        <Link href="/" className={styles.brand} aria-label="CareerGap home">
+          <span className={styles.brandMark}>
+            <MoveUpRight size={23} />
+          </span>
+          <span>
+            CareerGap<span className={styles.brandDot}>.</span>
+          </span>
+        </Link>
+        <nav aria-label="Main navigation" className={styles.navigation}>
+          {links.map((link) => (
+            <Link
+              key={link.key}
+              href={link.href}
+              aria-current={active === link.key ? "page" : undefined}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+        <Link
+          href="/analyze"
+          className={`pill-button pill-secondary ${styles.headerAction}`}
+        >
+          Get started <ArrowUpRight size={16} />
+        </Link>
+      </header>
+      <div className={styles.body}>
+        <aside className={styles.rail} aria-label="Quick navigation">
+          {links.map((link) => (
+            <Link
+              key={link.key}
+              href={link.href}
+              aria-label={link.label}
+              aria-current={active === link.key ? "page" : undefined}
+            >
+              <link.icon size={19} strokeWidth={1.7} />
+            </Link>
+          ))}
+        </aside>
+        <main id="main" className={styles.main}>
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}

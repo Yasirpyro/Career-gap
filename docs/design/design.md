@@ -127,3 +127,53 @@ Honor reduced motion. Maintain visible keyboard focus and 44px action targets.
 Review landing, input, and report at 1280px and 360px after implementation.
 Compare shell, hero proportions, type weight, card radius, and spacing with both reference files.
 Record differences and remaining issues in the review report.
+
+## Sprint 0 visual review — 2026-11-29
+
+Reviewed all six screenshots independently at their native capture widths.
+Compared each screen with both reference files and this specification.
+
+| Capture | Finding |
+|---|---|
+| `screenshots/landing-1280.png` | Canvas, navigation, rail, geometric lettering, arcs, and card row preserve the reference style. |
+| `screenshots/landing-360.png` | Clean stacking. Actions fit the viewport. Labels and arc annotations remain visible. |
+| `screenshots/input-1280.png` | Balanced input panels, generous spacing, and consistent pill actions. |
+| `screenshots/input-360.png` | Fields, counters, privacy notice, and submission area fit without visible clipping. |
+| `screenshots/report-1280.png` | Clear summary, eligibility panel, evidence columns, gaps, and roadmap hierarchy. |
+| `screenshots/report-360.png` | Evidence rows stack correctly. Recommendation and coverage remain readable. |
+
+Material finding: captured score rings show approximately 75% stroke beside 49% labels.
+Frontend subsequently replaced the fixed border with a score-driven conic gradient.
+Fresh landing and report captures must verify that correction.
+
+The desktop hero occupies three lines in the reviewed capture. The reference uses two lines.
+Frontend subsequently removed the heading width constraint. Fresh desktop captures must verify that correction.
+
+Other visual differences are acceptable product adaptations.
+The orange arc is stronger than the reference's pale upper arc.
+The hero carries two actions instead of source-platform icons.
+Mobile navigation and cards stack because the references only show desktop layouts.
+The report extends the card vocabulary into evidence and roadmap sections required by the PRD.
+
+Small helper text ranges from 9px to 12px. Increase important instructions to 12px during later accessibility polish.
+The report shell omits corrections, export, deletion, and completion checkboxes. These remain later sprint tasks.
+Sample-only notices clearly disclose the current foundation scope.
+
+Verdict: reference style is preserved. Final acceptance requires fresh captures of the two frontend corrections.
+This review does not certify interactive behavior or all accessibility requirements.
+
+Checks: typecheck passed. Lint passed. Vitest passed: one file, four tests.
+Commands used `.tools/node_modules/.bin/pnpm.cmd`.
+
+### Final correction review
+
+Reviewed fresh production landing and report captures at 1280px and 360px.
+Both listed corrections are resolved.
+The landing heading now uses two lines at both widths without clipping.
+Each 49% ring now paints approximately half its circumference.
+Source confirms the same score drives the label and `--readiness` gradient stop.
+Source also confirms the hero heading no longer has a restrictive maximum width.
+
+Final acceptance: ship the Sprint 0 visual foundation.
+This verdict covers reference fidelity and the two corrected findings.
+Later-sprint functionality and the recorded small-text recommendation remain outside this acceptance.
