@@ -245,3 +245,46 @@ Final refreshed captures resolve the helper-copy finding at both widths in all t
 Valid populated fields no longer show the minimum-length warning. Neutral field limits remain visible.
 Verdict: ship the Sprint 1 extraction UI. Layout and reviewed state copy are accepted.
 These screenshots use a simulated provider. This review does not validate real Gemini responses.
+
+## Sprint 2 evidence and corrections
+
+Mode: Operate. Reviewed both supplied reference files again before this brief.
+Preserve the approved shell, pale canvas, white result surfaces, thin rules, and pill actions.
+After extraction, provide Review CV evidence as the primary 44px action.
+During matching, show Reviewing CV evidence in the existing inline live status region.
+Retain extraction results and pasted text during matching errors. Reuse the tinted retry and sample fallback panel.
+Privacy text must now explain that CV and job text go to Gemini for evidence review.
+
+### Evidence result
+
+Use one white evidence surface. Avoid nested cards.
+Desktop columns: Requirement, Assessment, CV evidence, Your correction.
+Show requirement name, Required or Preferred, and Eligibility where applicable.
+Use existing Matched, Weak, Missing, and Unknown badges with explicit text.
+Verified CV snippets use pale-gray quotation blocks with 14px text.
+Missing and Unknown rows show explanations without invented quotations.
+Rejected evidence becomes Unknown. Say Evidence could not be verified against your CV.
+Never display the rejected snippet as evidence.
+Clearly distinguish extracted job requirements from evidence found in the CV.
+Do not show readiness calculations until Sprint 3 implements them.
+
+### Local correction
+
+Provide a native select labeled for its requirement. Minimum height: 44px.
+Options: Matched, Weak, Missing, Unknown. Keep the current value selected.
+Apply each change locally without an AI call.
+After correction, show the visible self-reported badge and remove the quotation.
+Explain that self-reported means the user's assessment, rather than verified CV evidence.
+Announce the updated requirement and status through a polite live region.
+Do not leave a CV assessment source label on a self-reported row.
+Preserve keyboard focus on the changed select.
+
+### Mobile
+
+At 360px, stack each evidence row: requirement, status/source, quotation or explanation, then correction control.
+Make the correction select full width. Preserve 20px page gutters.
+Use at least 12px for new supporting text and 14px for evidence.
+Long requirement names and explanations must wrap without clipping.
+
+Review pending: evidence loading, results, rejected evidence, corrections, and errors at 360px and 1280px.
+Sprint 2 final review: the orchestrator inspected the mobile evidence capture. Rows wrap, corrections are labeled, and rejected evidence remains explicit. QA verified both widths.

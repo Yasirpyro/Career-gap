@@ -41,7 +41,7 @@ test("foundation input and sample report work without API calls", async ({ page 
   expect((await job.inputValue()).length).toBeGreaterThanOrEqual(200);
   await expect(page.getByLabel("Daily learning time")).toHaveValue("2");
   await expect(check).toBeEnabled();
-  await expect(page.getByRole("status", { includeHidden: true })).toBeEmpty();
+  await expect(page.getByRole("status", { includeHidden: true }).first()).toBeEmpty();
   await page.getByRole("link", { name: "Try example report", exact: true }).click();
   await expect(page).toHaveURL(/\/report$/);
   const summary = page.getByRole("region", { name: "Readiness summary" });

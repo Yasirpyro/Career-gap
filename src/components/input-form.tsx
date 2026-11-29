@@ -13,6 +13,7 @@ import { inputSchema } from "@/lib/schemas";
 import { extractOutputSchema, routeErrorSchema } from "@/lib/schemas/routes";
 import { sample } from "./sample";
 import { Button } from "./ui/button";
+import { EvidenceReview } from "./evidence-review";
 import styles from "./screens.module.css";
 
 type Extraction = z.infer<typeof extractOutputSchema>;
@@ -372,9 +373,16 @@ export function InputForm() {
           })}
         </section>
       )}
+      {extraction.stage === "success" && (
+        <EvidenceReview
+          cvText={cvText}
+          requirements={extraction.result.requirements}
+        />
+      )}
       <p className={`${styles.privacy} ${styles.extractionHelper}`}>
-        Extraction sends only your job description to Gemini. Your CV stays in
-        this browser and is not sent during this step. Nothing is saved here.
+        Extraction sends your job description to Gemini. Evidence review sends
+        your CV and the extracted job requirements to Gemini. Nothing is saved
+        here.
       </p>
     </>
   );

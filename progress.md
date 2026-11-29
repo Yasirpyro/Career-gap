@@ -6,7 +6,7 @@
 |---|---|---|
 | S0 Contract and foundation | done | 2026-11-29 |
 | S1 Extraction | done | 2026-11-29 |
-| S2 Evidence matching | todo | |
+| S2 Evidence matching | done | 2026-11-29 |
 | S3 Engine | todo | |
 | S4 Roadmap | todo | |
 | S5 Polish and integration | todo | |
@@ -129,3 +129,13 @@
 - Live check: The local production route sent the sample job description to Gemini.
 - Result: HTTP 200 with seven validated requirements.
 - Next: Sprint 2 covers evidence matching.
+
+### 2026-11-29 | S2 | orchestrator | done
+
+- Backend and frontend workers supplied the matching route and correction interface.
+- Designer supplied the evidence layout brief, then reached the worker usage limit. The orchestrator completed visual review.
+- QA verified 10 browser flows at 360 and 1280 pixels.
+- Verification: 26 unit and contract tests, typecheck, lint, and production build passed.
+- Live Gemini returned seven matches. All returned quotations exist literally in the sample CV.
+- Corrections run locally, display self-reported, and remove the CV quotation. Restore recovers the original assessment.
+- Next: Sprint 3 adds readiness scoring and gap ranking.

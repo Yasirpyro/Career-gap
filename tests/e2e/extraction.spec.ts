@@ -15,7 +15,7 @@ test("extracts JD only, shows loading, and clears edited results", async ({ page
   await page.getByRole("button", { name: "Fill example" }).click();
   const jd = await page.getByLabel("Target Job").inputValue();
   await page.getByRole("button", { name: "Extract job requirements", exact: true }).click();
-  await expect(page.getByRole("status")).toHaveText("Extracting job requirements");
+  await expect(page.getByRole("status").first()).toHaveText("Extracting job requirements");
   await expect(page.getByRole("button", { name: "Extracting job requirements", exact: true })).toBeDisabled();
   await expect(page.locator("form")).toHaveAttribute("aria-busy", "true");
   await expect.poll(() => bodies.length).toBe(1);
@@ -28,11 +28,11 @@ test("extracts JD only, shows loading, and clears edited results", async ({ page
   await expect(result.getByText("Eligibility", { exact: true })).toHaveCount(1);
   await expect(result.getByRole("listitem").filter({ hasText: "Relevant degree" })).toContainText("Eligibility");
   await expect(result).toContainText("Frontend Intern · QA Studio");
-  await expect(page.getByRole("status")).toHaveText("3 job requirements extracted.");
+  await expect(page.getByRole("status").first()).toHaveText("3 job requirements extracted.");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  await page.getByLabel("Your CV").fill("Updated CV ".repeat(25));
+  await page.getByRole("textbox", { name: "Your CV", exact: true }).fill("Updated CV ".repeat(25));
   await expect(result).toHaveCount(0);
-  await expect(page.getByRole("status", { includeHidden: true })).toBeEmpty();
+  await expect(page.getByRole("status", { includeHidden: true }).first()).toBeEmpty();
   expect(bodies).toHaveLength(1);
 });
 
@@ -81,7 +81,7 @@ test("editing a pending JD discards the stale response", async ({ page }) => {
   await page.getByRole("button", { name: "Extract job requirements", exact: true }).click();
   await expect.poll(() => received).toBe(true);
   await page.getByLabel("Target Job").fill("Changed job description ".repeat(20));
-  await expect(page.getByRole("status", { includeHidden: true })).toBeEmpty();
+  await expect(page.getByRole("status", { includeHidden: true }).first()).toBeEmpty();
   release();
   await page.unrouteAll({ behavior: "wait" });
   await expect(page.getByRole("region", { name: "Job requirements" })).toHaveCount(0);
