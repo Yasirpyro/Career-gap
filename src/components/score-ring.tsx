@@ -9,7 +9,7 @@ export function ScoreRing({ score }: { score: number | null }) {
     >
       <div className={styles.ringInner}>
         <strong>
-          {score ?? "—"}
+          {score === null ? "—" : Math.round(score * 10) / 10}
           {score !== null && <span>%</span>}
         </strong>
         <small>CV readiness</small>

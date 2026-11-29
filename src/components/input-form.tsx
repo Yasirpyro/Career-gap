@@ -174,8 +174,8 @@ export function InputForm() {
       </div>
       <div className={styles.notice}>
         <p>
-          Start by extracting the job’s requirements. CV evidence matching and
-          readiness scoring are not available yet.
+          Extract the job requirements. Then review your CV evidence and see
+          where to focus.
         </p>
         <Link href="/report" className={styles.textLink}>
           Try example report <ArrowUpRight size={16} />

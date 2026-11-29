@@ -7,6 +7,7 @@ import { ArrowUpRight, LoaderCircle } from "lucide-react";
 import type { Match, Requirement } from "@/lib/schemas";
 import { matchOutputSchema, routeErrorSchema } from "@/lib/schemas/routes";
 import { Button } from "./ui/button";
+import { ReadinessDashboard } from "./readiness-dashboard";
 import styles from "./screens.module.css";
 
 type MatchOutput = z.infer<typeof matchOutputSchema>;
@@ -184,9 +185,17 @@ export function EvidenceReview({
       )}
       {review.stage === "success" && (
         <>
+          <ReadinessDashboard
+            requirements={requirements}
+            matches={review.result.matches.map(
+              (match) => corrections[match.requirementId] ?? match,
+            )}
+            onRetry={() => void reviewEvidence()}
+            effortEstimates={review.result.effortEstimates}
+          />
           <p className={styles.extractionScope}>
             Corrections are self-reported and update here without another AI
-            request. Readiness scoring is not available yet.
+            request. Readiness and learning gaps update immediately.
           </p>
           <div className={`surface ${styles.reviewTable}`}>
             <div className={styles.reviewHeader} aria-hidden="true">

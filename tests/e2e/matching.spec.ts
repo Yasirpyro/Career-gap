@@ -27,15 +27,38 @@ test("reviews evidence, corrects locally, restores quotes, and resets edited inp
   const js = review.getByRole("article", { name: "JavaScript evidence assessment" });
   await expect(js.locator("blockquote")).toContainText("Built interactive JavaScript web pages.");
   await expect(review.getByRole("article", { name: "Relevant degree evidence assessment" })).toContainText("Evidence could not be verified");
+  const readiness = review.getByRole("region", { name: "Your readiness, with evidence" });
+  const summary = readiness.getByRole("region", { name: "Live readiness summary" });
+  const warning = readiness.getByRole("region", { name: "Eligibility needs your attention" });
+  await expect(summary.getByText("70%", { exact: true })).toBeVisible();
+  await expect(summary).toContainText("Based on 2 of 3 requirements. 1 unknown.");
+  await expect(summary.getByRole("heading", { name: "Apply While Learning" })).toBeVisible();
+  await expect(warning).toContainText("Relevant degree");
+  await readiness.screenshot({ path: `docs/design/screenshots/readiness-${page.viewportSize()?.width}.png` });
   await review.screenshot({ path: `docs/design/screenshots/matching-${page.viewportSize()?.width}.png` });
   await js.getByLabel("Your assessment for JavaScript").selectOption("weak");
   await expect(js.getByText("self-reported", { exact: true })).toBeVisible();
   await expect(js.locator("blockquote")).toHaveCount(0);
   await expect(js.getByLabel("Your assessment for JavaScript")).toHaveValue("weak");
+  await expect(summary.getByText("35%", { exact: true })).toBeVisible();
   await js.getByRole("button", { name: "Restore original assessment" }).click();
   await expect(js.locator("blockquote")).toBeVisible();
   await expect(js.getByText("self-reported", { exact: true })).toHaveCount(0);
   await expect(js.getByLabel("Your assessment for JavaScript")).toHaveValue("matched");
+  await expect(summary.getByText("70%", { exact: true })).toBeVisible();
+  await review.getByLabel("Your assessment for Git", { exact: true }).selectOption("matched");
+  await expect(summary.getByRole("heading", { name: "Apply While Learning" })).toBeVisible();
+  await expect(warning).toBeVisible();
+  await review.getByLabel("Your assessment for Relevant degree", { exact: true }).selectOption("matched");
+  await expect(summary.getByRole("heading", { name: "Apply Now", exact: true })).toBeVisible();
+  await expect(summary.getByText("100%", { exact: true })).toHaveCount(3);
+  await expect(warning).toHaveCount(0);
+  for (const name of ["JavaScript", "Relevant degree", "Git"]) {
+    await review.getByLabel(`Your assessment for ${name}`, { exact: true }).selectOption("unknown");
+  }
+  await expect(summary).toContainText("Based on 0 of 3 requirements. 3 unknown.");
+  await expect(summary).toContainText("No requirements can be assessed yet.");
+  await expect(summary.getByText(/^\d+%$/)).toHaveCount(0);
   expect(bodies).toHaveLength(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.getByRole("textbox", { name: "Your CV", exact: true }).fill(`${cvText} Updated.`);

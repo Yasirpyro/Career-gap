@@ -1113,3 +1113,55 @@
     width: 100%;
   }
 }
+.liveReadiness {
+  margin: 24px 0 40px;
+}
+.liveReadiness > h2 {
+  font-size: 25px;
+  margin-bottom: 24px;
+}
+.liveReadiness .summaryScore h3 {
+  font-size: 25px;
+  margin-bottom: 14px;
+}
+.liveReadiness .smallCopy {
+  font-size: 12px;
+}
+.liveReadiness :global(.eligibility-warning) {
+  font-size: 14px;
+}
+.liveReadiness :global(.eligibility-warning) h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+.liveReadiness ul {
+  padding-left: 20px;
+}
+.liveReadiness li {
+  margin-bottom: 8px;
+}
+.liveRecommendation {
+  margin-top: 24px;
+  font-size: 14px;
+}
+.liveRecommendation h3,
+.liveGaps > h3 {
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+.liveRecommendation p {
+  margin-bottom: 0;
+}
+.liveGaps {
+  margin-top: 32px;
+}
+.liveGaps h4 {
+  font-size: 21px;
+  font-weight: 500;
+  margin: 24px 0 16px;
+  overflow-wrap: anywhere;
+}
+.liveGaps .cardTop,
+.liveGaps .gapCard p {
+  font-size: 12px;
+}

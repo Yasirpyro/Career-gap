@@ -7,7 +7,7 @@
 | S0 Contract and foundation | done | 2026-11-29 |
 | S1 Extraction | done | 2026-11-29 |
 | S2 Evidence matching | done | 2026-11-29 |
-| S3 Engine | todo | |
+| S3 Engine | done | 2026-11-29 |
 | S4 Roadmap | todo | |
 | S5 Polish and integration | todo | |
 | S6 QA and submission | todo | |
@@ -139,3 +139,32 @@
 - Live Gemini returned seven matches. All returned quotations exist literally in the sample CV.
 - Corrections run locally, display self-reported, and remove the CV quotation. Restore recovers the original assessment.
 - Next: Sprint 3 adds readiness scoring and gap ranking.
+
+### 2026-11-29 | S3 | engine-agent | done
+
+- Task: Add deterministic readiness and gap calculations.
+- Milestone: Unknown evidence is excluded. Eligibility caps and effort ranking are tested.
+- Files: src/lib/engine/readiness.ts, tests/engine/readiness.test.ts.
+- Checks: Typecheck, lint, and 35 tests passed.
+
+### 2026-11-29 | S3 | frontend-agent | done
+
+- Task: Render the live dashboard from original and corrected matches.
+- Milestone: Corrections update scores, coverage, warnings, recommendation, and gaps locally.
+- Files: src/components/readiness-dashboard.tsx and related components.
+- Checks: Typecheck, lint, and 35 tests passed.
+
+### 2026-11-29 | S3 | qa-agent | done
+
+- Milestone: Ten browser checks passed at 360 and 1280 pixels.
+- Checks: Corrections changed scores from 70 to 35 and restored 70. Fully supported statuses reached 100 and Apply Now.
+- Checks: All-unknown assessments showed no numerical score. Corrections triggered no extra match requests.
+- Files: tests/e2e/matching.spec.ts and readiness screenshots.
+
+### 2026-11-29 | S3 | orchestrator | done
+
+- Milestone: The readiness dashboard uses the shared pure engine and current local corrections.
+- Verification: Production build, typecheck, lint, 35 unit tests, and ten browser tests passed.
+- Visual review: The orchestrator reviewed both viewport captures using the existing design specification.
+- Decision: A group with no known matches contributes no score. All unknown required items prevent Apply Now.
+- Next: Sprint 4 adds the live 14-day roadmap.

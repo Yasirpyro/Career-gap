@@ -288,3 +288,7 @@ Long requirement names and explanations must wrap without clipping.
 
 Review pending: evidence loading, results, rejected evidence, corrections, and errors at 360px and 1280px.
 Sprint 2 final review: the orchestrator inspected the mobile evidence capture. Rows wrap, corrections are labeled, and rejected evidence remains explicit. QA verified both widths.
+
+Sprint 3 adds a score card, group breakdown, coverage, eligibility panel, recommendation reasons, and ranked gap cards.
+The orchestrator reviewed readiness-360.png and readiness-1280.png. Mobile cards stack and desktop cards share the row.
+The existing light canvas, vermilion score ring, white cards, and restrained type hierarchy remain the visual basis.

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareerGap scoring</title>
+<style>body{max-width:58rem;margin:4rem auto;padding:1rem;background:#ededeb;color:#202020;font:16px/1.6 system-ui}nav{display:flex;gap:.6rem;flex-wrap:wrap}button{padding:.8rem;border:1px solid #bbb;border-radius:1rem;cursor:pointer}button[aria-pressed=true]{background:#b63821;color:white}article{background:white;border-radius:1rem;padding:1.5rem;margin-top:1.5rem}dt{font-weight:700}dd{margin:0 0 1rem}</style>
+<h1>Readiness and gap calculation</h1><p>Select a step. User corrections return directly to this calculation.</p>
+<nav id="steps"></nav><article aria-live="polite"><h2 id="name"></h2><dl id="details"></dl></article>
+<script>
+const stages=[
+["Validate","Require one match per requirement. Reject empty, duplicate, or mismatched input.","Requirements, matches, effort estimates","Validated input or error"],
+["Score","Give Matched 1, Weak 0.5, Missing 0. Exclude Unknown. Required contributes 70%, Preferred 30%. Use the known group alone when the other has no known matches.","Validated matches","Overall and group scores, or no score when all are unknown"],
+["Coverage and eligibility","Count all unknown results. Flag each mandatory requirement whose status is not Matched.","Statuses and mandatory flags","Based on N of M requirements. K unknown. Eligibility warnings"],
+["Recommendation","Apply Now needs overall 75 and required 70 with no eligibility warning. Build Evidence First applies below overall 45 or required 40. Other cases use Apply While Learning. All-unknown data needs more evidence.","Unrounded scores and warnings","Recommendation with reasons"],
+["Rank gaps","Exclude mandatory, Matched and Unknown. Multiply importance, gap size and project boost. Divide by the effort band. Keep up to five. Prefer gaps up to 24 hours and fill to three from longer gaps if needed.","Weak and Missing with estimates","Ranked gaps"],
+["Correct locally","Replace the selected match with the self-reported status and remove its quote. Recompute all steps in the browser. Restore brings back the original match.","User correction","Updated readiness, warnings and priorities"]
+];
+const nav=document.querySelector("#steps"),name=document.querySelector("#name"),details=document.querySelector("#details");
+stages.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s[0];b.onclick=()=>{name.textContent=s[0];details.replaceChildren();[s[1],s[2],s[3],"src/lib/engine/readiness.ts"].forEach((v,k)=>{const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=["Purpose","Input","Output","File"][k];dd.textContent=v;details.append(dt,dd)});[...nav.children].forEach((n,j)=>n.setAttribute("aria-pressed",String(i===j)))};nav.append(b)});nav.firstChild.click();
+</script></html>
