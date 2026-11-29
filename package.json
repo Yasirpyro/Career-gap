@@ -15,7 +15,11 @@
     "postinstall": "node scripts/prepare-pdf.mjs"
   },
   "dependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/noto-sans": "^5.3.0",
+    "@fontsource/noto-sans-arabic": "^5.3.0",
     "@radix-ui/react-slot": "^1.2.3",
+    "@react-pdf/renderer": "^4.9.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.562.0",

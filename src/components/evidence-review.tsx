@@ -9,6 +9,7 @@ import { matchOutputSchema, routeErrorSchema } from "@/lib/schemas/routes";
 import { Button } from "./ui/button";
 import { ReadinessDashboard } from "./readiness-dashboard";
 import { saveReport, type SavedReport } from "@/lib/reports/storage";
+import { DownloadReport } from "./download-report";
 import { PrintReport } from "./print-report";
 import styles from "./screens.module.css";
 
@@ -262,6 +263,26 @@ export function EvidenceReview({
           <div className={`no-print ${styles.reportActions}`}>
             <Button onClick={saveCurrentReport}>Save report</Button>
             <PrintReport />
+            <DownloadReport
+              getReport={() => {
+                if (review.stage !== "success")
+                  throw new Error("Assessment unavailable");
+                return {
+                  id: reportId.current || "download",
+                  createdAt: createdAt.current,
+                  cvText,
+                  jobDescription,
+                  jobTitle,
+                  company,
+                  hoursPerDay,
+                  requirements,
+                  matches: review.result.matches,
+                  effortEstimates: review.result.effortEstimates,
+                  corrections,
+                  roadmap: currentRoadmap,
+                };
+              }}
+            />
             <Link href="/reports">Saved reports</Link>
             <p>
               Save a snapshot of your CV, assessments and plan in this browser.

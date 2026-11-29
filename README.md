@@ -81,7 +81,7 @@ It has no accounts or database.
 Saved reports include CV text, job text, evidence, corrections, and roadmap progress.
 They remain in this browser's LocalStorage under `careergap.reports.v1`.
 Use “Delete saved reports” to remove them. Browser storage can fail or be cleared.
-Print uses the browser's print dialog. Choose “Save as PDF” for an exported copy.
+Print report opens the browser print dialog. Download PDF report generates a paginated PDF locally with current corrections and progress.
 
 The server temporarily caches validated results by an input hash for 15 minutes, with at most 100 entries.
 Each API stage permits 10 requests per IP per minute, with at most 2,000 active rate buckets.

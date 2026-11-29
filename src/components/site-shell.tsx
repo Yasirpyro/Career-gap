@@ -17,12 +17,6 @@ export function SiteShell({
   active: "home" | "analyze" | "report" | "reports";
 }) {
   const links = [
-    {
-      href: "/reports",
-      label: "Saved reports",
-      key: "reports",
-      icon: FolderOpen,
-    },
     { href: "/", label: "Overview", key: "home", icon: House },
     { href: "/analyze", label: "Your fit", key: "analyze", icon: FileText },
     {
@@ -30,6 +24,12 @@ export function SiteShell({
       label: "Sample report",
       key: "report",
       icon: ChartNoAxesCombined,
+    },
+    {
+      href: "/reports",
+      label: "Saved reports",
+      key: "reports",
+      icon: FolderOpen,
     },
   ];
   return (

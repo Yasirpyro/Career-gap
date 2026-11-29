@@ -305,3 +305,13 @@ Print output includes readiness, evidence, eligibility, gaps, and every roadmap 
 PDF import uses the Your CV card and its existing field typography.
 A separate editable preview appears above the CV field. Confirmation replaces the field and clears earlier analysis.
 The orchestrator reviewed pdf-upload-360.png and pdf-upload-1280.png. Text and action controls wrap without horizontal clipping.
+
+## Brand and readability update
+
+The owner requested a new brand color and readable secondary typography while preserving the heading type.
+Primary teal is #0f766e. Hover teal is #115e59. The surface background is #f0f4f3.
+Inter serves body text, navigation, controls, metadata, evidence, and supporting copy. Body text is 16px. Small supporting text is at least 14px.
+Heading and brand typography retain the existing geometric family.
+Navigation follows Overview, Your fit, Sample report, Saved reports in both the header and icon rail.
+Mobile navigation uses two columns to keep all labels readable.
+Print report opens the browser print flow. Download PDF report generates a paginated document locally from current assessments and roadmap progress.

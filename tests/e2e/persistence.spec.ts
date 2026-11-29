@@ -45,7 +45,7 @@ test("saves corrected evidence and task progress, reopens offline, prints, and d
   await expect(page.getByRole("status").filter({ hasText: "1 of 14 tasks completed." })).toBeVisible();
   await page.screenshot({ path: `docs/design/screenshots/saved-detail-${page.viewportSize()?.width}.png`, fullPage: true });
   await page.evaluate(() => { window.print = () => {}; });
-  await page.getByRole("button", { name: "Print / Save PDF", exact: true }).click();
+  await page.getByRole("button", { name: "Print report", exact: true }).click();
   await expect(page.locator("details[open]")).toHaveCount(14);
   await page.emulateMedia({ media: "print" });
   await expect(page.getByRole("button", { name: "Save report", exact: true })).toBeHidden();

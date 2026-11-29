@@ -15,8 +15,8 @@ export function EvidenceArc() {
         <svg viewBox="0 0 480 285" role="presentation" aria-hidden="true">
           <defs>
             <linearGradient id="arc-color" x1="0" y1="0" x2="0.9" y2="1">
-              <stop offset="0" stopColor="#f7c7b9" />
-              <stop offset="1" stopColor="#ed4c2e" />
+              <stop offset="0" stopColor="#b4ded6" />
+              <stop offset="1" stopColor="#0f766e" />
             </linearGradient>
           </defs>
           <path
@@ -26,8 +26,8 @@ export function EvidenceArc() {
           <path d="M25 250 A130 130 0 0 1 285 250Z" fill="#dedfda" />
           <path d="M25 250 A60 60 0 0 1 145 250Z" fill="#f9f9f6" />
           <line x1="25" y1="250" x2="455" y2="250" stroke="#b6bab1" />
-          <circle cx="240" cy="35" r="4" fill="#ed4c2e" />
-          <circle cx="155" cy="120" r="4" fill="#ed4c2e" />
+          <circle cx="240" cy="35" r="4" fill="#0f766e" />
+          <circle cx="155" cy="120" r="4" fill="#0f766e" />
           <circle cx="85" cy="190" r="4" fill="#777c72" />
           <text
             x="240"

@@ -21,7 +21,7 @@ export function PrintReport() {
   }
   return (
     <Button variant="secondary" className="no-print" onClick={printReport}>
-      Print / Save PDF
+      Print report
     </Button>
   );
 }

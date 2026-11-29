@@ -12,3 +12,11 @@ for (const entry of ["build/pdf.worker.min.mjs", "cmaps", "standard_fonts"]) {
     { recursive: true },
   );
 }
+
+for (const [pkg,file] of [
+ ["@fontsource/noto-sans","noto-sans-latin-400-normal.woff"],
+ ["@fontsource/noto-sans-arabic","noto-sans-arabic-arabic-400-normal.woff"],
+]) {
+ const root=path.dirname(require.resolve(pkg+"/package.json"));
+ await cp(path.join(root,"files",file),path.join(destination,file));
+}

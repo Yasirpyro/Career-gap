@@ -263,3 +263,20 @@
 - Checks: Production build and 50 existing tests passed. The existing 24 browser checks and six PDF checks passed at 360 and 1280 pixels.
 - Verification: Imported text reached the matching request. File selection made no API requests. Prior CV survived failures and cancellation.
 - Visual review: Both PDF preview captures match the existing light card design.
+
+### 2026-11-29 | UI refinement | orchestrator | active
+
+- Task: Refresh the brand accent, improve body readability, reorder navigation, and add direct PDF downloads.
+- Decision: Deep teal and locally hosted Inter serve the updated interface. Heading typography retains its existing family.
+- PDF: The browser generates a text-based report from current matches, corrections, scores, and roadmap progress.
+- Initial checks: Typecheck, lint, 50 tests, production build, and direct downloads at both widths passed.
+- Final regression checks are in progress.
+
+### 2026-11-29 | UI refinement | orchestrator | done
+
+- Milestone: Teal branding, Inter body text, preserved geometric headings, and reordered navigation are ready.
+- Export: Print report and Download PDF report are separate controls. Downloads use current local corrections and completion state.
+- Checks: Production build, typecheck, lint, 50 tests, and 32 browser checks passed.
+- Visual checks: Saved reports reviewed at 360 and 1280 pixels. Downloaded PDFs were rendered and their fourteen-day content verified.
+- Decision: Mobile navigation uses two rows to preserve readable labels.
+- Files: src/styles/globals.css, site-shell.tsx, download-report.tsx, src/lib/reports/pdf.tsx, and related report components.
