@@ -27,6 +27,7 @@ export function InputForm() {
   const [cvText, setCvText] = useState("");
   const [jobDescription, setJobDescription] = useState("");
   const [hoursPerDay, setHours] = useState(2);
+  const [planRevision, setPlanRevision] = useState(0);
   const [extraction, setExtraction] = useState<ExtractionState>({
     stage: "idle",
   });
@@ -158,7 +159,7 @@ export function InputForm() {
 
   return (
     <>
-      <div className={styles.sectionTop}>
+      <div className={`${styles.sectionTop} no-print`}>
         <div>
           <h1 className="page-heading">
             A little context.
@@ -172,7 +173,7 @@ export function InputForm() {
           Fill example <FileText size={16} />
         </Button>
       </div>
-      <div className={styles.notice}>
+      <div className={`${styles.notice} no-print`}>
         <p>
           Extract the job requirements. Then review your CV evidence and see
           where to focus.
@@ -182,6 +183,7 @@ export function InputForm() {
         </Link>
       </div>
       <form
+        className="no-print"
         onSubmit={(event) => {
           event.preventDefault();
           void extractRequirements();
@@ -242,6 +244,7 @@ export function InputForm() {
               value={hoursPerDay}
               onChange={(event) => {
                 setHours(Number(event.target.value));
+                setPlanRevision((previous) => previous + 1);
               }}
             >
               {[1, 2, 3, 4].map((hours) => (
@@ -304,10 +307,10 @@ export function InputForm() {
       )}
       {extraction.stage === "success" && (
         <section
-          className={`surface ${styles.extractionResults}`}
+          className={`surface ${styles.extractionResults} no-print`}
           aria-labelledby="requirements-title"
         >
-          <div className={styles.sectionTop}>
+          <div className={`${styles.sectionTop} no-print`}>
             <div>
               <h2 id="requirements-title">Job requirements</h2>
               <p className="muted-copy">
@@ -374,6 +377,10 @@ export function InputForm() {
       )}
       {extraction.stage === "success" && (
         <EvidenceReview
+          planRevision={planRevision}
+          jobDescription={jobDescription}
+          jobTitle={extraction.result.jobTitle || "Target job"}
+          company={extraction.result.company || "Not specified"}
           hoursPerDay={hoursPerDay}
           cvText={cvText}
           requirements={extraction.result.requirements}
@@ -382,7 +389,8 @@ export function InputForm() {
       <p className={`${styles.privacy} ${styles.extractionHelper}`}>
         Extraction sends your job description to Gemini. Evidence review sends
         your CV and the extracted job requirements to Gemini. Planning sends
-        only your learning gaps and daily time. Nothing is saved here.
+        only your learning gaps and daily time. Reports stay in this browser
+        when you choose Save report.
       </p>
     </>
   );

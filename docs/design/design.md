@@ -296,3 +296,8 @@ The existing light canvas, vermilion score ring, white cards, and restrained typ
 Sprint 4 uses the established ruled roadmap rows and expandable day panels.
 The orchestrator reviewed roadmap-360.png and roadmap-1280.png. Labels wrap, time budgets remain visible, and checkboxes have text labels.
 Completion counts announce local changes. Existing warm gray canvas, white surfaces, and restrained accent match the report design.
+
+Sprint 5 keeps the existing report surfaces. Saved reports use white cards with job title, company, date, and an Open action.
+Save and Print to PDF appear beside the completed assessment. Success and storage errors use inline status feedback.
+Delete saved reports remains available when stored data is damaged. Opening a report preserves original evidence and self-reported corrections.
+Print output includes readiness, evidence, eligibility, gaps, and every roadmap day. Input panels and navigation stay outside the print surface.

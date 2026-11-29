@@ -9,7 +9,7 @@
 | S2 Evidence matching | done | 2026-11-29 |
 | S3 Engine | done | 2026-11-29 |
 | S4 Roadmap | done | 2026-11-29 |
-| S5 Polish and integration | todo | |
+| S5 Polish and integration | done | 2026-11-29 |
 | S6 QA and submission | todo | |
 
 ## Log
@@ -198,3 +198,25 @@
 - Visual review: The orchestrator inspected roadmap captures at 360 and 1280 pixels using the existing design specification.
 - Completion remains in current browser state. Persistent saved reports belong to Sprint 5.
 - Next: Sprint 5 adds persistence, export, and integration polish.
+
+### 2026-11-29 | S5 | frontend-agent | done
+
+- Task: Connect explicit browser snapshots, reopening, deletion, and printing.
+- Milestone: Original matches, corrections, and roadmap completion survive saved-report reopening without API calls.
+- Files: src/components and src/app/(pages)/reports/page.tsx.
+- Checks: Typecheck, lint, and 45 tests passed.
+
+### 2026-11-29 | S5 | qa-agent | done
+
+- Milestone: Sixteen browser checks passed at both viewport sizes.
+- Checks: Offline reopening, local corrections, task completion, deletion, corrupt storage, quota recovery, and PDF output passed.
+- Files: tests/e2e/persistence.spec.ts, tests/fixtures/saved-report.ts, and saved-report screenshots.
+- PDF artifacts: Six pages with all fourteen days and the final CV deliverable. First and last pages rendered for review.
+
+### 2026-11-29 | S5 | orchestrator | done
+
+- Verification: Production build, typecheck, lint, 45 tests, and sixteen browser checks passed.
+- Live Gemini: Extraction, matching, and roadmap generation returned HTTP 200. Saving, reopening, and reload preserved completion.
+- Storage: Explicit saves retain original matches, corrections, and the current plan. Invalid saved data remains available for explicit deletion.
+- Visual review: Saved-report captures at both widths and printed PDF output passed review against the existing design specification.
+- Next: Sprint 6 covers final QA and submission preparation. Deployment remains deferred by the project owner.

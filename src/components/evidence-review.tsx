@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import type { z } from "zod";
 import Link from "next/link";
 import { ArrowUpRight, LoaderCircle } from "lucide-react";
-import type { Match, Requirement } from "@/lib/schemas";
+import type { Match, Requirement, RoadmapTask } from "@/lib/schemas";
 import { matchOutputSchema, routeErrorSchema } from "@/lib/schemas/routes";
 import { Button } from "./ui/button";
 import { ReadinessDashboard } from "./readiness-dashboard";
+import { saveReport, type SavedReport } from "@/lib/reports/storage";
+import { PrintReport } from "./print-report";
 import styles from "./screens.module.css";
 
 type MatchOutput = z.infer<typeof matchOutputSchema>;
@@ -20,17 +22,80 @@ const statusLabel = (status: Match["status"]) =>
   status.charAt(0).toUpperCase() + status.slice(1);
 
 export function EvidenceReview({
+  planRevision = 0,
+  initialReport,
+  jobDescription,
+  jobTitle,
+  company,
   hoursPerDay,
   cvText,
   requirements,
 }: {
+  planRevision?: number;
+  initialReport?: SavedReport;
+  jobDescription: string;
+  jobTitle: string;
+  company: string;
   hoursPerDay: number;
   cvText: string;
   requirements: Requirement[];
 }) {
-  const [review, setReview] = useState<ReviewState>({ stage: "idle" });
-  const [corrections, setCorrections] = useState<Record<string, Match>>({});
+  const [review, setReview] = useState<ReviewState>(() =>
+    initialReport
+      ? {
+          stage: "success",
+          result: {
+            matches: initialReport.matches,
+            effortEstimates: initialReport.effortEstimates,
+          },
+        }
+      : { stage: "idle" },
+  );
+  const [corrections, setCorrections] = useState<Record<string, Match>>(
+    initialReport?.corrections ?? {},
+  );
   const [announcement, setAnnouncement] = useState("");
+  const reportId = useRef(initialReport?.id ?? "");
+  const createdAt = useRef(
+    initialReport?.createdAt ?? new Date().toISOString(),
+  );
+  const [saveError, setSaveError] = useState("");
+  const planKey = JSON.stringify({ hoursPerDay, corrections, planRevision });
+  const [roadmapSnapshot, setRoadmapSnapshot] = useState<{
+    key: string;
+    tasks: RoadmapTask[];
+  }>(() => ({ key: planKey, tasks: initialReport?.roadmap ?? [] }));
+  const currentRoadmap =
+    roadmapSnapshot.key === planKey ? roadmapSnapshot.tasks : [];
+  function saveCurrentReport() {
+    if (review.stage !== "success") return;
+    try {
+      const id = reportId.current || crypto.randomUUID();
+      saveReport({
+        id,
+        createdAt: createdAt.current,
+        cvText,
+        jobDescription,
+        jobTitle,
+        company,
+        hoursPerDay,
+        requirements,
+        matches: review.result.matches,
+        effortEstimates: review.result.effortEstimates,
+        corrections,
+        roadmap: currentRoadmap,
+      });
+      reportId.current = id;
+      setSaveError("");
+      setAnnouncement("Report saved in this browser.");
+    } catch (error) {
+      setSaveError(
+        error instanceof Error
+          ? error.message
+          : "Your report could not be saved. Please retry.",
+      );
+    }
+  }
   const request = useRef<AbortController | null>(null);
   useEffect(
     () => () => {
@@ -45,6 +110,7 @@ export function EvidenceReview({
     const controller = new AbortController();
     request.current = controller;
     setReview({ stage: "loading" });
+    setRoadmapSnapshot({ key: "", tasks: [] });
     setCorrections({});
     setAnnouncement("");
     let timedOut = false;
@@ -108,6 +174,7 @@ export function EvidenceReview({
   }
 
   function correct(original: Match, status: Match["status"], name: string) {
+    setRoadmapSnapshot({ key: "", tasks: [] });
     setCorrections((previous) => ({
       ...previous,
       [original.requirementId]: {
@@ -125,6 +192,7 @@ export function EvidenceReview({
   }
 
   function restore(requirementId: string, name: string) {
+    setRoadmapSnapshot({ key: "", tasks: [] });
     setCorrections((previous) => {
       const next = { ...previous };
       delete next[requirementId];
@@ -187,7 +255,29 @@ export function EvidenceReview({
       )}
       {review.stage === "success" && (
         <>
+          <div className={styles.printHeading}>
+            <h1>{jobTitle}</h1>
+            <p>{company}</p>
+          </div>
+          <div className={`no-print ${styles.reportActions}`}>
+            <Button onClick={saveCurrentReport}>Save report</Button>
+            <PrintReport />
+            <Link href="/reports">Saved reports</Link>
+            <p>
+              Save a snapshot of your CV, assessments and plan in this browser.
+              Changes need another save.
+            </p>
+          </div>
+          {saveError && (
+            <p role="alert" className={styles.extractionError}>
+              {saveError}
+            </p>
+          )}
           <ReadinessDashboard
+            initialRoadmap={currentRoadmap}
+            onRoadmapChange={(tasks) =>
+              setRoadmapSnapshot({ key: planKey, tasks })
+            }
             hoursPerDay={hoursPerDay}
             requirements={requirements}
             matches={review.result.matches.map(

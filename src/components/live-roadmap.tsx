@@ -16,12 +16,20 @@ export function LiveRoadmap({
   hoursPerDay,
   gaps,
   requirements,
+  initialRoadmap = [],
+  onRoadmapChange,
 }: {
   hoursPerDay: number;
   gaps: Gap[];
   requirements: Requirement[];
+  initialRoadmap?: RoadmapTask[];
+  onRoadmapChange?: (tasks: RoadmapTask[]) => void;
 }) {
-  const [plan, setPlan] = useState<PlanState>({ stage: "idle" });
+  const [plan, setPlan] = useState<PlanState>(() =>
+    initialRoadmap.length
+      ? { stage: "success", tasks: initialRoadmap }
+      : { stage: "idle" },
+  );
   const request = useRef<AbortController | null>(null);
   useEffect(
     () => () => {
@@ -35,6 +43,7 @@ export function LiveRoadmap({
     const controller = new AbortController();
     request.current = controller;
     setPlan({ stage: "loading" });
+    onRoadmapChange?.([]);
     let timedOut = false;
     const timeout = window.setTimeout(() => {
       timedOut = true;
@@ -103,12 +112,11 @@ export function LiveRoadmap({
         });
         return;
       }
-      setPlan({
-        stage: "success",
-        tasks: [...tasks]
-          .sort((a, b) => a.day - b.day)
-          .map((task) => ({ ...task, completed: false })),
-      });
+      const nextTasks = [...tasks]
+        .sort((a, b) => a.day - b.day)
+        .map((task) => ({ ...task, completed: false }));
+      setPlan({ stage: "success", tasks: nextTasks });
+      onRoadmapChange?.(nextTasks);
     } catch {
       if (request.current !== controller) return;
       setPlan({
@@ -123,18 +131,12 @@ export function LiveRoadmap({
     }
   }
   function toggleTask(index: number) {
-    setPlan((previous) =>
-      previous.stage === "success"
-        ? {
-            ...previous,
-            tasks: previous.tasks.map((task, taskIndex) =>
-              taskIndex === index
-                ? { ...task, completed: !task.completed }
-                : task,
-            ),
-          }
-        : previous,
+    if (plan.stage !== "success") return;
+    const tasks = plan.tasks.map((task, taskIndex) =>
+      taskIndex === index ? { ...task, completed: !task.completed } : task,
     );
+    setPlan({ stage: "success", tasks });
+    onRoadmapChange?.(tasks);
   }
   const completed =
     plan.stage === "success"
@@ -233,6 +235,9 @@ export function LiveRoadmap({
                             checked={task.completed}
                             onChange={() => toggleTask(index)}
                           />
+                          <span className={styles.printTaskStatus}>
+                            {task.completed ? "Completed:" : "To do:"}
+                          </span>{" "}
                           Complete {task.title}
                         </label>
                         <p>

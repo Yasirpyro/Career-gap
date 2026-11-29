@@ -4,6 +4,7 @@ import {
   ChartNoAxesCombined,
   FileText,
   House,
+  FolderOpen,
   MoveUpRight,
 } from "lucide-react";
 import styles from "./screens.module.css";
@@ -13,9 +14,15 @@ export function SiteShell({
   active,
 }: {
   children: React.ReactNode;
-  active: "home" | "analyze" | "report";
+  active: "home" | "analyze" | "report" | "reports";
 }) {
   const links = [
+    {
+      href: "/reports",
+      label: "Saved reports",
+      key: "reports",
+      icon: FolderOpen,
+    },
     { href: "/", label: "Overview", key: "home", icon: House },
     { href: "/analyze", label: "Your fit", key: "analyze", icon: FileText },
     {

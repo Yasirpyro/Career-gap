@@ -1,0 +1,86 @@
+import { expect, test, type Page } from "@playwright/test";
+import { extraction } from "../fixtures/extraction";
+import { cvText, matching } from "../fixtures/matching";
+import { roadmap } from "../fixtures/roadmap";
+import { savedReport } from "../fixtures/saved-report";
+
+const key = "careergap.reports.v1";
+async function prepare(page: Page) {
+  await page.route("**/api/extract", (route) => route.fulfill({ json: extraction }));
+  await page.route("**/api/match", (route) => route.fulfill({ json: matching }));
+  await page.route("**/api/roadmap", (route) => route.fulfill({ json: roadmap }));
+  await page.goto("/analyze");
+  await page.getByRole("button", { name: "Fill example" }).click();
+  await page.getByRole("textbox", { name: "Your CV", exact: true }).fill(cvText);
+  await page.getByRole("button", { name: "Extract job requirements", exact: true }).click();
+  await page.getByRole("button", { name: "Review CV evidence", exact: true }).click();
+  await page.getByLabel("Your assessment for JavaScript", { exact: true }).selectOption("weak");
+  await page.getByRole("button", { name: "Build 14-day plan", exact: true }).click();
+  await expect(page.locator("details")).toHaveCount(14);
+}
+
+test("saves corrected evidence and task progress, reopens offline, prints, and deletes app storage", async ({ page }, info) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await prepare(page);
+  await page.locator("details").first().locator("summary").click();
+  await page.getByRole("checkbox", { name: "Complete Practice Git 1", exact: true }).check();
+  await page.getByRole("button", { name: "Save report", exact: true }).click();
+  await expect(page.getByText("Report saved in this browser.", { exact: true })).toBeVisible();
+  await page.evaluate(() => localStorage.setItem("qa.unrelated", "keep"));
+  await page.goto("/reports");
+  await expect(page.getByText("1 of 14 tasks completed", { exact: false })).toBeVisible();
+  await page.screenshot({ path: `docs/design/screenshots/saved-reports-${page.viewportSize()?.width}.png`, fullPage: true });
+  await page.reload();
+  const api: string[] = [];
+  page.on("request", (request) => { if (new URL(request.url()).pathname.startsWith("/api/")) api.push(request.url()); });
+  await page.getByRole("link", { name: "Open report", exact: true }).click();
+  await expect(page.getByRole("region", { name: "Live readiness summary" }).getByText("35%", { exact: true })).toBeVisible();
+  const js = page.getByRole("article", { name: "JavaScript evidence assessment" });
+  await expect(js.getByLabel("Your assessment for JavaScript")).toHaveValue("weak");
+  await expect(js.getByText("self-reported", { exact: true })).toBeVisible();
+  await expect(js.locator("blockquote")).toHaveCount(0);
+  await page.locator("details").first().locator("summary").click();
+  await expect(page.getByRole("checkbox", { name: "Complete Practice Git 1", exact: true })).toBeChecked();
+  await expect(page.getByRole("status").filter({ hasText: "1 of 14 tasks completed." })).toBeVisible();
+  await page.screenshot({ path: `docs/design/screenshots/saved-detail-${page.viewportSize()?.width}.png`, fullPage: true });
+  await page.evaluate(() => { window.print = () => {}; });
+  await page.getByRole("button", { name: "Print / Save PDF", exact: true }).click();
+  await expect(page.locator("details[open]")).toHaveCount(14);
+  await page.emulateMedia({ media: "print" });
+  await expect(page.getByRole("button", { name: "Save report", exact: true })).toBeHidden();
+  const visibleControls = await page.locator("input,textarea,select").evaluateAll((elements) => elements.filter((element) => element.getBoundingClientRect().width > 0 && getComputedStyle(element).visibility !== "hidden").length);
+  expect(visibleControls).toBe(0);
+  await expect(page.locator("details").last().getByText("Updated CV with a portfolio repository link.")).toBeVisible();
+  await page.screenshot({ path: info.outputPath("print-layout.png"), fullPage: true });
+  await page.pdf({ path: info.outputPath("saved-report.pdf"), format: "A4", printBackground: true });
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  await page.emulateMedia({ media: "screen" });
+  await page.getByRole("button", { name: "Delete saved reports", exact: true }).click();
+  expect(await page.evaluate((storageKey) => localStorage.getItem(storageKey), key)).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem("qa.unrelated"))).toBe("keep");
+  expect(api).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test("recovers corrupt storage and reports quota failure without losing the report", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/reports");
+  await page.evaluate((storageKey) => localStorage.setItem(storageKey, "{broken"), key);
+  await page.reload();
+  await expect(page.getByText("Saved reports could not be read.", { exact: false })).toBeVisible();
+  await page.getByRole("button", { name: "Delete saved reports", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "No saved reports yet" })).toBeVisible();
+  await page.evaluate(({ storageKey, report }) => localStorage.setItem(storageKey, JSON.stringify({ version: 1, reports: [report] })), { storageKey: key, report: savedReport });
+  await page.reload();
+  await page.getByRole("link", { name: "Open report", exact: true }).click();
+  await page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException("Storage full", "QuotaExceededError"); }; });
+  await page.getByRole("button", { name: "Save report", exact: true }).click();
+  await expect(page.getByText("This browser could not save the report.", { exact: false })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Live readiness summary" }).getByText("35%", { exact: true })).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: "Save report", exact: true }).click();
+  await expect(page.getByText("Report saved in this browser.", { exact: true })).toBeVisible();
+  expect(errors).toEqual([]);
+});

@@ -1,6 +1,6 @@
 import { LiveRoadmap } from "./live-roadmap";
 import type { z } from "zod";
-import type { Match, Requirement } from "@/lib/schemas";
+import type { Match, Requirement, RoadmapTask } from "@/lib/schemas";
 import type { matchOutputSchema } from "@/lib/schemas/routes";
 import { computeReadiness, type ReadinessResult } from "@/lib/engine/readiness";
 import { Button } from "./ui/button";
@@ -18,12 +18,16 @@ export function ReadinessDashboard({
   matches,
   effortEstimates,
   onRetry,
+  initialRoadmap,
+  onRoadmapChange,
 }: {
   hoursPerDay: number;
   requirements: Requirement[];
   matches: Match[];
   effortEstimates: Estimates;
   onRetry: () => void;
+  initialRoadmap?: RoadmapTask[];
+  onRoadmapChange?: (tasks: RoadmapTask[]) => void;
 }) {
   let readiness: ReadinessResult;
   try {
@@ -161,6 +165,8 @@ export function ReadinessDashboard({
         )}
       </section>
       <LiveRoadmap
+        initialRoadmap={initialRoadmap}
+        onRoadmapChange={onRoadmapChange}
         key={JSON.stringify({ hoursPerDay, gaps: readiness.gaps, matches })}
         hoursPerDay={hoursPerDay}
         gaps={readiness.gaps}

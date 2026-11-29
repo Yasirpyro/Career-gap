@@ -1,0 +1,92 @@
+import { beforeEach, afterEach, expect, it, vi } from "vitest";
+import sample from "../../src/data/sample-analysis.json";
+import {
+  loadReports,
+  saveReport,
+  deleteReports,
+  REPORTS_KEY,
+  savedReportSchema,
+  type SavedReport,
+} from "../../src/lib/reports/storage";
+
+const report: SavedReport = savedReportSchema.parse({
+  ...sample,
+  corrections: {},
+  effortEstimates: sample.requirements.map((r) => ({
+    requirementId: r.id,
+    estimatedHours: 4,
+    provableByProject: !r.mandatory,
+  })),
+  roadmap: [],
+});
+let data: Map<string, string>;
+beforeEach(() => {
+  data = new Map();
+  vi.stubGlobal("window", {
+    localStorage: {
+      getItem: (key: string) => data.get(key) ?? null,
+      setItem: (key: string, value: string) => data.set(key, value),
+      removeItem: (key: string) => data.delete(key),
+    },
+  });
+});
+afterEach(() => vi.unstubAllGlobals());
+it("updates one report and preserves unrelated browser data", () => {
+  data.set("other-app", "keep");
+  saveReport(report);
+  saveReport({ ...report, company: "Updated" });
+  expect(loadReports()).toHaveLength(1);
+  expect(loadReports()[0].company).toBe("Updated");
+  deleteReports();
+  expect(loadReports()).toEqual([]);
+  expect(data.get("other-app")).toBe("keep");
+});
+it("preserves corrections and rejects invented CV evidence", () => {
+  const original = report.matches[0];
+  const correction = {
+    ...original,
+    status: "missing" as const,
+    source: "user-confirmed" as const,
+    evidence: null,
+  };
+  saveReport({
+    ...report,
+    corrections: { [original.requirementId]: correction },
+  });
+  expect(loadReports()[0].corrections[original.requirementId]).toEqual(
+    correction,
+  );
+  expect(() =>
+    saveReport({
+      ...report,
+      matches: report.matches.map((m) =>
+        m.evidence ? { ...m, evidence: "Invented quote" } : m,
+      ),
+    }),
+  ).toThrow();
+});
+it("keeps corrupt data intact until explicit deletion", () => {
+  data.set(REPORTS_KEY, "broken");
+  expect(() => loadReports()).toThrow();
+  expect(() => saveReport(report)).toThrow();
+  expect(data.get(REPORTS_KEY)).toBe("broken");
+  deleteReports();
+  expect(loadReports()).toEqual([]);
+});
+it("reports storage quota errors", () => {
+  window.localStorage.setItem = () => {
+    throw new Error("QuotaExceededError");
+  };
+  expect(() => saveReport(report)).toThrow("could not save");
+});
+
+it("reads existing sample tasks and retains completion snapshots", () => {
+  const snapshot = savedReportSchema.parse({
+    ...report,
+    roadmap: sample.roadmap.map((t, i) => ({ ...t, completed: i === 0 })),
+  });
+  saveReport(snapshot);
+  expect(loadReports()[0].roadmap).toHaveLength(14);
+  expect(loadReports()[0].roadmap[0].completed).toBe(true);
+  expect(loadReports()[0].roadmap[0].requirementIds).toEqual([]);
+});

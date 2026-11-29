@@ -1188,3 +1188,120 @@
 .livePlanTask a {
   font-size: 14px;
 }
+.reportActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.reportActions p {
+  width: 100%;
+  font-size: 12px;
+  color: #60635e;
+  margin: 0;
+}
+.reportActions > a:not(:global(.pill-button)) {
+  font-size: 14px;
+}
+.savedList {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.savedList > li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.savedList h2 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+.savedList p {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.savedList > li > a {
+  flex-shrink: 0;
+  background: #ededeb;
+}
+.savedEmpty {
+  margin-top: 24px;
+}
+.savedReportHeading {
+  margin-bottom: 32px;
+}
+@media (max-width: 767px) {
+  .navigation a {
+    padding: 8px 9px;
+    font-size: 10px;
+  }
+  .savedList > li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .reportActions > button,
+  .reportActions > a {
+    width: 100%;
+    text-align: center;
+  }
+}
+@media print {
+  .extractionStatus,
+  .extractionError,
+  .reviewCorrection,
+  .reviewHeader,
+  .privacy {
+    display: none !important;
+  }
+  .reviewRow {
+    grid-template-columns: 1fr 110px 2fr;
+    break-inside: avoid;
+  }
+  .reviewRow > div:nth-child(3) {
+    grid-column: auto;
+  }
+  .taskBody {
+    display: block !important;
+  }
+  .roadmap details:not([open]) > :not(summary) {
+    display: block !important;
+  }
+  .roadmapDay {
+    content-visibility: visible;
+  }
+  .liveReadiness > section,
+  .liveRecommendation {
+    break-inside: auto;
+  }
+  .savedReportHeading {
+    margin-bottom: 16px;
+  }
+}
+.printHeading {
+  display: none;
+}
+@media print {
+  .printHeading {
+    display: block;
+  }
+  .roadmap details::details-content {
+    content-visibility: visible !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+.printTaskStatus {
+  display: none;
+}
+@media print {
+  .taskCheckbox input {
+    display: none;
+  }
+  .printTaskStatus {
+    display: inline;
+  }
+}
