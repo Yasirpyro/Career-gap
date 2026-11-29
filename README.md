@@ -6,7 +6,7 @@ The readiness score is a heuristic, not an ATS score or hiring probability.
 
 ## Local setup
 
-Use Node.js 20.9 or later and pnpm 10. The repository pins pnpm 10.34.9.
+Use Node.js 22.13 or later and pnpm 10. The repository pins pnpm 10.34.9.
 
 ```powershell
 corepack enable
@@ -90,3 +90,12 @@ IP identification depends on trusted proxy headers. These limits are not a distr
 Gemini processes submitted data under the provider's applicable terms.
 
 Deployment remains deferred until the complete product passes local end-to-end checks.
+
+## PDF CV import
+
+The Your CV panel accepts a text-based PDF. Extraction runs locally with PDF.js and same-origin worker assets.
+Review and edit the preview, then choose Use extracted text to replace the CV field.
+Limits are 5 MB, 20 pages, and 12,000 extracted characters. Scanned PDFs require OCR outside this app.
+For password-protected PDFs, use an unlocked copy or paste the text.
+Installation, development, and production builds prepare the PDF worker, character maps, and fonts automatically.
+The raw PDF is not uploaded. Analysis sends the confirmed text through the existing Gemini matching route.

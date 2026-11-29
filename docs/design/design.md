@@ -301,3 +301,7 @@ Sprint 5 keeps the existing report surfaces. Saved reports use white cards with 
 Save and Print to PDF appear beside the completed assessment. Success and storage errors use inline status feedback.
 Delete saved reports remains available when stored data is damaged. Opening a report preserves original evidence and self-reported corrections.
 Print output includes readiness, evidence, eligibility, gaps, and every roadmap day. Input panels and navigation stay outside the print surface.
+
+PDF import uses the Your CV card and its existing field typography.
+A separate editable preview appears above the CV field. Confirmation replaces the field and clears earlier analysis.
+The orchestrator reviewed pdf-upload-360.png and pdf-upload-1280.png. Text and action controls wrap without horizontal clipping.

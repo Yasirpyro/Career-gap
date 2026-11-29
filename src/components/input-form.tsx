@@ -1,4 +1,5 @@
 "use client";
+import { PdfCvUpload } from "./pdf-cv-upload";
 
 import { useEffect, useRef, useState } from "react";
 import type { z } from "zod";
@@ -203,6 +204,14 @@ export function InputForm() {
                 <label className={styles.fieldLabel} htmlFor={field.id}>
                   {field.title}
                 </label>
+                {field.id === "cv" && (
+                  <PdfCvUpload
+                    onUseText={(text) => {
+                      resetExtraction();
+                      setCvText(text);
+                    }}
+                  />
+                )}
                 <textarea
                   id={field.id}
                   className="text-field"

@@ -241,3 +241,25 @@
 - Checks: 50 unit and contract tests, 24 browser checks, typecheck, and lint passed. The final production build passed.
 - Pending: Three to five real student sessions. docs/submission.md contains the protocol and blank results table.
 - Deployment: Deferred by the project owner. No deployed release has been verified.
+
+### 2026-11-29 | Stretch PDF import | frontend-agent | done
+
+- Task: Add PDF selection with an editable preview and explicit confirmation.
+- Milestone: Existing CV text changes only after Use extracted text.
+- Files: src/components/pdf-cv-upload.tsx, input-form.tsx, screens.module.css.
+- Worker reached its usage limit before final checks. The orchestrator completed verification.
+
+### 2026-11-29 | Stretch PDF import | qa-agent | blocked
+
+- Task: Verify PDF import in the browser.
+- Blocker: Worker usage limit.
+- Next: The orchestrator completed the browser fixtures and tests.
+
+### 2026-11-29 | Stretch PDF import | orchestrator | done
+
+- Milestone: Browser-local PDF extraction supports editable previews, cancellation, and recovery without uploading PDF bytes.
+- Limits: 5 MB, 20 pages, 12,000 extracted characters. Text-based PDFs only. Locked files require an unlocked copy.
+- Files: src/lib/pdf/extract.ts, scripts/prepare-pdf.mjs, tests/e2e/pdf-upload.spec.ts, tests/fixtures/pdf, README.md.
+- Checks: Production build and 50 existing tests passed. The existing 24 browser checks and six PDF checks passed at 360 and 1280 pixels.
+- Verification: Imported text reached the matching request. File selection made no API requests. Prior CV survived failures and cancellation.
+- Visual review: Both PDF preview captures match the existing light card design.
