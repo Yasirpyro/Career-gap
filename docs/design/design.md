@@ -428,3 +428,37 @@ Typecheck, lint, 50 unit tests, 32 browser regressions, and the production build
 The focused check verifies 0, 49, and 100 fills at both widths, zero-cap hiding, exact accessible labeling, focus isolation, reduced motion, and an 800ms ease-out entrance.
 Run node docs/design/readiness-arc-check.cjs with PLAYWRIGHT_CHROMIUM_EXECUTABLE set to your Chromium path.
 The reusable component is shared by the sample hero and live/saved reports.
+
+## Previous PDF CV picker
+
+Mode: Operate. Extend the existing Your CV card on /analyze.
+Preserve the current upload control and editable preview. ReadinessArc remains unchanged.
+Show a native select labeled Previous PDF CV when this browser contains saved PDF CV entries.
+Identify options by filename. Add saved dates where duplicate names need distinction.
+Load selected CV opens the existing editable preview. Confirmation replaces the CV field through the existing flow.
+Preserve current input until the user confirms the preview.
+Provide Remove saved CV for the selected entry. Announce removal through inline status feedback.
+Select the next available entry after removal. Hide the picker when no entries remain.
+Use the existing field, secondary action, and destructive action styles.
+At 360px, stack controls with full-width actions and minimum 44px touch targets.
+Keep labels and filenames readable without horizontal clipping.
+Privacy copy: Using a PDF saves it in this browser for reuse.
+Do not imply that uploads from before this feature can be recovered.
+Storage failures use inline feedback. Keep the current upload and preview flow usable.
+Visual review remains pending implementation captures.
+
+### Previous PDF CV visual review — 2026-11-29
+
+Reviewed saved-cv-360.png and saved-cv-1280.png in docs/design/screenshots.
+The picker stays inside Your CV and uses the established native field and pill action styles.
+Previous PDF CV, Load selected CV, and Remove saved CV are visible at both widths.
+The exact local-storage privacy sentence appears beside the upload guidance.
+Mobile controls stack without page clipping. The selected native option truncates its timestamp within the field.
+The filename remains identifiable. Desktop shows the full filename and timestamp.
+The loaded text appears in an editable preview above the existing CV field.
+The existing CV remains visible and unchanged. Confirmation and discard actions remain distinct.
+The screenshots retain the reference canvas, white surfaces, generous spacing, and restrained heading hierarchy.
+No visual blocker appears. The taller desktop CV panel reflects the expanded preview state.
+The orchestrator reports passing browser checks for retained PDF data, edited text reuse, deduplication, removal, and storage fallback.
+The orchestrator also confirms that reuse makes no API call and initial storage loading has a status message.
+Verdict: accepted at both widths. No source changes or additional test runs were required for this review.

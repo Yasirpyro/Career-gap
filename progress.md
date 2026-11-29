@@ -280,3 +280,31 @@
 - Visual checks: Saved reports reviewed at 360 and 1280 pixels. Downloaded PDFs were rendered and their fourteen-day content verified.
 - Decision: Mobile navigation uses two rows to preserve readable labels.
 - Files: src/styles/globals.css, site-shell.tsx, download-report.tsx, src/lib/reports/pdf.tsx, and related report components.
+
+### 2026-11-29 | PDF CV library | designer-agent | done
+
+- Milestone: The picker follows the CV card layout and explains local storage.
+- Files: docs/design/design.md.
+- Review: Mobile and desktop captures accepted.
+
+### 2026-11-29 | PDF CV library | frontend-agent | done
+
+- Milestone: Previous PDFs open in an editable preview, with removal and save recovery.
+- Files: src/components/pdf-cv-upload.tsx, src/components/screens.module.css.
+- Checks: Typecheck, lint, and 50 tests passed.
+
+### 2026-11-29 | PDF CV library | orchestrator | active
+
+- Milestone: IndexedDB retains the original PDF with confirmed text. SHA-256 IDs deduplicate identical files.
+- Focused checks: Four browser checks passed, including reload, actual Blob persistence, reuse, removal, and quota fallback.
+- Privacy: No API requests occur during saving or loading. Existing CV text changes only after confirmation.
+- Limit: PDFs from earlier versions were not retained. Upload each PDF once to enter the library.
+- Final regression checks are in progress after hiding empty library status messages.
+
+### 2026-11-29 | PDF CV library | orchestrator | done
+
+- Verification: Production build, typecheck, lint, and 50 tests passed.
+- Browser checks: The full 36-check regression suite passed, followed by both additional multiple-CV selection checks.
+- Verified behavior: Real PDF bytes persist, edited text survives reload, identical PDFs share one entry, removal preserves the active CV, and quota failures leave analysis usable.
+- Visual review: Designer accepted saved-cv captures at 360 and 1280 pixels.
+- Files: src/lib/pdf/library.ts, PDF upload component/styles, saved-CV browser tests, design notes, README, and PDF import diagram.

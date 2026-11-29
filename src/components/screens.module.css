@@ -1435,3 +1435,18 @@
     flex-direction: column;
   }
 }
+
+.pdfLibrary {
+  display: grid;
+  gap: 12px;
+  margin-block: 16px;
+  min-width: 0;
+}
+.pdfLibrary label {
+  font-weight: 500;
+  font-size: 14px;
+}
+.pdfLibrary select {
+  min-height: 44px;
+  min-width: 0;
+}

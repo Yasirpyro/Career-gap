@@ -99,3 +99,11 @@ Limits are 5 MB, 20 pages, and 12,000 extracted characters. Scanned PDFs require
 For password-protected PDFs, use an unlocked copy or paste the text.
 Installation, development, and production builds prepare the PDF worker, character maps, and fonts automatically.
 The raw PDF is not uploaded. Analysis sends the confirmed text through the existing Gemini matching route.
+
+## Reuse uploaded CVs
+
+After Use extracted text, the PDF and confirmed text are remembered in this browser's IndexedDB.
+On the analysis page, choose a Previous PDF CV and select Load selected CV.
+Review the saved text, then confirm it for the current job. Identical PDF files share one entry.
+Remove saved CV deletes the selected PDF from this browser. Manage saved reports separately on the reports page.
+PDFs uploaded before this feature must be uploaded once to enter the library.
