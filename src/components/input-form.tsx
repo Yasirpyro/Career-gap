@@ -204,14 +204,6 @@ export function InputForm() {
                 <label className={styles.fieldLabel} htmlFor={field.id}>
                   {field.title}
                 </label>
-                {field.id === "cv" && (
-                  <PdfCvUpload
-                    onUseText={(text) => {
-                      resetExtraction();
-                      setCvText(text);
-                    }}
-                  />
-                )}
                 <textarea
                   id={field.id}
                   className="text-field"
@@ -240,6 +232,14 @@ export function InputForm() {
                     {field.value.length.toLocaleString()} / 12,000
                   </span>
                 </div>
+                {field.id === "cv" && (
+                  <PdfCvUpload
+                    onUseText={(text) => {
+                      resetExtraction();
+                      setCvText(text);
+                    }}
+                  />
+                )}
               </section>
             );
           })}
@@ -396,10 +396,7 @@ export function InputForm() {
         />
       )}
       <p className={`${styles.privacy} ${styles.extractionHelper}`}>
-        Extraction sends your job description to Gemini. Evidence review sends
-        your CV and the extracted job requirements to Gemini. Planning sends
-        only your learning gaps and daily time. Reports stay in this browser
-        when you choose Save report.
+        Saved reports stay in your browser.
       </p>
     </>
   );

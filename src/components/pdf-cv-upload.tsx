@@ -197,11 +197,7 @@ export function PdfCvUpload({
         }}
       />
       <p id="pdf-help" className={styles.pdfHelp}>
-        Read locally in your browser. Up to 5 MB, 20 pages and 12,000
-        characters. Text-based PDFs only.
-      </p>
-      <p className={styles.pdfHelp}>
-        Using a PDF saves it in this browser for reuse.
+        Text PDFs · 5 MB · 20 pages. Saved locally for reuse.
       </p>
       {saved.length > 0 ? (
         <div className={styles.pdfLibrary}>
@@ -238,14 +234,7 @@ export function PdfCvUpload({
             </Button>
           </div>
         </div>
-      ) : (
-        !loadingLibrary && (
-          <p className={styles.pdfHelp}>
-            Upload and use a PDF once to reuse it here. Earlier uploads were not
-            saved.
-          </p>
-        )
-      )}
+      ) : null}
       <div
         role="status"
         aria-live="polite"

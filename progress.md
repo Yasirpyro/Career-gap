@@ -308,3 +308,11 @@
 - Verified behavior: Real PDF bytes persist, edited text survives reload, identical PDFs share one entry, removal preserves the active CV, and quota failures leave analysis usable.
 - Visual review: Designer accepted saved-cv captures at 360 and 1280 pixels.
 - Files: src/lib/pdf/library.ts, PDF upload component/styles, saved-CV browser tests, design notes, README, and PDF import diagram.
+
+### 2026-11-30 | Compact analysis input | orchestrator | done
+
+- Task: Shorten PDF guidance, align input boxes, and simplify the footer.
+- Milestone: PDF controls sit below the CV text field. Both desktop text boxes share their top edge and height.
+- Copy: Saved reports stay in your browser.
+- Checks: Typecheck, lint, 50 tests, production build, 12 PDF/library browser checks, and layout checks at 360 and 1280 pixels passed.
+- Files: Input form, PDF upload component, component styles, and compact input screenshots.

@@ -1306,9 +1306,9 @@
   }
 }
 .pdfUpload {
-  margin: -4px 0 24px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid #e5e5e1;
+  margin: 20px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid #e5e5e1;
 }
 .pdfLabel {
   display: flex;

@@ -462,3 +462,11 @@ No visual blocker appears. The taller desktop CV panel reflects the expanded pre
 The orchestrator reports passing browser checks for retained PDF data, edited text reuse, deduplication, removal, and storage fallback.
 The orchestrator also confirms that reuse makes no API call and initial storage loading has a status message.
 Verdict: accepted at both widths. No source changes or additional test runs were required for this review.
+
+## Compact analysis input
+
+The CV and Target Job text boxes share the same top edge and height on desktop.
+PDF upload, preview, and reuse controls sit below the CV text field.
+PDF guidance is one line: Text PDFs · 5 MB · 20 pages. Saved locally for reuse.
+The footer reads: Saved reports stay in your browser.
+The orchestrator checked alignment before and after PDF confirmation at 360px and 1280px.
