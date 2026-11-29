@@ -10,7 +10,7 @@
 | S3 Engine | done | 2026-11-29 |
 | S4 Roadmap | done | 2026-11-29 |
 | S5 Polish and integration | done | 2026-11-29 |
-| S6 QA and submission | todo | |
+| S6 QA and submission | active | |
 
 ## Log
 
@@ -220,3 +220,24 @@
 - Storage: Explicit saves retain original matches, corrections, and the current plan. Invalid saved data remains available for explicit deletion.
 - Visual review: Saved-report captures at both widths and printed PDF output passed review against the existing design specification.
 - Next: Sprint 6 covers final QA and submission preparation. Deployment remains deferred by the project owner.
+
+### 2026-11-29 | S6 | docs-agent | done
+
+- Milestone: Setup, privacy, demo outline, and student testing protocol are documented.
+- Files: README.md, docs/submission.md.
+- Checks: Typecheck, lint, and 50 tests passed.
+
+### 2026-11-29 | S6 | qa-agent | done
+
+- Milestone: Twenty-four browser checks passed at 360 and 1280 pixels.
+- Checks: All missing, literal hostile text, network failure, client timeout, invalid output, and sample fallback passed.
+- Files: tests/e2e/edge-cases.spec.ts.
+
+### 2026-11-29 | S6 | orchestrator | active
+
+- Milestone: Local technical QA passed. The live example pipeline and saved-report reopening were recorded.
+- Files: tests/contracts/security.test.ts, docs/demo/careergap-demo.webm.
+- Demo: A silent 35-second recording uses fictional inputs with live extraction, matching, and roadmap responses.
+- Checks: 50 unit and contract tests, 24 browser checks, typecheck, and lint passed. The final production build passed.
+- Pending: Three to five real student sessions. docs/submission.md contains the protocol and blank results table.
+- Deployment: Deferred by the project owner. No deployed release has been verified.
