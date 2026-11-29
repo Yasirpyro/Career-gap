@@ -37,6 +37,10 @@
   --foreground: #171817;
   --card: #ffffff;
   --primary: #0f766e;
+  --brand: #0f766e;
+  --brand-tint: #e1ebe8;
+  --brand-tint-strong: #478f86;
+  --status-matched: #376447;
   --radius: 1rem;
   color-scheme: light;
 }

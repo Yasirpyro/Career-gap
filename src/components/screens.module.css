@@ -1375,8 +1375,63 @@
   }
 }
 
-.brand, .scoreRing strong { font-family: var(--font-display); }
+.brand,
+.scoreRing strong {
+  font-family: var(--font-display);
+}
 @media (max-width: 767px) {
- .navigation { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
- .navigation a { text-align: center; font-size: 14px; padding: 10px; }
+  .navigation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .navigation a {
+    text-align: center;
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
+.heroArcCard {
+  margin: 0;
+  align-self: center;
+  min-width: 0;
+  background: white;
+  border: 1px solid #d2d4ce;
+  border-radius: 16px;
+  padding: 24px;
+}
+.heroArcHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.heroArcHeading h2,
+.arcJobTitle {
+  font-size: 20px;
+  margin: 0;
+}
+.arcSummary {
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.arcSummary > [data-readiness-arc] {
+  max-width: 472px;
+  align-self: center;
+}
+.arcSummary p {
+  font-size: 14px;
+}
+@media (max-width: 479px) {
+  .heroArcCard {
+    padding: 20px;
+  }
+  .heroArcHeading {
+    flex-direction: column;
+  }
 }

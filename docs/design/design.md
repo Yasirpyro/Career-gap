@@ -315,3 +315,116 @@ Heading and brand typography retain the existing geometric family.
 Navigation follows Overview, Your fit, Sample report, Saved reports in both the header and icon rail.
 Mobile navigation uses two columns to keep all labels readable.
 Print report opens the browser print flow. Download PDF report generates a paginated document locally from current assessments and roadmap progress.
+
+## ReadinessArc refinement — 2026-11-29
+
+Mode: Operate within the landing preview and report summary.
+Both supplied references were viewed again for this refinement.
+The reference semicircles define geometry. The current teal tokens define brand identity.
+This section overrides earlier thin score-ring guidance for this component.
+
+### Contract and placement
+
+Export one reusable ReadinessArc with score, assessed, matched, and total props.
+Score accepts a percentage number or null. Other props are requirement counts.
+Use the component in the hero preview and live or saved readiness summary.
+The surrounding card heading shows the job title. Keep this heading outside the SVG.
+The hero card shows Sample data outside the arc. Real reports never show this label.
+Preserve the existing white surfaces, page grid, and heading family.
+
+### Geometry and true values
+
+Draw three concentric top semicircles with rounded caps.
+Use stroke width 22 and radius difference 32. The clear radial gap is 10.
+Suggested viewBox: 0 0 472 260. Center: 236,236. Radii: 224,192,160.
+Tracks and fills must share identical paths. Set pathLength to 100.
+Outer fill: score percent. Middle fill: assessed / total times 100.
+Inner fill: matched / total times 100. Never substitute decorative arc lengths.
+Clamp drawing values to 0–100. Zero total produces empty count rings without division errors.
+Null score shows an em dash and unavailable readiness text. Never fabricate a zero overall score.
+
+### Color and contrast
+
+Outer, middle, and inner fills use --brand, --brand-tint-strong, and --status-matched respectively.
+Suggested resolved colors: #0f766e, #478f86, and #376447.
+Use a pale brand-tinted track such as #e1ebe8.
+Every fill must reach 3:1 against its track and surrounding surface.
+Every text label must reach 4.5:1 against its background.
+Tracks remain decorative; metric labels communicate all values without color dependence.
+Validate resolved CSS colors, including any inherited token overrides.
+
+### Typography, legend, and copy
+
+Center the score number without a percent sign. Use the existing headline family, 56px, weight 300.
+Place Readiness below it at 14px. Keep the number physically 56px at mobile widths.
+An HTML overlay avoids scaling the text with the SVG. Align its bottom above the semicircle baseline.
+Below the chart, provide three focusable legend items with bold values and clear text labels.
+For the sample, show: 49% readiness; 6 of 7 assessed; 3 of 7 matched.
+Show three legend columns at 480px and above. Stack the legend below 480px.
+Use 14px minimum legend text and visible keyboard focus outlines.
+Keep the explanation exact: Matched counts full. Weak counts half. Unknown is excluded.
+Provide this sample accessible description: Readiness 49 percent. 6 of 7 requirements assessed. 3 matched.
+Generate equivalent descriptions from actual values. Describe null readiness as unavailable.
+Avoid announcing each animation frame. Accessible values represent the final data.
+
+### Interaction and motion
+
+Animate arc fills and the center count together over 800ms with ease-out timing.
+Start from zero only as an entrance transition. Never present animation progress as final data.
+Reduced motion displays final values immediately.
+Hovering or focusing a ring or legend item isolates its corresponding ring.
+Dim other rings to 40% opacity. Preserve readable legend text and clear focus outlines.
+Restore all rings on pointer exit or focus departure.
+Keep all labels available without hover. The explanation never depends on interaction.
+
+### Review acceptance
+
+Review hero and real report at 360px and 1280px after implementation.
+Confirm ring endpoints match 49%, 6/7, and 3/7 in the sample.
+Check null readiness, zero counts, keyboard focus, hover isolation, and reduced motion.
+Confirm title, sample label, legend, and explanation remain outside the SVG.
+Compare canvas, whitespace, heading hierarchy, and semicircles against both reference files.
+
+
+### ReadinessArc final visual review — 2026-11-29
+
+Reviewed arc-hero-360.png and arc-hero-1280.png in docs/design/screenshots.
+Reviewed arc-report-zero-360.png, arc-report-zero-1280.png, arc-report-full-360.png, and arc-report-full-1280.png.
+Hero captures show the full page. Report captures show the isolated arc component.
+
+The hero preserves the reference hierarchy, large left heading, right semicircle composition, pale canvas, and lower white cards.
+Its title and Sample data label sit outside the chart. The legend and exact explanation remain readable.
+Mobile navigation, actions, and cards stack without visible horizontal clipping.
+The three legend items stack at mobile width and share a row on desktop.
+
+The 100 score fits inside the mobile inner arc without touching its stroke or Readiness label.
+Zero readiness and zero matched values show empty fill paths. Their pale tracks remain visible.
+Full readiness, assessed, and matched values fill all three semicircles correctly.
+The centered number remains visually consistent across widths. No percent sign appears beside it.
+No layout correction is required in the reviewed captures.
+
+Intentional reference differences: teal replaces vermilion under the approved brand update.
+Three data-driven stroked semicircles replace the reference's decorative filled recruitment graph.
+The white bordered hero card provides space for the required job title, legend, and explanation.
+Mobile stacking adapts the desktop reference to the required 360px viewport.
+These differences follow the current product brief and retain the reference's spacing and restrained typography.
+
+The orchestrator reports runtime checks passing for 0, 49, and 100 scores, normalized paths, and count ratios.
+The orchestrator also reports passing ARIA, keyboard focus, reduced-motion, and 800ms animation checks.
+This visual review accepts the hero and isolated report arcs at both widths.
+The isolated report captures do not establish surrounding report-card spacing or title placement.
+
+Refreshed report captures now include the complete parent card at both widths.
+Reviewed both zero and full-score cards again. The job title sits above the arc, outside the visualization.
+Real report cards contain no Sample data label. Card padding, border, and rounded corners match the approved surfaces.
+Recommendation, coverage, and estimate explanation remain readable below the arc.
+The mobile 100 score still clears the inner stroke and label. No clipping or overlap appears.
+The earlier crop limitation is resolved. Final verdict: accepted with no visual blockers.
+
+### Verification record
+
+The designer specified the chart, the frontend worker implemented it, and the designer accepted the final screenshots.
+Typecheck, lint, 50 unit tests, 32 browser regressions, and the production build passed.
+The focused check verifies 0, 49, and 100 fills at both widths, zero-cap hiding, exact accessible labeling, focus isolation, reduced motion, and an 800ms ease-out entrance.
+Run node docs/design/readiness-arc-check.cjs with PLAYWRIGHT_CHROMIUM_EXECUTABLE set to your Chromium path.
+The reusable component is shared by the sample hero and live/saved reports.

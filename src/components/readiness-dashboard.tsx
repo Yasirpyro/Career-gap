@@ -4,7 +4,7 @@ import type { Match, Requirement, RoadmapTask } from "@/lib/schemas";
 import type { matchOutputSchema } from "@/lib/schemas/routes";
 import { computeReadiness, type ReadinessResult } from "@/lib/engine/readiness";
 import { Button } from "./ui/button";
-import { ScoreRing } from "./score-ring";
+import { ReadinessArc } from "./readiness-arc";
 import styles from "./screens.module.css";
 
 type Estimates = z.infer<typeof matchOutputSchema>["effortEstimates"];
@@ -13,6 +13,7 @@ const formatScore = (score: number | null) =>
   score === null ? "—" : `${Math.round(score * 10) / 10}%`;
 
 export function ReadinessDashboard({
+  jobTitle,
   hoursPerDay,
   requirements,
   matches,
@@ -21,6 +22,7 @@ export function ReadinessDashboard({
   initialRoadmap,
   onRoadmapChange,
 }: {
+  jobTitle: string;
   hoursPerDay: number;
   requirements: Requirement[];
   matches: Match[];
@@ -55,8 +57,14 @@ export function ReadinessDashboard({
         className={styles.summaryGrid}
         aria-label="Live readiness summary"
       >
-        <div className={`surface ${styles.summaryScore}`}>
-          <ScoreRing score={readiness.readinessScore} />
+        <div className={`surface ${styles.arcSummary}`}>
+          <h3 className={styles.arcJobTitle}>{jobTitle}</h3>
+          <ReadinessArc
+            score={readiness.readinessScore}
+            assessed={assessed}
+            matched={readiness.counts.matched}
+            total={readiness.coverage.total}
+          />
           <div>
             <h3>{readiness.recommendation.type}</h3>
             <p>

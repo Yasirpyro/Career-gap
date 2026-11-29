@@ -295,6 +295,7 @@ export function EvidenceReview({
             </p>
           )}
           <ReadinessDashboard
+            jobTitle={jobTitle}
             initialRoadmap={currentRoadmap}
             onRoadmapChange={(tasks) =>
               setRoadmapSnapshot({ key: planKey, tasks })
