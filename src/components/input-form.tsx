@@ -241,7 +241,6 @@ export function InputForm() {
               className="text-field"
               value={hoursPerDay}
               onChange={(event) => {
-                resetExtraction();
                 setHours(Number(event.target.value));
               }}
             >
@@ -375,14 +374,15 @@ export function InputForm() {
       )}
       {extraction.stage === "success" && (
         <EvidenceReview
+          hoursPerDay={hoursPerDay}
           cvText={cvText}
           requirements={extraction.result.requirements}
         />
       )}
       <p className={`${styles.privacy} ${styles.extractionHelper}`}>
         Extraction sends your job description to Gemini. Evidence review sends
-        your CV and the extracted job requirements to Gemini. Nothing is saved
-        here.
+        your CV and the extracted job requirements to Gemini. Planning sends
+        only your learning gaps and daily time. Nothing is saved here.
       </p>
     </>
   );

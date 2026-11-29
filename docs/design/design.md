@@ -292,3 +292,7 @@ Sprint 2 final review: the orchestrator inspected the mobile evidence capture. R
 Sprint 3 adds a score card, group breakdown, coverage, eligibility panel, recommendation reasons, and ranked gap cards.
 The orchestrator reviewed readiness-360.png and readiness-1280.png. Mobile cards stack and desktop cards share the row.
 The existing light canvas, vermilion score ring, white cards, and restrained type hierarchy remain the visual basis.
+
+Sprint 4 uses the established ruled roadmap rows and expandable day panels.
+The orchestrator reviewed roadmap-360.png and roadmap-1280.png. Labels wrap, time budgets remain visible, and checkboxes have text labels.
+Completion counts announce local changes. Existing warm gray canvas, white surfaces, and restrained accent match the report design.

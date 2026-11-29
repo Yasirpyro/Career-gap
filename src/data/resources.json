@@ -1,8 +1,8 @@
 [
   {
     "id": "git",
-    "title": "Git Handbook",
-    "url": "https://guides.github.com/introduction/git-handbook/",
+    "title": "GitHub Skills",
+    "url": "https://skills.github.com/",
     "skillTags": [
       "git"
     ],
@@ -23,6 +23,49 @@
     "url": "https://www.w3.org/WAI/tutorials/",
     "skillTags": [
       "a11y"
+    ],
+    "level": "beginner"
+  },
+  {
+    "id": "web",
+    "title": "MDN Web Development",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+    "skillTags": [
+      "html",
+      "css",
+      "responsive design"
+    ],
+    "level": "beginner"
+  },
+  {
+    "id": "react",
+    "title": "React Quick Start",
+    "url": "https://react.dev/learn",
+    "skillTags": [
+      "react",
+      "frontend"
+    ],
+    "level": "beginner"
+  },
+  {
+    "id": "python",
+    "title": "CS50 Python",
+    "url": "https://cs50.harvard.edu/python/",
+    "skillTags": [
+      "python",
+      "testing"
+    ],
+    "level": "beginner"
+  },
+  {
+    "id": "data",
+    "title": "Kaggle Learn",
+    "url": "https://www.kaggle.com/learn",
+    "skillTags": [
+      "sql",
+      "data analysis",
+      "pandas",
+      "machine learning"
     ],
     "level": "beginner"
   }

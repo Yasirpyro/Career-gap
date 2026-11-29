@@ -62,6 +62,8 @@ export const roadmapTaskSchema = z.object({
   activity: text,
   deliverable: text,
   completed: z.boolean(),
+  requirementIds: z.array(text).default([]),
+  searchQuery: text.optional(),
 });
 export const analysisSchema = inputSchema.extend({
   id: text,

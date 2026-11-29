@@ -20,9 +20,11 @@ const statusLabel = (status: Match["status"]) =>
   status.charAt(0).toUpperCase() + status.slice(1);
 
 export function EvidenceReview({
+  hoursPerDay,
   cvText,
   requirements,
 }: {
+  hoursPerDay: number;
   cvText: string;
   requirements: Requirement[];
 }) {
@@ -186,6 +188,7 @@ export function EvidenceReview({
       {review.stage === "success" && (
         <>
           <ReadinessDashboard
+            hoursPerDay={hoursPerDay}
             requirements={requirements}
             matches={review.result.matches.map(
               (match) => corrections[match.requirementId] ?? match,

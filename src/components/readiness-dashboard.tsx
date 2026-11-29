@@ -1,3 +1,4 @@
+import { LiveRoadmap } from "./live-roadmap";
 import type { z } from "zod";
 import type { Match, Requirement } from "@/lib/schemas";
 import type { matchOutputSchema } from "@/lib/schemas/routes";
@@ -12,11 +13,13 @@ const formatScore = (score: number | null) =>
   score === null ? "—" : `${Math.round(score * 10) / 10}%`;
 
 export function ReadinessDashboard({
+  hoursPerDay,
   requirements,
   matches,
   effortEstimates,
   onRetry,
 }: {
+  hoursPerDay: number;
   requirements: Requirement[];
   matches: Match[];
   effortEstimates: Estimates;
@@ -157,6 +160,12 @@ export function ReadinessDashboard({
           </div>
         )}
       </section>
+      <LiveRoadmap
+        key={JSON.stringify({ hoursPerDay, gaps: readiness.gaps, matches })}
+        hoursPerDay={hoursPerDay}
+        gaps={readiness.gaps}
+        requirements={requirements}
+      />
     </section>
   );
 }

@@ -1165,3 +1165,26 @@
 .liveGaps .gapCard p {
   font-size: 12px;
 }
+.livePlanTask {
+  padding-bottom: 20px;
+}
+.livePlanTask + .livePlanTask {
+  padding-top: 20px;
+  border-top: 1px solid #e5e5e1;
+}
+.taskCheckbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.taskCheckbox input {
+  flex-shrink: 0;
+}
+.livePlanTask p,
+.livePlanTask a {
+  font-size: 14px;
+}

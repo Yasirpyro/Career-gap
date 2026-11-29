@@ -57,7 +57,7 @@ test("rate limit permits retry and malformed output offers offline fallback", as
   await page.getByRole("button", { name: "Retry", exact: true }).click();
   await expect(page.getByRole("region", { name: "Job requirements" })).toBeVisible();
   await expect(alert).toHaveCount(0);
-  await page.getByLabel("Daily learning time").selectOption("3");
+  await page.getByRole("textbox", { name: "Target Job", exact: true }).fill("Updated job description ".repeat(20));
   await expect(page.getByRole("region", { name: "Job requirements" })).toHaveCount(0);
   await extract.click();
   await expect(alert).toContainText("The response did not contain valid job requirements.");

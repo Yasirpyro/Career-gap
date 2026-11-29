@@ -8,7 +8,7 @@
 | S1 Extraction | done | 2026-11-29 |
 | S2 Evidence matching | done | 2026-11-29 |
 | S3 Engine | done | 2026-11-29 |
-| S4 Roadmap | todo | |
+| S4 Roadmap | done | 2026-11-29 |
 | S5 Polish and integration | todo | |
 | S6 QA and submission | todo | |
 
@@ -168,3 +168,33 @@
 - Visual review: The orchestrator reviewed both viewport captures using the existing design specification.
 - Decision: A group with no known matches contributes no score. All unknown required items prevent Apply Now.
 - Next: Sprint 4 adds the live 14-day roadmap.
+
+### 2026-11-29 | S4 | backend-agent | done
+
+- Task: Generate and validate the live roadmap.
+- Milestone: Fourteen days, daily budgets, gap assignments, catalog resources, and portfolio coverage are validated.
+- Files: src/app/api/roadmap/route.ts.
+- Checks: Typecheck, lint, and 40 tests passed.
+
+### 2026-11-29 | S4 | frontend-agent | done
+
+- Task: Add a live plan with local completion controls.
+- Milestone: Corrections and time changes invalidate stale plans. Resources use catalog links or encoded searches.
+- Files: src/components/live-roadmap.tsx and related components.
+- Checks: Typecheck, lint, and 40 tests passed.
+
+### 2026-11-29 | S4 | qa-agent | done
+
+- Milestone: Twelve browser checks passed at both viewport sizes.
+- Checks: Roadmap request budget, loading, retry, resource links, completion controls, and invalidation passed.
+- Files: tests/e2e/roadmap.spec.ts, tests/fixtures/roadmap.ts, and roadmap screenshots.
+
+### 2026-11-29 | S4 | orchestrator | done
+
+- Verification: Production build, typecheck, lint, 40 tests, and twelve browser checks passed.
+- Live Gemini returned fourteen valid days within a two-hour daily budget. Day fourteen updates the CV.
+- Shared task schema adds optional search queries and default-empty requirement IDs for existing sample reports.
+- Catalog expanded to seven official learning sources. Search fallbacks use code-built URLs.
+- Visual review: The orchestrator inspected roadmap captures at 360 and 1280 pixels using the existing design specification.
+- Completion remains in current browser state. Persistent saved reports belong to Sprint 5.
+- Next: Sprint 5 adds persistence, export, and integration polish.
