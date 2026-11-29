@@ -316,3 +316,9 @@
 - Copy: Saved reports stay in your browser.
 - Checks: Typecheck, lint, 50 tests, production build, 12 PDF/library browser checks, and layout checks at 360 and 1280 pixels passed.
 - Files: Input form, PDF upload component, component styles, and compact input screenshots.
+
+### 2026-11-30 | CV reuse discoverability | orchestrator | done
+
+- Milestone: A visible heading shortcut opens the PDF controls. The previous-CV picker also shows its empty state.
+- Checks: Typecheck, lint, 50 tests, production build, saved-CV browser checks, and responsive alignment checks passed.
+- Scope: CV storage and reuse behavior stay available. The layout keeps the two desktop text boxes aligned.

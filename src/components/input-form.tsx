@@ -201,9 +201,14 @@ export function InputForm() {
                 className={`surface ${styles.inputPanel}`}
                 key={field.id}
               >
-                <label className={styles.fieldLabel} htmlFor={field.id}>
-                  {field.title}
-                </label>
+                <div className={styles.inputHeading}>
+                  <label className={styles.fieldLabel} htmlFor={field.id}>
+                    {field.title}
+                  </label>
+                  {field.id === "cv" && (
+                    <a href="#cv-pdf-options">Upload / reuse PDF</a>
+                  )}
+                </div>
                 <textarea
                   id={field.id}
                   className="text-field"

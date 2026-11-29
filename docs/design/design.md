@@ -470,3 +470,6 @@ PDF upload, preview, and reuse controls sit below the CV text field.
 PDF guidance is one line: Text PDFs · 5 MB · 20 pages. Saved locally for reuse.
 The footer reads: Saved reports stay in your browser.
 The orchestrator checked alignment before and after PDF confirmation at 360px and 1280px.
+
+The CV heading now includes an Upload / reuse PDF shortcut to the controls below the field.
+Previous PDF CV remains visible with a disabled empty-state option when this browser has no saved PDFs.

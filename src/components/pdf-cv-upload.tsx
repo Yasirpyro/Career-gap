@@ -178,7 +178,7 @@ export function PdfCvUpload({
   }
   const valid = text.trim().length > 0 && text.length <= 12000;
   return (
-    <div className={styles.pdfUpload}>
+    <div id="cv-pdf-options" className={styles.pdfUpload}>
       <label htmlFor="cv-pdf" className={styles.pdfLabel}>
         <Upload size={16} aria-hidden="true" />
         Upload PDF CV
@@ -234,7 +234,16 @@ export function PdfCvUpload({
             </Button>
           </div>
         </div>
-      ) : null}
+      ) : (
+        <div className={styles.pdfLibrary}>
+          <label htmlFor="previous-pdf-cv">Previous PDF CV</label>
+          <select id="previous-pdf-cv" className="text-field" disabled>
+            <option>
+              {loadingLibrary ? "Loading saved PDFs…" : "No saved PDFs yet"}
+            </option>
+          </select>
+        </div>
+      )}
       <div
         role="status"
         aria-live="polite"

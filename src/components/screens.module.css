@@ -1450,3 +1450,20 @@
   min-height: 44px;
   min-width: 0;
 }
+
+.inputHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+  margin-bottom: 20px;
+}
+.inputHeading .fieldLabel { margin-bottom: 0; }
+.inputHeading a {
+  color: var(--brand);
+  font-size: 14px;
+  white-space: nowrap;
+  text-underline-offset: 3px;
+}
+.pdfUpload { scroll-margin-top: 24px; }
