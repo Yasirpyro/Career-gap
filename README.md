@@ -4,6 +4,50 @@ CareerGap compares CV evidence with job requirements for Pakistani students and 
 It shows verified snippets, readiness, priority gaps, and a 14-day learning plan.
 The readiness score is a heuristic, not an ATS score or hiring probability.
 
+## Live app and product video
+
+[Open CareerGap](https://careergapanalyzer.vercel.app) | [Watch the workflow demo](docs/demo/careergap-demo.webm)
+
+The 24-second launch film highlights evidence checking, transparent scoring, and a practical improvement workflow.
+[Download the launch film](brag-output/brag.mp4) | [View the poster](brag-output/brag.jpg)
+
+A public Google Drive viewer link can replace the download link after upload.
+Music: Sascha Ende, [ende.app](https://ende.app/en), [CC BY 4.0](https://ende.app/en/standard-license).
+
+## What makes CareerGap different from a chat conversation?
+
+CareerGap packages the analysis into a repeatable, inspectable workflow:
+
+- Each supported assessment links to a CV snippet checked against the submitted text.
+- Code calculates readiness, coverage, eligibility warnings, and gap priorities using published rules.
+- Users correct assessments and immediately see scores update. Corrections remain labeled self-reported.
+- Prioritized gaps become a budgeted 14-day plan with free resources and portfolio deliverables.
+- Reports, PDF exports, reusable CVs, and an optional evidence profile preserve useful results over time.
+
+A chat assistant can discuss these tasks. CareerGap provides dedicated controls, validation, and persistent records for completing them.
+CV evidence confirms that text occurs in the CV; it does not independently verify qualifications or employment.
+
+## Product screenshots
+
+### Overview
+
+![CareerGap overview with the sample readiness arc](docs/design/screenshots/brand-1280.png)
+
+### Evidence and improvement plan
+
+| CV evidence review | 14-day improvement plan |
+| --- | --- |
+| [![CV evidence review with supporting snippets](docs/design/screenshots/matching-1280.png)](docs/design/screenshots/matching-1280.png) | [![Budgeted roadmap with resources and deliverables](docs/design/screenshots/roadmap-1280.png)](docs/design/screenshots/roadmap-1280.png) |
+
+<details>
+<summary>Mobile previews</summary>
+
+<img src="docs/design/screenshots/brand-360.png" alt="CareerGap overview on mobile" width="260"> <img src="docs/design/screenshots/readiness-360.png" alt="Readiness and evidence on mobile" width="260">
+
+</details>
+
+[Browse all screenshots](docs/design/screenshots/).
+
 ## Local setup
 
 Use Node.js 22.13 or later and pnpm 10. The repository pins pnpm 10.34.9.
@@ -58,6 +102,8 @@ Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` when using an existing Chromium executable.
 | `/analyze` | CV, job description, and daily study budget |
 | `/report` | Sample report |
 | `/reports` | Saved reports |
+| `/profile` | Private skill evidence history and projects |
+| `POST /api/import-job` | Import requirements from an accessible public job page |
 | `/reports?id=<id>` | One locally saved report |
 | `POST /api/extract` | Extract job requirements |
 | `POST /api/match` | Match and verify CV evidence |
@@ -90,6 +136,13 @@ IP identification depends on trusted proxy headers. These limits are not a distr
 Gemini processes submitted data under the provider's applicable terms.
 
 The user deployed the app to https://careergapanalyzer.vercel.app on 2026-11-30.
+
+## Recover an unfinished analysis
+
+Inputs and completed analysis stages stay in browser storage under `careergap.analysis-draft.v1`.
+Navigation and reload restore evidence corrections, the roadmap, and completed task checkboxes.
+Choose **Start over** above the analysis form to clear the current draft.
+Saved reports and PDF CVs remain separately managed. Pending requests stop when leaving the page.
 
 ## PDF CV import
 
@@ -128,7 +181,8 @@ Profile clearing and account deletion remove cloud profile records. Local browse
 ### Firebase setup
 
 Create a Firebase project, enable Google Authentication, and create a Cloud Firestore database.
-Add localhost and your chosen local development host to authorized authentication domains.
+Add localhost, your chosen local development host, and careergapanalyzer.vercel.app to authorized authentication domains.
+Google popup errors include recovery instructions. Allow popups and site storage when signing in.
 Use the web app configuration for the client. Keep Admin credentials server-only in .env.local.
 
 ```dotenv

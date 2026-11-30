@@ -398,3 +398,24 @@
 - Checks: Typecheck, lint, 87 unit tests, and production build pass. Fifty regression browser checks pass; affected brand/draft checks pass on focused rerun.
 - Submission: Public deployment, README, screenshots, diagrams, and demo present. Student feedback sessions remain pending.
 - Next: Publish fixes to main for Vercel deployment. User completes Google account-picker login and submission form.
+
+### 2026-11-30 | Submission media | orchestrator | active
+- Task: Start local testing, review README, and create a premium product film with the brag skill.
+- Milestone: Local app verified at http://127.0.0.1:3123. README explains product differentiation and draft recovery.
+- Video: Four-scene, 24-second, 1080p film uses fictional sample data and checked source claims.
+- Checks: Hyperframes reports zero errors, including 50 of 50 contrast checks. All settled scene frames reviewed.
+- Next: Finish MP4 rendering and poster verification. User uploads to Google Drive and supplies the public viewer link.
+
+### 2026-11-30 | Submission media | brag_video | done
+- Task: Create the premium product film using the brag and Hyperframes workflow.
+- Milestone: brag-output/brag.mp4 is ready: 24 seconds, 1920x1080, 30fps, H.264 video and AAC music.
+- Files: brag-output/brag.mp4, brag.jpg, share-copy.txt, credits.md, verification.md, editable composition.
+- Checks: Zero Hyperframes errors, 50/50 contrast checks, all four settled scenes reviewed. Poster baked into frame zero.
+- Next: User uploads the MP4 to Google Drive and adds its public viewer link to README.
+
+### 2026-11-30 | Submission media | orchestrator | done
+- Task: Wire README screenshots and commit only necessary submission artifacts.
+- Milestone: README embeds desktop and mobile product screenshots and links the finished launch film and poster.
+- Files: README, progress log, video deliverables, attribution, skill lock, agent guidance, and generated-output ignore rules.
+- Checks: All 16 README links and image targets exist. Typecheck, lint, and 87 unit tests pass.
+- Excluded: Bundled skill assets, video caches, duplicate renders, and empty setup.md.

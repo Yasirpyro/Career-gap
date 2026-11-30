@@ -13,3 +13,14 @@ tests/e2e/artifacts-new/
 # Firebase Admin downloaded credentials
 *-firebase-adminsdk-*.json
 tests/e2e/artifacts-draft/
+
+# Local video rendering caches, tools, and duplicated assets
+.agents/skills/brag/
+brag-output/*
+!brag-output/brag.mp4
+!brag-output/brag.jpg
+!brag-output/brag-plan.md
+!brag-output/composition-brief.md
+!brag-output/share-copy.txt
+!brag-output/credits.md
+!brag-output/verification.md
