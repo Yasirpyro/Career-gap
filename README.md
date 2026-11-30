@@ -63,7 +63,7 @@ Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` when using an existing Chromium executable.
 | `POST /api/match` | Match and verify CV evidence |
 | `POST /api/roadmap` | Generate the 14-day plan |
 
-CV and job fields accept 200–12,000 characters each.
+CV text accepts 200–12,000 characters. Job text accepts 1–12,000 characters.
 Zod validates inputs and AI responses. The server retries invalid generation once.
 Code verifies CV snippets and computes scores, recommendations, and gap priorities.
 Corrections recompute locally and show as self-reported.
@@ -76,7 +76,7 @@ See the [product requirements](docs/PRD.md) and [submission guide](docs/submissi
 Live extraction sends the job description to Gemini through the server.
 Matching sends the CV and requirements. Roadmap generation sends gaps and the study budget.
 The application does not log CV or job text.
-It has no accounts or database.
+Optional Google accounts store private skill evidence profiles in Firebase. Full reports and PDFs stay local.
 
 Saved reports include CV text, job text, evidence, corrections, and roadmap progress.
 They remain in this browser's LocalStorage under `careergap.reports.v1`.
@@ -107,3 +107,63 @@ On the analysis page, choose a Previous PDF CV and select Load selected CV.
 Review the saved text, then confirm it for the current job. Identical PDF files share one entry.
 Remove saved CV deletes the selected PDF from this browser. Manage saved reports separately on the reports page.
 PDFs uploaded before this feature must be uploaded once to enter the library.
+
+
+## Job-link import and skill profile
+
+On /analyze, choose Import job link and enter a public job listing URL.
+Review the imported requirements before extraction. Existing text needs confirmation before replacement.
+Blocked, login-required, and LinkedIn pages offer paste instructions. Multi-job pages require a specific listing.
+The server fetches public HTML without browser cookies or script execution.
+The importer excludes marketing and unrelated page content. It preserves source requirements and eligibility thresholds.
+
+Google sign-in is optional. Guests can still analyze, save local reports, and reuse local PDFs.
+Choose Add to skill profile on a report, select evidence, and explicitly save it.
+Visit /profile to search skill history and manage project notes or links.
+Found in CV means the snippet occurs in submitted CV text. It does not certify proficiency.
+Project notes and user corrections are self-reported. Profile evidence never changes current readiness scores.
+Only selected evidence and project records sync. Full reports, job descriptions, and PDF CVs remain local.
+Profile clearing and account deletion remove cloud profile records. Local browser data remains separately managed.
+
+### Firebase setup
+
+Create a Firebase project, enable Google Authentication, and create a Cloud Firestore database.
+Add localhost and your chosen local development host to authorized authentication domains.
+Use the web app configuration for the client. Keep Admin credentials server-only in .env.local.
+
+```dotenv
+FIREBASE_PROJECT_ID=your-project-id
+FIREBASE_CLIENT_EMAIL=your-service-account-email
+FIREBASE_PRIVATE_KEY="your-private-key-with-escaped-newlines"
+```
+
+Application Default Credentials can replace the service-account email and private key.
+Deploy firestore.rules before using real cloud data. The rules deny direct client access.
+All profile access passes through authenticated server endpoints, which enforce ownership and validate submitted evidence.
+
+For local emulator development, use a demo project and no production credentials:
+
+```dotenv
+FIREBASE_PROJECT_ID=demo-careergap
+FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099
+FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
+```
+
+Start the Auth and Firestore emulators with Firebase CLI using the repository firebase.json configuration.
+Emulators require their runtime dependencies, including Java for Firestore.
+Never set emulator variables in production. Live Google sign-in requires real Firebase configuration.
+See the interactive [job import and profile flow](docs/diagrams/job-import-profile.html).
+
+Client Firebase variables:
+
+```dotenv
+NEXT_PUBLIC_FIREBASE_API_KEY=your-web-app-api-key
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your-project-id.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your-project-id
+NEXT_PUBLIC_FIREBASE_APP_ID=your-web-app-id
+# Local emulator only:
+# NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_URL=http://127.0.0.1:9099
+```
+
+Use demo-careergap for both client and server project IDs when running emulators.
+Firebase web configuration identifies the project. Admin credentials remain private and must never use NEXT_PUBLIC prefixes.

@@ -473,3 +473,45 @@ The orchestrator checked alignment before and after PDF confirmation at 360px an
 
 The CV heading now includes an Upload / reuse PDF shortcut to the controls below the field.
 Previous PDF CV remains visible with a disabled empty-state option when this browser has no saved PDFs.
+
+## Job import and skill evidence profile — 2026-11-30
+
+Mode: Operate. Extend the existing visual system without changing typography or brand tokens.
+References: original-3b5017d442eb4884fc29f86aa32763d9.jpg and Screenshot 2026-11-29 005602.png.
+Keep their generous spacing, white surfaces, pill actions, and clear heading hierarchy.
+Use the current teal adaptation and readable Inter body text.
+
+On /analyze, place Import job link beside Target Job, matching Upload / reuse PDF.
+Place its URL field and Import requirements action below the job textarea.
+Keep desktop textarea top edges and heights aligned. Stack controls at 360px.
+Show fetching status, cancellation, replacement confirmation, and actionable errors inline.
+A successful import fills editable text. Display source and job title separately.
+Failure must preserve existing text. Blocked pages offer paste instructions.
+
+Add Skill profile before Saved reports in both navigation surfaces.
+On /profile, show the page heading, brief explanation, search, and source filter.
+Use an expandable skill list with evidence counts and last-updated dates.
+Expanded entries show original job context, date, and Found in CV or Self-reported labels.
+Place projects in a separate section with add, edit, and remove controls.
+Do not add a universal skill score or imply independent verification.
+Signed-out users see one compact Google sign-in panel and an analysis link.
+Keep Google sign-in optional and preserve analysis state during authentication.
+
+Add Add to skill profile to report actions. Show an inline selectable evidence preview.
+Save only after explicit confirmation. Announce cloud success only after server acknowledgement.
+Include loading, empty, expired-session, save failure, retry, and deletion confirmation states.
+Use: Saved reports stay in your browser. Your skill profile syncs to your account.
+Keep minimum 44px touch targets, visible keyboard focus, and accessible status announcements.
+At 360px, actions wrap without overflow. At 1280px, avoid narrow evidence columns.
+Screenshot review remains pending implementation captures.
+
+### Job import and profile screenshot review — 2026-11-30
+
+Reviewed job-import-360/1280.png and skill-profile-360/1280.png.
+The import preserves aligned desktop textareas, PDF reuse visibility, teal actions, white surfaces, and readable type.
+Mobile controls stack without clipping. Profile navigation appears before Saved reports at both widths.
+Signed-out profile copy clearly separates optional accounts from local analysis.
+Differences: the references show recruitment marketing; these screens use task forms and an account entry state.
+The mobile import capture has stale minimum-length help. The frontend reports this source copy is corrected.
+Development badges appear in captures. They are not product UI.
+Verdict: reviewed states have no layout blockers. Populated profile and evidence-selection screenshots remain unreviewed.

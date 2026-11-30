@@ -14,7 +14,7 @@ export function SiteShell({
   active,
 }: {
   children: React.ReactNode;
-  active: "home" | "analyze" | "report" | "reports";
+  active: "home" | "analyze" | "report" | "reports" | "profile";
 }) {
   const links = [
     { href: "/", label: "Overview", key: "home", icon: House },
@@ -23,6 +23,12 @@ export function SiteShell({
       href: "/report",
       label: "Sample report",
       key: "report",
+      icon: ChartNoAxesCombined,
+    },
+    {
+      href: "/profile",
+      label: "Skill profile",
+      key: "profile",
       icon: ChartNoAxesCombined,
     },
     {

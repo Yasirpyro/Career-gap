@@ -33,7 +33,7 @@ Students apply without knowing how well they match a job. They cannot tell skill
 PDF CV upload, multi-job comparison, CV improvement suggestions, roadmap progress tracking.
 
 ### Out of scope
-Job board, auto-apply, LinkedIn scraping, recruiter marketplace, paid courses, full CV builder, hiring-probability prediction, database, authentication.
+Job board, auto-apply, LinkedIn scraping, recruiter marketplace, paid courses, full CV builder, hiring-probability prediction.
 
 ---
 
@@ -41,7 +41,7 @@ Job board, auto-apply, LinkedIn scraping, recruiter marketplace, paid courses, f
 
 ### FR-01 Input
 - Fields: CV text, job description. Optional: `hoursPerDay` (default 2).
-- Both text fields are required. Minimum 200 characters each. Maximum 12,000 characters each.
+- Both fields are required. CV text accepts 200–12,000 characters. Job text accepts 1–12,000 characters.
 - Show clear errors. Disable "Analyze My Fit" while input is invalid.
 
 ### FR-02 Requirement extraction
@@ -121,12 +121,12 @@ Sections: readiness summary, score breakdown with coverage, eligibility warnings
 | AI | Gemini API (structured output) |
 | Validation | Zod |
 | State | React state |
-| Persistence | LocalStorage |
+| Persistence | LocalStorage reports, IndexedDB PDFs, Cloud Firestore profiles |
 | Tests | Vitest (unit), Playwright (e2e) |
 | Deploy | Vercel |
 | Repo | GitHub (public) |
 
-No database. No authentication. Add Supabase only if accounts become necessary.
+Firebase Authentication provides optional Google sign-in. Cloud Firestore stores private skill profiles. See section 13.
 
 ---
 
@@ -274,3 +274,39 @@ A user can:
 8. Get a clear recommendation with reasons.
 9. Save and delete reports. Export to PDF.
 10. Complete the whole workflow without errors. If the API fails, the sample report still works.
+
+## 13. Approved extension: job import and evidence profiles
+
+This extension was approved on 2026-11-30. It supersedes earlier exclusions for authentication and databases.
+Firebase Authentication provides optional Google sign-in. Cloud Firestore stores private skill profiles only.
+Guest analysis, local reports, PDF reuse, and readiness scoring remain available and unchanged.
+
+### Job-link import
+
+Accept accessible public HTTP(S) job pages through POST /api/import-job.
+Prefer JobPosting data. Otherwise select relevant HTML content without executing scripts.
+Return editable requirements, source URL, and available job metadata.
+Keep qualifications, experience, eligibility, and capability-related responsibilities.
+Exclude navigation, advertisements, benefits, and marketing. Preserve source wording and numeric thresholds.
+Reject ambiguous multi-job pages. Blocked and LinkedIn pages offer manual paste fallback.
+Validate addresses and redirects against private networks. Bound response size, duration, and model input.
+CV text remains 200–12,000 characters. Job text accepts 1–12,000 characters.
+Extraction must still identify requirements. Never pad short imported text.
+
+### Skill evidence profile
+
+Users explicitly select analysis evidence for cloud saving.
+Save selected snippets, skill labels, source assessment context, and dates. Do not save complete CVs or job descriptions.
+Label source snippets Found in CV. This verifies text correspondence, not real-world proficiency.
+Corrections, project notes, and project links remain Self-reported.
+Repeated identical saves do not create duplicates. Changed evidence adds dated history.
+Normalize skill case and whitespace conservatively. Preserve meaningful punctuation.
+Users can search evidence, filter source types, and manage projects.
+Profile evidence never changes readiness scores in this release.
+
+Verify Firebase ID tokens for all profile endpoints. Derive ownership from authenticated identity.
+Deny direct client Firestore access. Validate requests and enforce ownership server-side.
+Support profile clearing and account deletion, including child records.
+Use Firebase emulators for tests. Keep credentials server-only and never log submitted evidence.
+Cloud profiles sync across devices. Reports and PDF files remain in browser storage.
+Deployment remains deferred. Existing MVP user-testing work remains separately tracked.

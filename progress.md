@@ -322,3 +322,48 @@
 - Milestone: A visible heading shortcut opens the PDF controls. The previous-CV picker also shows its empty state.
 - Checks: Typecheck, lint, 50 tests, production build, saved-CV browser checks, and responsive alignment checks passed.
 - Scope: CV storage and reuse behavior stay available. The layout keeps the two desktop text boxes aligned.
+
+### 2026-11-30 | Stretch | orchestrator | active
+- Task: Implement job-link imports and private Firebase skill evidence profiles.
+- Milestone: Import API, optional Google sign-in, selected evidence history, and project management implemented.
+- Files: src/lib/jobs, src/lib/firebase, src/lib/profile, src/lib/auth, src/app/api, src/components.
+- Checks: Initial 65 unit tests and production build pass. Browser integration review continues.
+- Next: Resolve browser regressions, review screenshots, and verify live Firebase after user configuration.
+
+### 2026-11-30 | Stretch | design_docs | done
+- Task: Specify job import and profile screens, setup, and flow diagram.
+- Milestone: Design specification, Firebase setup guidance, and interactive diagram added.
+- Files: README.md, docs/PRD.md, docs/design/design.md, docs/diagrams/job-import-profile.html.
+- Checks: Documentation reviewed. Screenshot review pending.
+
+### 2026-11-30 | Stretch | profile_backend | done
+- Task: Implement private profile storage, evidence validation, and deletion controls.
+- Milestone: Fourteen focused tests cover ownership, evidence integrity, and deletion races.
+- Files: src/lib/firebase, src/lib/profile, src/app/api/profile, tests/profile, Firebase configuration.
+- Checks: Focused tests pass. Live authentication and emulator checks remain pending.
+
+### 2026-11-30 | Stretch | import_backend | done
+- Task: Implement and secure public job-link importing.
+- Milestone: Source-checked requirements, bounded fetching, DNS pinning, and redirect validation implemented.
+- Files: src/lib/jobs, src/app/api/import-job, tests/jobs.
+- Checks: Twenty focused importer tests pass.
+
+### 2026-11-30 | Stretch | feature_frontend | done
+- Task: Add job importing, optional sign-in, evidence saving, and profile screens.
+- Milestone: Ten new browser checks pass at 360px and 1280px.
+- Files: src/components, src/lib/auth, src/app/(pages)/profile, tests/e2e/new-features.spec.ts.
+- Checks: Designer accepted import and signed-out profile screenshots. Populated profile requires Firebase setup.
+
+### 2026-11-30 | Stretch | orchestrator | active
+- Task: Complete integration and protect local Firebase credentials.
+- Milestone: Moved Firebase values from .env.example into ignored .env.local. Ignored downloaded Admin credentials.
+- Checks: Eighty-four unit tests, lint, and production build pass.
+- Blockers: Live Firebase Authentication returns configuration-not-found. Firestore API is not enabled.
+- Next: Enable Google Authentication, authorize localhost, and create Firestore. Verify authenticated profile end to end.
+- Final browser verification: All 48 checks pass across 360px and 1280px, including PDF reuse and report downloads.
+
+### 2026-11-30 | Stretch | orchestrator | done
+- Task: Verify configured Firebase and prepare the feature commit.
+- Milestone: Live Firebase authentication, evidence save, project save, profile read, and account deletion pass.
+- Checks: Used a temporary custom-token test account. Google popup interaction requires the user's browser.
+- Next: User tests Google sign-in and the profile with their own evidence.

@@ -1459,11 +1459,74 @@
   min-height: 38px;
   margin-bottom: 20px;
 }
-.inputHeading .fieldLabel { margin-bottom: 0; }
+.inputHeading .fieldLabel {
+  margin-bottom: 0;
+}
 .inputHeading a {
   color: var(--brand);
   font-size: 14px;
   white-space: nowrap;
   text-underline-offset: 3px;
 }
-.pdfUpload { scroll-margin-top: 24px; }
+.pdfUpload {
+  scroll-margin-top: 24px;
+}
+
+.profileFilters {
+  display: flex;
+  gap: 20px;
+  margin: 28px 0;
+}
+.profileFilters label {
+  flex: 1;
+  min-width: 0;
+}
+.profileFilters input,
+.profileFilters select,
+.profileForm input,
+.profileForm textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+.profileForm {
+  display: grid;
+  gap: 20px;
+  margin-top: 24px;
+}
+.profileForm textarea {
+  min-height: 130px;
+}
+.profileSkill {
+  padding: 24px;
+  margin: 16px 0;
+}
+.profileSkill summary {
+  cursor: pointer;
+}
+.profileSkill summary span {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.profileEntry {
+  border-top: 1px solid var(--border);
+  padding: 20px 0;
+  margin-top: 20px;
+  overflow-wrap: anywhere;
+}
+.profileChoice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 0;
+}
+.profileChoice input {
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+@media (max-width: 600px) {
+  .profileFilters {
+    flex-direction: column;
+  }
+}

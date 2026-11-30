@@ -22,8 +22,8 @@ test("foundation input and sample report work without API calls", async ({ page 
   await cv.fill("Too short");
   await job.fill("Too short");
   await expect(cv).toHaveAttribute("aria-invalid", "true");
-  await expect(job).toHaveAttribute("aria-invalid", "true");
-  await expect(page.getByText("Add at least 200 characters.", { exact: true })).toHaveCount(2);
+  await expect(job).toHaveAttribute("aria-invalid", "false");
+  await expect(page.getByText("Add at least 200 characters.", { exact: true })).toHaveCount(1);
   await expect(check).toBeDisabled();
 
   await cv.fill("C".repeat(199));

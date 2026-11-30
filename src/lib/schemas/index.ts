@@ -5,7 +5,7 @@ const inputText = z.string().trim().min(200).max(12000);
 const score = z.number().min(0).max(100);
 export const inputSchema = z.object({
   cvText: inputText,
-  jobDescription: inputText,
+  jobDescription: z.string().trim().min(1).max(12000),
   hoursPerDay: z.number().positive().max(24).default(2),
 });
 export const requirementSchema = z.object({

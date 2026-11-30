@@ -20,6 +20,7 @@ test("uses readable body typography, ordered navigation and direct PDF download"
     "Overview",
     "Your fit",
     "Sample report",
+    "Skill profile",
     "Saved reports",
   ]);
   const fonts = await page.evaluate(() => ({

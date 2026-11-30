@@ -9,3 +9,6 @@ test-results/
 playwright-report/
 tests/e2e/artifacts/
 public/pdfjs/
+tests/e2e/artifacts-new/
+# Firebase Admin downloaded credentials
+*-firebase-adminsdk-*.json

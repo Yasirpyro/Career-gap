@@ -10,6 +10,7 @@ import { Button } from "./ui/button";
 import { ReadinessDashboard } from "./readiness-dashboard";
 import { saveReport, type SavedReport } from "@/lib/reports/storage";
 import { DownloadReport } from "./download-report";
+import { SaveProfileEvidence } from "./save-profile-evidence";
 import { PrintReport } from "./print-report";
 import styles from "./screens.module.css";
 
@@ -294,6 +295,14 @@ export function EvidenceReview({
               {saveError}
             </p>
           )}
+          <SaveProfileEvidence
+            cvText={cvText}
+            jobTitle={jobTitle}
+            requirements={requirements}
+            matches={review.result.matches.map(
+              (match) => corrections[match.requirementId] ?? match,
+            )}
+          />
           <ReadinessDashboard
             jobTitle={jobTitle}
             initialRoadmap={currentRoadmap}

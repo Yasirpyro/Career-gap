@@ -66,7 +66,7 @@ describe("requirement extraction HTTP contract", () => {
     expect(await sent.text()).toContain("<job_description>");
   });
 
-  it.each(["short", "x".repeat(12001)])(
+  it.each(["", "x".repeat(12001)])(
     "rejects invalid input before Gemini",
     async (jobDescription) => {
       const response = await request({ jobDescription });

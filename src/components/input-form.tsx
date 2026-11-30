@@ -1,4 +1,5 @@
 "use client";
+import { JobLinkImport } from "./job-link-import";
 import { PdfCvUpload } from "./pdf-cv-upload";
 
 import { useEffect, useRef, useState } from "react";
@@ -195,7 +196,8 @@ export function InputForm() {
           {fields.map((field) => {
             const invalid =
               field.value.length > 0 &&
-              (field.value.trim().length < 200 || field.value.length > 12000);
+              (field.value.trim().length < (field.id === "cv" ? 200 : 1) ||
+                field.value.length > 12000);
             return (
               <section
                 className={`surface ${styles.inputPanel}`}
@@ -207,6 +209,9 @@ export function InputForm() {
                   </label>
                   {field.id === "cv" && (
                     <a href="#cv-pdf-options">Upload / reuse PDF</a>
+                  )}
+                  {field.id === "job" && (
+                    <a href="#job-link-options">Import job link</a>
                   )}
                 </div>
                 <textarea
@@ -222,7 +227,7 @@ export function InputForm() {
                   aria-describedby={`${field.id}-help`}
                   aria-invalid={invalid}
                   required
-                  minLength={200}
+                  minLength={field.id === "cv" ? 200 : 1}
                 />
                 <div
                   id={`${field.id}-help`}
@@ -230,8 +235,12 @@ export function InputForm() {
                 >
                   <span>
                     {invalid
-                      ? "Add at least 200 characters."
-                      : "200–12,000 characters"}
+                      ? field.id === "cv"
+                        ? "Add at least 200 characters."
+                        : "Add the job requirements."
+                      : field.id === "cv"
+                        ? "200–12,000 characters"
+                        : "Up to 12,000 characters"}
                   </span>
                   <span className="numeric">
                     {field.value.length.toLocaleString()} / 12,000
@@ -242,6 +251,15 @@ export function InputForm() {
                     onUseText={(text) => {
                       resetExtraction();
                       setCvText(text);
+                    }}
+                  />
+                )}
+                {field.id === "job" && (
+                  <JobLinkImport
+                    value={jobDescription}
+                    onImport={(text) => {
+                      resetExtraction();
+                      setJobDescription(text);
                     }}
                   />
                 )}
@@ -271,7 +289,7 @@ export function InputForm() {
           <div className={styles.submitArea}>
             {!valid && (
               <p className={`muted-copy ${styles.extractionHelper}`}>
-                Both text fields need at least 200 characters.
+                Add your CV (at least 200 characters) and job requirements.
               </p>
             )}
             <Button disabled={!valid || loading} type="submit">
@@ -401,7 +419,8 @@ export function InputForm() {
         />
       )}
       <p className={`${styles.privacy} ${styles.extractionHelper}`}>
-        Saved reports stay in your browser.
+        Saved reports stay in your browser. Your skill profile syncs to your
+        account.
       </p>
     </>
   );
