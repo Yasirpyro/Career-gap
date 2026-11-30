@@ -367,3 +367,34 @@
 - Milestone: Live Firebase authentication, evidence save, project save, profile read, and account deletion pass.
 - Checks: Used a temporary custom-token test account. Google popup interaction requires the user's browser.
 - Next: User tests Google sign-in and the profile with their own evidence.
+
+### 2026-11-30 | S6 | orchestrator | active
+- Task: Record user deployment and resolve production submission blockers.
+- Milestone: User deployed https://careergapanalyzer.vercel.app. Production Google sign-in and browser draft retention need fixes.
+- Checks: Previous build, 84 unit checks, and 48 browser checks passed. New fixes need verification.
+- Next: Verify auth domain configuration, draft persistence, branding, and submission checklist.
+
+### 2026-11-30 | S6 | auth_production | done
+- Task: Diagnose production Google sign-in and expose recovery instructions.
+- Milestone: Missing authorized domain confirmed. User added careergapanalyzer.vercel.app; Firebase now verifies authorization.
+- Files: src/lib/auth/errors.ts, src/components/profile-auth.tsx, tests/profile/auth-errors.test.ts.
+- Checks: Three error-mapping checks pass. User must complete their Google popup login.
+
+### 2026-11-30 | S6 | draft_fix | done
+- Task: Keep unfinished analyses in browser storage until Start over.
+- Milestone: Inputs, completed extraction, assessments, corrections, roadmap, and task completion restore after navigation and reload.
+- Files: src/lib/reports/draft.ts, src/components/input-form.tsx, src/components/evidence-review.tsx, tests/e2e/draft.spec.ts.
+- Checks: Focused restore/reset checks pass at 360px and 1280px. Typecheck and lint pass.
+
+### 2026-11-30 | S6 | brand_polish | done
+- Task: Replace the default mark, add a favicon, and move the profile shortcut.
+- Milestone: Shared teal C/evidence-step mark appears in header and browser icon. One distinct profile shortcut sits at rail bottom.
+- Files: src/components/brand-mark.tsx, src/components/site-shell.tsx, src/components/screens.module.css, src/app/icon.svg, public/icon.svg.
+- Checks: Two focused browser checks pass. Screenshots accepted at 360px and 1280px.
+
+### 2026-11-30 | S6 | orchestrator | done
+- Task: Verify production fixes and review submission requirements.
+- Milestone: Production authorized domain verified; browser drafts and explicit reset implemented; brand logo, favicon, and separate profile shortcut ready.
+- Checks: Typecheck, lint, 87 unit tests, and production build pass. Fifty regression browser checks pass; affected brand/draft checks pass on focused rerun.
+- Submission: Public deployment, README, screenshots, diagrams, and demo present. Student feedback sessions remain pending.
+- Next: Publish fixes to main for Vercel deployment. User completes Google account-picker login and submission form.

@@ -89,7 +89,7 @@ These controls use process memory. Restarts clear them; separate instances do no
 IP identification depends on trusted proxy headers. These limits are not a distributed abuse-control service.
 Gemini processes submitted data under the provider's applicable terms.
 
-Deployment remains deferred until the complete product passes local end-to-end checks.
+The user deployed the app to https://careergapanalyzer.vercel.app on 2026-11-30.
 
 ## PDF CV import
 

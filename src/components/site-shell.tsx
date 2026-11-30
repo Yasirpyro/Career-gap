@@ -5,8 +5,9 @@ import {
   FileText,
   House,
   FolderOpen,
-  MoveUpRight,
+  UserRound,
 } from "lucide-react";
+import { BrandMark } from "./brand-mark";
 import styles from "./screens.module.css";
 
 export function SiteShell({
@@ -46,7 +47,7 @@ export function SiteShell({
       <header className={styles.header}>
         <Link href="/" className={styles.brand} aria-label="CareerGap home">
           <span className={styles.brandMark}>
-            <MoveUpRight size={23} />
+            <BrandMark />
           </span>
           <span>
             CareerGap<span className={styles.brandDot}>.</span>
@@ -72,16 +73,27 @@ export function SiteShell({
       </header>
       <div className={styles.body}>
         <aside className={styles.rail} aria-label="Quick navigation">
-          {links.map((link) => (
-            <Link
-              key={link.key}
-              href={link.href}
-              aria-label={link.label}
-              aria-current={active === link.key ? "page" : undefined}
-            >
-              <link.icon size={19} strokeWidth={1.7} />
-            </Link>
-          ))}
+          {links
+            .filter((link) => link.key !== "profile")
+            .map((link) => (
+              <Link
+                key={link.key}
+                href={link.href}
+                aria-label={link.label}
+                aria-current={active === link.key ? "page" : undefined}
+              >
+                <link.icon size={19} strokeWidth={1.7} />
+              </Link>
+            ))}
+          <Link
+            href="/profile"
+            className={styles.profileShortcut}
+            aria-label="Skill profile"
+            title="Skill profile"
+            aria-current={active === "profile" ? "page" : undefined}
+          >
+            <UserRound size={20} strokeWidth={1.7} />
+          </Link>
         </aside>
         <main id="main" className={styles.main}>
           {children}

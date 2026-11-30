@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { clientAuth, googleSignIn, logOut } from "@/lib/auth/client";
+import { authErrorMessage } from "@/lib/auth/errors";
 import { Button } from "./ui/button";
 export function useProfileAuth() {
   const [user, setUser] = useState<User | null>(null);
@@ -41,10 +42,8 @@ export function AuthControl() {
     try {
       if (user) await logOut();
       else await googleSignIn();
-    } catch {
-      setMessage(
-        "Sign-in did not complete. Please retry and allow the Google popup.",
-      );
+    } catch (error) {
+      setMessage(authErrorMessage(error));
     } finally {
       setBusy(false);
     }

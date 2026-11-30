@@ -515,3 +515,19 @@ Differences: the references show recruitment marketing; these screens use task f
 The mobile import capture has stale minimum-length help. The frontend reports this source copy is corrected.
 Development badges appear in captures. They are not product UI.
 Verdict: reviewed states have no layout blockers. Populated profile and evidence-selection screenshots remain unreviewed.
+
+## Submission brand refinement
+
+The mark combines an open C with one rising evidence step inside a teal rounded square.
+The same vector mark appears in the header and browser favicon.
+Keep the existing wordmark, teal tokens, and heading typography.
+The quick-navigation group contains Overview, Your fit, Sample report, and Saved reports.
+A separate UserRound profile shortcut sits at the rail's bottom-left position.
+Keep Skill profile in the header for mobile access, where the rail remains hidden.
+Use 44px controls and the existing active state. The desktop rail stays within the viewport.
+
+Brand review: accepted at 360px and 1280px. The header mark remains clear at 36px and 44px.
+The desktop profile shortcut is separated from report navigation at the viewport's lower-left edge.
+Mobile retains the header profile link and has no horizontal overflow.
+The favicon endpoint returns the shared vector mark. Two focused browser checks pass.
+Differences from references: teal replaces vermilion by prior user direction, and the new original mark replaces the arrow.

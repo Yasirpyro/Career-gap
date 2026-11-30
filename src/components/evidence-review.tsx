@@ -26,6 +26,7 @@ const statusLabel = (status: Match["status"]) =>
 export function EvidenceReview({
   planRevision = 0,
   initialReport,
+  onDraftChange,
   jobDescription,
   jobTitle,
   company,
@@ -35,6 +36,7 @@ export function EvidenceReview({
 }: {
   planRevision?: number;
   initialReport?: SavedReport;
+  onDraftChange?: (report: SavedReport) => void;
   jobDescription: string;
   jobTitle: string;
   company: string;
@@ -57,7 +59,7 @@ export function EvidenceReview({
     initialReport?.corrections ?? {},
   );
   const [announcement, setAnnouncement] = useState("");
-  const reportId = useRef(initialReport?.id ?? "");
+  const reportId = useRef(initialReport?.id ?? crypto.randomUUID());
   const createdAt = useRef(
     initialReport?.createdAt ?? new Date().toISOString(),
   );
@@ -69,6 +71,35 @@ export function EvidenceReview({
   }>(() => ({ key: planKey, tasks: initialReport?.roadmap ?? [] }));
   const currentRoadmap =
     roadmapSnapshot.key === planKey ? roadmapSnapshot.tasks : [];
+  const currentRoadmapKey = JSON.stringify(currentRoadmap);
+  useEffect(() => {
+    if (review.stage !== "success" || !onDraftChange) return;
+    onDraftChange({
+      id: reportId.current || "current-draft",
+      createdAt: createdAt.current,
+      cvText,
+      jobDescription,
+      jobTitle,
+      company,
+      hoursPerDay,
+      requirements,
+      matches: review.result.matches,
+      effortEstimates: review.result.effortEstimates,
+      corrections,
+      roadmap: JSON.parse(currentRoadmapKey) as RoadmapTask[],
+    });
+  }, [
+    review,
+    corrections,
+    currentRoadmapKey,
+    onDraftChange,
+    cvText,
+    jobDescription,
+    jobTitle,
+    company,
+    hoursPerDay,
+    requirements,
+  ]);
   function saveCurrentReport() {
     if (review.stage !== "success") return;
     try {

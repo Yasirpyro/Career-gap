@@ -68,6 +68,20 @@ Summarize findings only after sessions. Link fixes to observed issues and repeat
 
 ## Release status
 
-Deployment is deferred by user instruction until the complete product works end to end on localhost.
-No production URL or completed deployment is claimed here.
+The user deployed CareerGap to https://careergapanalyzer.vercel.app on 2026-11-30.
+Production Firebase authorization is verified. Draft retention, branding, and browser icon fixes pass local checks.
 The orchestrator records final checks and outstanding work in `progress.md`.
+
+## Final submission checklist — 2026-11-30
+
+| Item | Status |
+|---|---|
+| Public deployment | Live: https://careergapanalyzer.vercel.app; five public routes return HTTP 200 |
+| CV/JD extraction, evidence, corrections, scoring, roadmap | Covered by automated workflow checks |
+| Save/reopen/delete and PDF download | Covered by browser checks |
+| README, screenshots, interactive diagrams | Present |
+| Demo recording | Present: docs/demo/careergap-demo.webm |
+| Production Google sign-in | Production domain verified in Firebase authorized domains; user Google login check remains |
+| Unfinished analysis retention | Navigation and reload checks pass; explicit Start over clears draft |
+| Three to five student feedback sessions | Pending; do not claim completion |
+| Final submission form and required video length | Check organizer requirements before submission |

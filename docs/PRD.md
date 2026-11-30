@@ -309,4 +309,4 @@ Deny direct client Firestore access. Validate requests and enforce ownership ser
 Support profile clearing and account deletion, including child records.
 Use Firebase emulators for tests. Keep credentials server-only and never log submitted evidence.
 Cloud profiles sync across devices. Reports and PDF files remain in browser storage.
-Deployment remains deferred. Existing MVP user-testing work remains separately tracked.
+The user deployed to https://careergapanalyzer.vercel.app. MVP user testing remains separately tracked.

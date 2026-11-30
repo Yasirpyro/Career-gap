@@ -2,7 +2,9 @@
 import { JobLinkImport } from "./job-link-import";
 import { PdfCvUpload } from "./pdf-cv-upload";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { readDraft, writeDraft, DRAFT_KEY } from "@/lib/reports/draft";
+import type { SavedReport } from "@/lib/reports/storage";
 import type { z } from "zod";
 import Link from "next/link";
 import {
@@ -26,6 +28,10 @@ type ExtractionState =
   | { stage: "error"; error: ExtractionError };
 
 export function InputForm() {
+  const [ready, setReady] = useState(false);
+  const [draftError, setDraftError] = useState("");
+  const [draftReport, setDraftReport] = useState<SavedReport | null>(null);
+  const [resetVersion, setResetVersion] = useState(0);
   const [cvText, setCvText] = useState("");
   const [jobDescription, setJobDescription] = useState("");
   const [hoursPerDay, setHours] = useState(2);
@@ -44,6 +50,71 @@ export function InputForm() {
   }).success;
   const loading = extraction.stage === "loading";
 
+  useEffect(() => {
+    try {
+      const draft = readDraft();
+      if (draft) {
+        // Restore browser storage after hydration, before enabling the form.
+        /* eslint-disable react-hooks/set-state-in-effect */
+        setCvText(draft.cvText);
+        setJobDescription(draft.jobDescription);
+        setHours(draft.hoursPerDay);
+        setDraftReport(draft.report);
+        if (draft.extraction)
+          setExtraction({ stage: "success", result: draft.extraction });
+      }
+    } catch {
+      setDraftError(
+        "Your previous draft could not be restored. Start over to clear it.",
+      );
+    }
+    setReady(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, []);
+  useEffect(() => {
+    if (!ready) return;
+    try {
+      writeDraft({
+        cvText,
+        jobDescription,
+        hoursPerDay,
+        extraction: extraction.stage === "success" ? extraction.result : null,
+        report: draftReport,
+      });
+    } catch {
+      // Storage failure must not interrupt an analysis.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setDraftError(
+        "Browser storage is unavailable. Keep this page open or download your report.",
+      );
+    }
+  }, [ready, cvText, jobDescription, hoursPerDay, extraction, draftReport]);
+  const keepDraftReport = useCallback(
+    (report: SavedReport) => setDraftReport(report),
+    [],
+  );
+
+  function startOver() {
+    if (
+      !window.confirm(
+        "Start over and clear your current analysis? Saved reports and PDF CVs will remain.",
+      )
+    )
+      return;
+    resetExtraction();
+    setCvText("");
+    setJobDescription("");
+    setHours(2);
+    setPlanRevision(0);
+    setResetVersion((version) => version + 1);
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+      setDraftError("");
+    } catch {
+      setDraftError("The draft could not be cleared from browser storage.");
+    }
+  }
+
   useEffect(
     () => () => {
       request.current?.controller.abort();
@@ -53,6 +124,7 @@ export function InputForm() {
   );
 
   function resetExtraction() {
+    setDraftReport(null);
     requestSequence.current += 1;
     request.current?.controller.abort();
     request.current = null;
@@ -61,6 +133,7 @@ export function InputForm() {
 
   async function extractRequirements() {
     if (!valid || request.current) return;
+    setDraftReport(null);
     const id = ++requestSequence.current;
     const controller = new AbortController();
     request.current = { id, controller };
@@ -159,6 +232,7 @@ export function InputForm() {
     },
   ];
 
+  if (!ready) return <p>Restoring your analysis…</p>;
   return (
     <>
       <div className={`${styles.sectionTop} no-print`}>
@@ -171,10 +245,16 @@ export function InputForm() {
             Bring your experience and the opportunity you have in mind.
           </p>
         </div>
-        <Button variant="secondary" onClick={tryExample}>
-          Fill example <FileText size={16} />
-        </Button>
+        <div className={styles.reportActions}>
+          <Button variant="secondary" onClick={startOver}>
+            Start over
+          </Button>
+          <Button variant="secondary" onClick={tryExample}>
+            Fill example <FileText size={16} />
+          </Button>
+        </div>
       </div>
+      {draftError && <p role="alert">{draftError}</p>}
       <div className={`${styles.notice} no-print`}>
         <p>
           Extract the job requirements. Then review your CV evidence and see
@@ -248,6 +328,7 @@ export function InputForm() {
                 </div>
                 {field.id === "cv" && (
                   <PdfCvUpload
+                    key={resetVersion}
                     onUseText={(text) => {
                       resetExtraction();
                       setCvText(text);
@@ -256,6 +337,7 @@ export function InputForm() {
                 )}
                 {field.id === "job" && (
                   <JobLinkImport
+                    key={resetVersion}
                     value={jobDescription}
                     onImport={(text) => {
                       resetExtraction();
@@ -409,6 +491,9 @@ export function InputForm() {
       )}
       {extraction.stage === "success" && (
         <EvidenceReview
+          key={resetVersion}
+          initialReport={draftReport ?? undefined}
+          onDraftChange={keepDraftReport}
           planRevision={planRevision}
           jobDescription={jobDescription}
           jobTitle={extraction.result.jobTitle || "Target job"}
