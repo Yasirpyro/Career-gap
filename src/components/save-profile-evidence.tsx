@@ -21,6 +21,7 @@ export function SaveProfileEvidence({
   const [selected, setSelected] = useState<string[]>([]);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   const entries = requirements.flatMap((requirement) => {
     const match = matches.find((item) => item.requirementId === requirement.id);
     return match && (match.source === "user-confirmed" || match.evidence)
@@ -28,9 +29,10 @@ export function SaveProfileEvidence({
       : [];
   });
   async function save() {
-    if (!user) return;
+    if (!user || busy || !selected.length) return;
     setBusy(true);
     setMessage("");
+    setSaveFailed(false);
     try {
       const bytes = await crypto.subtle.digest(
         "SHA-256",
@@ -57,6 +59,7 @@ export function SaveProfileEvidence({
       });
       setMessage("Selected evidence saved to your skill profile.");
     } catch (error) {
+      setSaveFailed(true);
       setMessage(
         error instanceof Error ? error.message : "Save failed. Please retry.",
       );
@@ -70,12 +73,13 @@ export function SaveProfileEvidence({
         type="button"
         variant="secondary"
         aria-expanded={open}
+        disabled={busy}
         onClick={() => setOpen(!open)}
       >
         Add to skill profile
       </Button>
       {open && (
-        <div className={`surface ${styles.inputPanel}`}>
+        <div className={`surface ${styles.inputPanel}`} aria-busy={busy}>
           <h3>Choose evidence to keep</h3>
           <p>
             Only selected evidence syncs. Full reports and PDF CVs stay in this
@@ -87,6 +91,7 @@ export function SaveProfileEvidence({
             <label key={requirement.id} className={styles.profileChoice}>
               <input
                 type="checkbox"
+                disabled={busy}
                 checked={selected.includes(requirement.id)}
                 onChange={(event) =>
                   setSelected((current) =>
@@ -111,7 +116,7 @@ export function SaveProfileEvidence({
           >
             {busy ? "Saving evidence…" : "Save selected evidence"}
           </Button>
-          <p role="status">{message}</p>
+          {message && <p role={saveFailed ? "alert" : "status"}>{message}</p>}
         </div>
       )}
     </section>

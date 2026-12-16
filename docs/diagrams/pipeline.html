@@ -46,6 +46,7 @@
   </style>
   <main>
     <h1>CareerGap analysis pipeline</h1>
+<p>Two AI stages interpret requirements and match evidence. Job import and roadmap scheduling run in code.</p>
     <p>
       Select a stage to inspect its contract. The sample report opens directly
       at stage five.
@@ -74,7 +75,7 @@
     const stages = [
       [
         "Extract requirements",
-        "Validate the job description and check the request limit. Reuse a cached result when available. For new input, request structured requirements from Gemini and validate them. A transient failure or malformed result permits one retry.",
+        "Validate the job description and check the request limit. Reuse a cached result when available. For new input, request structured requirements from Gemini and validate them. A bounded Groq fallback handles transient provider failures.",
         "Job description only. The CV stays in the browser.",
         "Required and preferred items with eligibility flags, or a typed error with recovery options",
         "src/app/api/extract/route.ts",
@@ -95,7 +96,7 @@
       ],
       [
         "Build roadmap",
-        "Use the ranked gaps and daily hours to request fourteen days. Validate every daily budget, resource ID, portfolio deliverable, and day fourteen CV update. Retry invalid output once. Completion checkboxes update locally.",
+        "Use deterministic templates and catalog resources to schedule fourteen days within the daily budget. Each gap receives a portfolio deliverable. Day fourteen updates the CV. Completion checkboxes update locally.",
         "Ranked gaps and hours per day",
         "14-day roadmap",
         "src/app/api/roadmap/route.ts",

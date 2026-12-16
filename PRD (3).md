@@ -6,7 +6,7 @@
 **Goal:** Show a user how well their CV proves the skills a job needs. Show the gaps. Give a 14-day plan to close the most important ones.
 **Positioning:** "Don't just check if you're qualified. Find out what you can prove, what you're missing, and how to close the gap." This is not a keyword or ATS score checker.
 
-Agent rules are in `codex.md`. If `codex.md` and this file conflict, `codex.md` wins.
+Agent rules are in `[[AGENTS]]`. If `codex.md` and this file conflict, `codex.md` wins.
 
 ---
 
@@ -132,7 +132,7 @@ No database. No authentication. Add Supabase only if accounts become necessary.
 
 ## 5. Architecture
 
-### 5.1 Pipeline (client-driven, three routes)
+### 5.1 Pipeline (two AI stages and deterministic planning)
 
 ```
 Client -> POST /api/extract  (JD -> requirements)
@@ -141,7 +141,10 @@ Client -> POST /api/extract  (JD -> requirements)
        -> POST /api/roadmap  (top gaps + hoursPerDay -> 14-day plan)
 ```
 
-- Each route: validate input (Zod), call Gemini with structured output and temperature <= 0.2, validate output (Zod), retry once, return a typed error.
+- Extraction and matching validate input, request structured AI output, and validate the result with Zod.
+- Gemini is primary. Groq provides a bounded fallback on transient provider failures.
+- Public job-page cleanup and roadmap generation run in code.
+- Shared Redis caching encrypts results and deduplicates generation requests when configured.
 - Set `maxDuration = 60` on each route.
 - The UI shows the real stage names: Extracting job requirements, Reviewing CV evidence, Calculating readiness, Building improvement plan. No fake progress.
 - Target total time: 30-60 seconds.
@@ -274,3 +277,12 @@ A user can:
 8. Get a clear recommendation with reasons.
 9. Save and delete reports. Export to PDF.
 10. Complete the whole workflow without errors. If the API fails, the sample report still works.
+
+## Approved AI efficiency extension — 2026-12-14
+
+Exactly two stages use AI: requirement interpretation and contextual evidence matching.
+Gemini stays primary. The default Groq fallback is openai/gpt-oss-120b.
+Job-page parsing and 14-day planning are deterministic. Existing scoring and evidence verification remain in code.
+Redis is the shared cache and duplicate-request coordinator. Kafka is unnecessary for this request-response workload.
+Provider failure can still interrupt a request when all configured providers are unavailable.
+Live fallback and Redis verification require server credentials.

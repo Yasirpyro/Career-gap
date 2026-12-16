@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "@/styles/globals.css";
 export const metadata: Metadata = {
-  title: "CareerGap | CV evidence and job readiness",
+  title: "GapLoom | CV evidence and job readiness",
   description:
     "Compare CV evidence with a job and build a practical learning plan.",
 };

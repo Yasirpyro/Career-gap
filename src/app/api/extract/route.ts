@@ -2,14 +2,10 @@ import { z } from "zod";
 import { extractInputSchema, extractOutputSchema } from "@/lib/schemas/routes";
 import { requirementSchema } from "@/lib/schemas";
 import { errorResponse, RouteError } from "@/lib/ai/errors";
-import {
-  cacheOutput,
-  cachedInput,
-  hashInput,
-  rateLimit,
-  readJson,
-} from "@/lib/ai/guards";
+import { hashInput, rateLimit, readJson } from "@/lib/ai/guards";
 import { DEFAULT_MODEL, generateStructured } from "@/lib/ai/gemini";
+
+import { withCachedGeneration } from "@/lib/cache/generation";
 
 export const maxDuration = 60;
 export const runtime = "nodejs";
@@ -65,17 +61,16 @@ export async function POST(request: Request): Promise<Response> {
     if (!parsed.success) {
       throw new RouteError(
         "INVALID_INPUT",
-        "Enter a job description between 200 and 12,000 characters.",
+        "Enter a job description between 1 and 12,000 characters.",
         400,
       );
     }
     const model = process.env.GEMINI_MODEL?.trim() || DEFAULT_MODEL;
-    const key = hashInput("extract-v1", [model, parsed.data]);
-    const cached = cachedInput(key);
-    if (cached !== undefined)
-      return Response.json(outputSchema.parse(cached), {
-        headers: { "Cache-Control": "no-store" },
-      });
+    const key = hashInput("extract-v2", [
+      model,
+      process.env.GROQ_MODEL || "openai/gpt-oss-120b",
+      parsed.data,
+    ]);
     const existing = pending.get(key);
     if (existing)
       return Response.json(await existing, {
@@ -87,38 +82,43 @@ export async function POST(request: Request): Promise<Response> {
         "The service is busy. Please try again shortly.",
         429,
       );
-    const generation = generateStructured({
-      system: SYSTEM,
-      input: delimit(parsed.data.jobDescription),
-      schema: generationSchema,
-      jsonSchema: z.toJSONSchema(generationSchema),
-      validate(value) {
-        if (value.requirements.length === 0) {
-          throw new RouteError(
-            "NO_REQUIREMENTS",
-            "No job requirements were found. Try a more detailed job description.",
-            422,
-          );
-        }
-        outputSchema.parse(value);
-        if (
-          value.requirements.some(
-            (requirement) =>
-              requirement.mandatory && requirement.importance !== "required",
-          )
-        ) {
-          throw new Error("Preferred criteria cannot be mandatory.");
-        }
-      },
-    })
-      .then((result) => {
-        const output = outputSchema.parse(result);
-        cacheOutput(key, output);
-        return output;
-      })
-      .finally(() => {
-        pending.delete(key);
-      });
+    const generation = withCachedGeneration({
+      key,
+      schema: outputSchema,
+      generate: () =>
+        generateStructured({
+          stage: "extract",
+          maxOutputTokens: 4096,
+          system: SYSTEM,
+          input: delimit(parsed.data.jobDescription),
+          schema: generationSchema,
+          jsonSchema: z.toJSONSchema(generationSchema),
+          validate(value) {
+            if (value.requirements.length === 0) {
+              throw new RouteError(
+                "NO_REQUIREMENTS",
+                "No job requirements were found. Try a more detailed job description.",
+                422,
+              );
+            }
+            outputSchema.parse(value);
+            if (
+              value.requirements.some(
+                (requirement) =>
+                  requirement.mandatory &&
+                  requirement.importance !== "required",
+              )
+            ) {
+              throw new Error("Preferred criteria cannot be mandatory.");
+            }
+          },
+        }).then((result) => {
+          const output = outputSchema.parse(result);
+          return output;
+        }),
+    }).finally(() => {
+      pending.delete(key);
+    });
     pending.set(key, generation);
     return Response.json(await generation, {
       headers: { "Cache-Control": "no-store" },

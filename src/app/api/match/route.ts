@@ -4,13 +4,9 @@ import { matchInputSchema, matchOutputSchema } from "@/lib/schemas/routes";
 import { verifyEvidence } from "@/lib/engine/evidence";
 import { DEFAULT_MODEL, generateStructured } from "@/lib/ai/gemini";
 import { errorResponse, RouteError } from "@/lib/ai/errors";
-import {
-  cacheOutput,
-  cachedInput,
-  hashInput,
-  rateLimit,
-  readJson,
-} from "@/lib/ai/guards";
+import { hashInput, rateLimit, readJson } from "@/lib/ai/guards";
+
+import { withCachedGeneration } from "@/lib/cache/generation";
 
 export const maxDuration = 60;
 export const runtime = "nodejs";
@@ -93,12 +89,11 @@ export async function POST(request: Request): Promise<Response> {
       );
     }
     const model = process.env.GEMINI_MODEL?.trim() || DEFAULT_MODEL;
-    const key = hashInput("match-v1", [model, parsed.data]);
-    const cached = cachedInput(key);
-    if (cached !== undefined)
-      return Response.json(matchOutputSchema.parse(cached), {
-        headers: { "Cache-Control": "no-store" },
-      });
+    const key = hashInput("match-v2", [
+      model,
+      process.env.GROQ_MODEL || "openai/gpt-oss-120b",
+      parsed.data,
+    ]);
     const existing = pending.get(key);
     if (existing)
       return Response.json(await existing, {
@@ -110,56 +105,60 @@ export async function POST(request: Request): Promise<Response> {
         "The service is busy. Please try again shortly.",
         429,
       );
-    const generation = generateStructured({
-      system: SYSTEM,
-      input: `<cv>\n${escaped(cvText)}\n</cv>\n<requirements>\n${escaped(JSON.stringify(requirements))}\n</requirements>`,
-      schema: proposedOutputSchema,
-      jsonSchema: z.toJSONSchema(proposedOutputSchema),
-      validate(value) {
-        validateIds(value.matches, ids);
-        validateIds(value.effortEstimates, ids);
-      },
-    })
-      .then((result) => {
-        const matches = requirements.map((requirement) => {
-          const proposed = result.matches.find(
-            (match) => match.requirementId === requirement.id,
-          )!;
-          const needsEvidence =
-            proposed.status === "matched" || proposed.status === "weak";
-          const evidence = needsEvidence
-            ? verifyEvidence(cvText, proposed.evidence)
-            : null;
-          const evidenceRejected = needsEvidence && evidence === null;
-          return {
-            ...proposed,
-            source: "cv" as const,
-            evidence,
-            evidenceRejected,
-            ...(evidenceRejected
-              ? {
-                  status: "unknown" as const,
-                  explanation:
-                    "The proposed evidence could not be verified in your CV. Review this requirement or add supporting detail.",
-                  confidence: 0,
-                }
-              : {}),
-          };
-        });
-        const output = matchOutputSchema.parse({
-          matches,
-          effortEstimates: requirements.map((requirement) =>
-            result.effortEstimates.find(
-              (estimate) => estimate.requirementId === requirement.id,
-            )!,
-          ),
-        });
-        cacheOutput(key, output);
-        return output;
-      })
-      .finally(() => {
-        pending.delete(key);
-      });
+    const generation = withCachedGeneration({
+      key,
+      schema: matchOutputSchema,
+      generate: () =>
+        generateStructured({
+          stage: "match",
+          maxOutputTokens: 6144,
+          system: SYSTEM,
+          input: `<cv>\n${escaped(cvText)}\n</cv>\n<requirements>\n${escaped(JSON.stringify(requirements))}\n</requirements>`,
+          schema: proposedOutputSchema,
+          jsonSchema: z.toJSONSchema(proposedOutputSchema),
+          validate(value) {
+            validateIds(value.matches, ids);
+            validateIds(value.effortEstimates, ids);
+          },
+        }).then((result) => {
+          const matches = requirements.map((requirement) => {
+            const proposed = result.matches.find(
+              (match) => match.requirementId === requirement.id,
+            )!;
+            const needsEvidence =
+              proposed.status === "matched" || proposed.status === "weak";
+            const evidence = needsEvidence
+              ? verifyEvidence(cvText, proposed.evidence)
+              : null;
+            const evidenceRejected = needsEvidence && evidence === null;
+            return {
+              ...proposed,
+              source: "cv" as const,
+              evidence,
+              evidenceRejected,
+              ...(evidenceRejected
+                ? {
+                    status: "unknown" as const,
+                    explanation:
+                      "The proposed evidence could not be verified in your CV. Review this requirement or add supporting detail.",
+                    confidence: 0,
+                  }
+                : {}),
+            };
+          });
+          const output = matchOutputSchema.parse({
+            matches,
+            effortEstimates: requirements.map((requirement) =>
+              result.effortEstimates.find(
+                (estimate) => estimate.requirementId === requirement.id,
+              )!,
+            ),
+          });
+          return output;
+        }),
+    }).finally(() => {
+      pending.delete(key);
+    });
     pending.set(key, generation);
     return Response.json(await generation, {
       headers: { "Cache-Control": "no-store" },

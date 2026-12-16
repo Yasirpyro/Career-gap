@@ -1,15 +1,17 @@
 import { expect, test } from "@playwright/test";
+import { openMainNavigation } from "../fixtures/main-navigation";
 
 test("uses one distinct profile shortcut and the shared brand icon", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  const nav = await openMainNavigation(page);
   await expect(
-    page
-      .getByRole("navigation", { name: "Main navigation" })
-      .getByRole("link", { name: "Skill profile" }),
+    nav.getByRole("link", { name: "Skill profile" }),
   ).toBeVisible();
+  const openMenu = page.locator("header details[open] > summary");
+  if (await openMenu.isVisible()) await openMenu.click();
   const rail = page.locator('aside[aria-label="Quick navigation"]');
   await expect(rail.locator('a[aria-label="Skill profile"]')).toHaveCount(
     1,
@@ -24,7 +26,7 @@ test("uses one distinct profile shortcut and the shared brand icon", async ({
     expect(profile!.y).toBeGreaterThan(reports!.y + reports!.height + 30);
   }
   await expect(
-    page.getByRole("link", { name: "CareerGap home" }).locator("svg"),
+    page.getByRole("link", { name: "GapLoom home" }).locator("svg"),
   ).toHaveCount(1);
   const icon = await page.request.get("/icon.svg");
   expect(icon.ok()).toBe(true);

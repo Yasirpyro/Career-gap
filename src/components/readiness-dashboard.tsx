@@ -1,19 +1,19 @@
+import type { ReactNode } from "react";
 import { LiveRoadmap } from "./live-roadmap";
 import type { z } from "zod";
 import type { Match, Requirement, RoadmapTask } from "@/lib/schemas";
 import type { matchOutputSchema } from "@/lib/schemas/routes";
 import { computeReadiness, type ReadinessResult } from "@/lib/engine/readiness";
 import { Button } from "./ui/button";
-import { ReadinessArc } from "./readiness-arc";
+import { ReadinessSummary } from "./readiness-summary";
 import styles from "./screens.module.css";
 
 type Estimates = z.infer<typeof matchOutputSchema>["effortEstimates"];
 const statuses = ["matched", "weak", "missing", "unknown"] as const;
-const formatScore = (score: number | null) =>
-  score === null ? "—" : `${Math.round(score * 10) / 10}%`;
 
 export function ReadinessDashboard({
   jobTitle,
+  actions,
   hoursPerDay,
   requirements,
   matches,
@@ -23,6 +23,7 @@ export function ReadinessDashboard({
   onRoadmapChange,
 }: {
   jobTitle: string;
+  actions?: ReactNode;
   hoursPerDay: number;
   requirements: Requirement[];
   matches: Match[];
@@ -53,52 +54,23 @@ export function ReadinessDashboard({
       className={styles.liveReadiness}
     >
       <h2 id="live-readiness-title">Your readiness, with evidence</h2>
-      <section
-        className={styles.summaryGrid}
-        aria-label="Live readiness summary"
-      >
-        <div className={`surface ${styles.arcSummary}`}>
-          <h3 className={styles.arcJobTitle}>{jobTitle}</h3>
-          <ReadinessArc
-            score={readiness.readinessScore}
-            assessed={assessed}
-            matched={readiness.counts.matched}
-            total={readiness.coverage.total}
-          />
-          <div>
-            <h3>{readiness.recommendation.type}</h3>
-            <p>
-              Based on {assessed} of {readiness.coverage.total} requirements.{" "}
-              {readiness.coverage.unknown} unknown.
-            </p>
-            {readiness.readinessScore === null && (
-              <p>
-                No requirements can be assessed yet. Review the unknown
-                assessments to add context.
-              </p>
-            )}
-            <p className={styles.smallCopy}>
-              This is an evidence-readiness estimate, not an ATS score or hiring
-              probability.
-            </p>
-          </div>
-        </div>
-        <div className={`surface ${styles.breakdown}`}>
-          <div>
-            <span>Required</span>
-            <strong>{formatScore(readiness.requiredScore)}</strong>
-          </div>
-          <div>
-            <span>Preferred</span>
-            <strong>{formatScore(readiness.preferredScore)}</strong>
-          </div>
-          <p className={styles.smallCopy}>
-            Required evidence carries 70% of the score. Preferred evidence
-            carries 30%. If only one group can be assessed, it carries the full
-            score. A dash means no assessed requirements.
-          </p>
-        </div>
-      </section>
+      <ReadinessSummary
+        jobTitle={jobTitle}
+        score={readiness.readinessScore}
+        required={readiness.requiredScore}
+        preferred={readiness.preferredScore}
+        assessed={assessed}
+        matched={readiness.counts.matched}
+        total={readiness.coverage.total}
+        recommendation={readiness.recommendation.type}
+        label="Live readiness summary"
+      />
+      {actions}
+      <nav aria-label="Report sections">
+        <a href="#evidence-assessments">Review evidence</a>
+        {" · "}
+        <a href="#learning-gaps">Priority gaps</a>
+      </nav>
       <div className={styles.statusCounts} aria-label="Assessment counts">
         {statuses.map((status) => (
           <span key={status} className={`status-badge status-${status}`}>
@@ -138,7 +110,11 @@ export function ReadinessDashboard({
           not decide whether you should get the job.
         </p>
       </div>
-      <section className={styles.liveGaps} aria-labelledby="live-gaps-title">
+      <section
+        id="learning-gaps"
+        className={styles.liveGaps}
+        aria-labelledby="live-gaps-title"
+      >
         <h3 id="live-gaps-title">Your priority learning gaps</h3>
         {readiness.gaps.length === 0 ? (
           <p className={styles.extractionScope}>

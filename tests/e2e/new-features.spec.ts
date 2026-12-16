@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openMainNavigation } from "../fixtures/main-navigation";
 
 test("imports a public job without moving the aligned text fields", async ({
   page,
@@ -88,8 +89,7 @@ test("profile offers optional Google sign-in and keeps guest analysis available"
     path: `docs/design/screenshots/skill-profile-${page.viewportSize()!.width}.png`,
     fullPage: true,
   });
-  await page
-    .getByRole("navigation", { name: "Main navigation" })
+  await (await openMainNavigation(page))
     .getByRole("link", { name: "Your fit" })
     .click();
   await expect(page.locator("#cv")).toBeVisible();

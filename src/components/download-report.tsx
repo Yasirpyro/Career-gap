@@ -24,7 +24,7 @@ export function DownloadReport({
       const a = document.createElement("a");
       a.href = url;
       a.download =
-        "CareerGap-" +
+        "GapLoom-" +
         (report.jobTitle.replace(/[^a-z0-9]+/gi, "-").slice(0, 70) ||
           "report") +
         ".pdf";

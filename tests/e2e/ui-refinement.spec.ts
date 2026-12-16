@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { savedReport } from "../fixtures/saved-report";
+import { openMainNavigation } from "../fixtures/main-navigation";
 
 test("uses readable body typography, ordered navigation and direct PDF download", async ({
   page,
@@ -15,7 +16,7 @@ test("uses readable body typography, ordered navigation and direct PDF download"
     savedReport,
   );
   await page.goto("/reports?id=" + savedReport.id);
-  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  const nav = await openMainNavigation(page);
   expect(await nav.getByRole("link").allTextContents()).toEqual([
     "Overview",
     "Your fit",
@@ -45,7 +46,7 @@ test("uses readable body typography, ordered navigation and direct PDF download"
     .getByRole("button", { name: "Download PDF report", exact: true })
     .click();
   const file = await download;
-  expect(file.suggestedFilename()).toMatch(/^CareerGap-.+\.pdf$/);
+  expect(file.suggestedFilename()).toMatch(/^GapLoom-.+\.pdf$/);
   await file.saveAs(info.outputPath("downloaded-report.pdf"));
   expect(await file.failure()).toBeNull();
   await expect(

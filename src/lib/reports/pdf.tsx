@@ -69,9 +69,9 @@ export async function createReportPdf(report: SavedReport): Promise<Blob> {
     report.effortEstimates,
   );
   const content = (
-    <Document title={"CareerGap - " + report.jobTitle} author="CareerGap">
+    <Document title={"GapLoom - " + report.jobTitle} author="GapLoom">
       <Page size="A4" style={styles.page}>
-        <Text style={styles.title}>CareerGap</Text>
+        <Text style={styles.title}>GapLoom</Text>
         <Text style={{ fontSize: 17, marginBottom: 5 }}>
           {words(report.jobTitle)}
         </Text>
@@ -208,7 +208,7 @@ export async function createReportPdf(report: SavedReport): Promise<Blob> {
           fixed
           style={styles.footer}
           render={({ pageNumber, totalPages }) =>
-            "CareerGap | " + pageNumber + " / " + totalPages
+            "GapLoom | " + pageNumber + " / " + totalPages
           }
         />
       </Page>

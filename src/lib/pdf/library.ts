@@ -45,7 +45,7 @@ function openDatabase(): Promise<IDBDatabase> {
       window.clearTimeout(timer);
       reject(
         new Error(
-          "Close other CareerGap tabs, then retry loading your saved PDFs.",
+          "Close other GapLoom tabs, then retry loading your saved PDFs.",
         ),
       );
     };

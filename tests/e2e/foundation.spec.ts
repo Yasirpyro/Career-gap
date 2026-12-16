@@ -18,6 +18,11 @@ test("foundation input and sample report work without API calls", async ({ page 
   const cv = page.getByRole("textbox", { name: "Your CV" });
   const job = page.getByRole("textbox", { name: "Target Job" });
   const check = page.getByRole("button", { name: "Extract job requirements", exact: true });
+  await expect(page.getByRole("button", { name: "Start over" })).toHaveCount(0);
+  if (page.viewportSize()?.width === 360) {
+    const box = await cv.boundingBox();
+    expect(box?.y).toBeLessThan(600);
+  }
   await expect(check).toBeDisabled();
   await cv.fill("Too short");
   await job.fill("Too short");
@@ -49,8 +54,11 @@ test("foundation input and sample report work without API calls", async ({ page 
   await expect(summary).toContainText("Based on 6 of 7 requirements. 1 unknown.");
   await expect(summary).toContainText("Apply While Learning");
   await expect(summary).toContainText("not an ATS score or hiring probability");
-  await expect(page.locator("details")).toHaveCount(14);
-  const lastDay = page.locator("details").last();
+  await summary.getByText("How this score works", { exact: true }).click();
+  await expect(summary.getByText(/Required evidence carries 70%/)).toBeVisible();
+  const days = page.locator("#roadmap details");
+  await expect(days).toHaveCount(14);
+  const lastDay = days.last();
   await expect(lastDay.locator("summary")).toContainText("Day 14");
   await lastDay.locator("summary").click();
   await expect(lastDay).toHaveAttribute("open", "");

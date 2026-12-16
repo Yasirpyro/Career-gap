@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, CircleHelp } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { sample, resources } from "@/components/sample";
-import { ScoreRing } from "@/components/score-ring";
+import { ReadinessSummary } from "@/components/readiness-summary";
 import { Button } from "@/components/ui/button";
 import styles from "@/components/screens.module.css";
 
@@ -25,36 +25,20 @@ export default function ReportPage() {
           Sample report · illustrative CV
         </span>
       </div>
-      <section className={styles.summaryGrid} aria-label="Readiness summary">
-        <div className={`surface ${styles.summaryScore}`}>
-          <ScoreRing score={sample.readinessScore} />
-          <div>
-            <h2>{sample.recommendation.type}</h2>
-            <p>
-              Based on {assessed} of {sample.coverage.total} requirements.{" "}
-              {sample.coverage.unknown} unknown.
-            </p>
-            <p className={styles.smallCopy}>
-              This is an evidence-readiness estimate, not an ATS score or hiring
-              probability.
-            </p>
-          </div>
-        </div>
-        <div className={`surface ${styles.breakdown}`}>
-          <div>
-            <span>Required</span>
-            <strong>{sample.requiredScore}%</strong>
-          </div>
-          <div>
-            <span>Preferred</span>
-            <strong>{sample.preferredScore}%</strong>
-          </div>
-          <p className={styles.smallCopy}>
-            Required evidence carries 70% of the score. Preferred evidence
-            carries 30%.
-          </p>
-        </div>
-      </section>
+      <ReadinessSummary
+        headingLevel={2}
+        jobTitle={sample.jobTitle}
+        score={sample.readinessScore}
+        required={sample.requiredScore}
+        preferred={sample.preferredScore}
+        assessed={assessed}
+        matched={
+          sample.matches.filter((match) => match.status === "matched").length
+        }
+        total={sample.coverage.total}
+        recommendation={sample.recommendation.type}
+        label="Readiness summary"
+      />
       <div className={styles.statusCounts}>
         {statuses.map((status) => (
           <span key={status} className={`status-badge status-${status}`}>

@@ -12,7 +12,7 @@
   overflow: visible;
 }
 .ring {
-  transition: opacity 160ms ease-out;
+  transition: opacity var(--duration-quick) var(--ease-out);
 }
 .track,
 .fill {
@@ -46,6 +46,19 @@
   font-size: 56px;
   font-weight: 300;
   font-variant-numeric: tabular-nums;
+  animation: number-pop-in var(--duration-very-slow) var(--ease-bounce) both;
+}
+@keyframes number-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--distance-base)) scale(var(--scale-large));
+    filter: blur(var(--blur-small));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
 }
 .center small {
   display: block;

@@ -56,6 +56,14 @@ describe("safe job fetching", () => {
     expect(mocks.lookup).toHaveBeenNthCalledWith(2, "other.example", { all: true });
     expect(mocks.request).toHaveBeenCalledTimes(1);
   });
+  it("follows a relative redirect and returns its canonical source URL", async () => {
+    reply(302, { location: "/new-job#apply" });
+    reply(200, { "content-type": "text/html; charset=utf-8" });
+    await expect(fetchJobPage("https://example.com/job")).resolves.toMatchObject({
+      sourceUrl: "https://example.com/new-job",
+      html: "<main>Python required.</main>",
+    });
+  });
   it("bounds DNS resolution time", async () => {
     vi.useFakeTimers();
     mocks.lookup.mockImplementation(() => new Promise(() => {}));
@@ -68,6 +76,8 @@ describe("safe job fetching", () => {
     reply(200, { "content-type": "text/html" }, "x".repeat(2_000_001));
     await expect(fetchJobPage("https://example.com/job")).rejects.toMatchObject({ code: "INVALID_INPUT" });
     reply(200, { "content-type": "application/pdf" });
+    await expect(fetchJobPage("https://example.com/job")).rejects.toMatchObject({ code: "INVALID_INPUT" });
+    reply(200, { "content-type": "text/html", "content-length": "2000001" });
     await expect(fetchJobPage("https://example.com/job")).rejects.toMatchObject({ code: "INVALID_INPUT" });
   });
 });

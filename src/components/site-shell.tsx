@@ -5,6 +5,7 @@ import {
   FileText,
   House,
   FolderOpen,
+  Menu,
   UserRound,
 } from "lucide-react";
 import { BrandMark } from "./brand-mark";
@@ -39,31 +40,38 @@ export function SiteShell({
       icon: FolderOpen,
     },
   ];
+  const navigationLinks = links.map((link) => (
+    <Link
+      key={link.key}
+      href={link.href}
+      aria-current={active === link.key ? "page" : undefined}
+    >
+      {link.label}
+    </Link>
+  ));
   return (
     <div className={`page-shell ${styles.shell}`}>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
       <header className={styles.header}>
-        <Link href="/" className={styles.brand} aria-label="CareerGap home">
+        <Link href="/" className={styles.brand} aria-label="GapLoom home">
           <span className={styles.brandMark}>
             <BrandMark />
           </span>
           <span>
-            CareerGap<span className={styles.brandDot}>.</span>
+            GapLoom<span className={styles.brandDot}>.</span>
           </span>
         </Link>
         <nav aria-label="Main navigation" className={styles.navigation}>
-          {links.map((link) => (
-            <Link
-              key={link.key}
-              href={link.href}
-              aria-current={active === link.key ? "page" : undefined}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navigationLinks}
         </nav>
+        <details key={active} className={styles.mobileNavigation}>
+          <summary>
+            <Menu size={18} aria-hidden="true" /> Menu
+          </summary>
+          <nav aria-label="Main navigation">{navigationLinks}</nav>
+        </details>
         <Link
           href="/analyze"
           className={`pill-button pill-secondary ${styles.headerAction}`}

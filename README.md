@@ -120,7 +120,8 @@ See the [product requirements](docs/PRD.md) and [submission guide](docs/submissi
 ## Privacy and operational limits
 
 Live extraction sends the job description to Gemini through the server.
-Matching sends the CV and requirements. Roadmap generation sends gaps and the study budget.
+Matching sends the CV and requirements. Gemini is primary; Groq can receive these inputs when fallback is needed.
+Public job-page cleanup and roadmap scheduling run in code. They make no AI generation requests.
 The application does not log CV or job text.
 Optional Google accounts store private skill evidence profiles in Firebase. Full reports and PDFs stay local.
 
@@ -133,7 +134,7 @@ The server temporarily caches validated results by an input hash for 15 minutes,
 Each API stage permits 10 requests per IP per minute, with at most 2,000 active rate buckets.
 These controls use process memory. Restarts clear them; separate instances do not share them.
 IP identification depends on trusted proxy headers. These limits are not a distributed abuse-control service.
-Gemini processes submitted data under the provider's applicable terms.
+Gemini and Groq process submitted data under their applicable terms.
 
 The user deployed the app to https://careergapanalyzer.vercel.app on 2026-11-30.
 
@@ -221,3 +222,22 @@ NEXT_PUBLIC_FIREBASE_APP_ID=your-web-app-id
 
 Use demo-careergap for both client and server project IDs when running emulators.
 Firebase web configuration identifies the project. Admin credentials remain private and must never use NEXT_PUBLIC prefixes.
+
+## Two-stage AI and shared caching
+
+Only requirement interpretation and contextual CV evidence matching use AI.
+The roadmap uses deterministic templates and catalog resources within the daily budget.
+Gemini remains primary. Groq defaults to `openai/gpt-oss-120b` as the structured-output fallback.
+Fallback improves availability when one provider is overloaded. Both providers can still become unavailable.
+
+Set server-only `GROQ_API_KEY` in `.env.local`. `GROQ_MODEL` can override the fallback model.
+For shared caching, configure `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, and `CACHE_ENCRYPTION_KEY`.
+Generate the encryption key with `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+Keep all values private. The example file contains variable names only.
+
+Redis stores encrypted, short-lived results and coordinates duplicate requests across instances.
+Cached payloads expire after 15 minutes. Local fallback operates when shared caching is unconfigured.
+The shared namespace keeps at most 100 cached results. Duplicate waiters stop after 50 seconds with a retry response.
+Redis failure before acquiring a lease falls back to local generation. Failure while waiting returns a retry response.
+Concurrency and generation-start limits remain per instance. Shared caching does not create a global spending limit.
+Provider and Redis integration remain unverified until their credentials are configured and live checks pass.

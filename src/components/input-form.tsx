@@ -30,6 +30,7 @@ type ExtractionState =
 export function InputForm() {
   const [ready, setReady] = useState(false);
   const [draftError, setDraftError] = useState("");
+  const [draftRestored, setDraftRestored] = useState(false);
   const [draftReport, setDraftReport] = useState<SavedReport | null>(null);
   const [resetVersion, setResetVersion] = useState(0);
   const [cvText, setCvText] = useState("");
@@ -60,6 +61,7 @@ export function InputForm() {
         setJobDescription(draft.jobDescription);
         setHours(draft.hoursPerDay);
         setDraftReport(draft.report);
+        setDraftRestored(true);
         if (draft.extraction)
           setExtraction({ stage: "success", result: draft.extraction });
       }
@@ -102,6 +104,7 @@ export function InputForm() {
     )
       return;
     resetExtraction();
+    setDraftRestored(false);
     setCvText("");
     setJobDescription("");
     setHours(2);
@@ -232,38 +235,41 @@ export function InputForm() {
     },
   ];
 
-  if (!ready) return <p>Restoring your analysis…</p>;
+  if (!ready) return <p role="status">Restoring your analysis…</p>;
   return (
     <>
-      <div className={`${styles.sectionTop} no-print`}>
+      <div className={`${styles.analysisIntro} no-print`}>
         <div>
-          <h1 className="page-heading">
-            A little context.
-            <br />A clearer next step.
-          </h1>
+          <h1 className="page-heading">Check your fit</h1>
           <p className="muted-copy">
-            Bring your experience and the opportunity you have in mind.
+            Add your CV and the target job to see what your experience supports.
           </p>
         </div>
-        <div className={styles.reportActions}>
-          <Button variant="secondary" onClick={startOver}>
-            Start over
-          </Button>
+        <div className={styles.analysisTools}>
           <Button variant="secondary" onClick={tryExample}>
             Fill example <FileText size={16} />
           </Button>
+          <Link href="/report" className={styles.textLink}>
+            Try example report <ArrowUpRight size={16} />
+          </Link>
+          {(cvText || jobDescription || hoursPerDay !== 2 || draftError) && (
+            <button
+              type="button"
+              className={styles.resetDraft}
+              onClick={startOver}
+            >
+              Start over
+            </button>
+          )}
         </div>
       </div>
       {draftError && <p role="alert">{draftError}</p>}
-      <div className={`${styles.notice} no-print`}>
-        <p>
-          Extract the job requirements. Then review your CV evidence and see
-          where to focus.
+      {draftRestored && !draftError && (
+        <p className={styles.extractionScope} aria-live="polite">
+          Your draft was restored from this browser. Continue where you left
+          off, or choose Start over for a new analysis.
         </p>
-        <Link href="/report" className={styles.textLink}>
-          Try example report <ArrowUpRight size={16} />
-        </Link>
-      </div>
+      )}
       <form
         className="no-print"
         onSubmit={(event) => {
@@ -349,6 +355,11 @@ export function InputForm() {
             );
           })}
         </div>
+        <p className={`${styles.privacy} ${styles.extractionHelper}`}>
+          Your job description and CV evidence review use Google Gemini, with
+          Groq as a fallback. Planning runs without AI. Saved reports stay in
+          this browser. Only evidence you choose to save syncs to your account.
+        </p>
         <div className={styles.formBottom}>
           <label className={styles.hoursLabel} htmlFor="hours">
             Daily learning time
@@ -503,10 +514,6 @@ export function InputForm() {
           requirements={extraction.result.requirements}
         />
       )}
-      <p className={`${styles.privacy} ${styles.extractionHelper}`}>
-        Saved reports stay in your browser. Your skill profile syncs to your
-        account.
-      </p>
     </>
   );
 }

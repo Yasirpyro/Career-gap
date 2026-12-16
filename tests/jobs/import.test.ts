@@ -8,9 +8,18 @@ describe("job import boundaries", () => {
     expect(isPublicAddress("8.8.8.8")).toBe(true);
     expect(isPublicAddress("2606:4700:4700::1111")).toBe(true);
   });
+  it("blocks special prefixes without excluding adjacent public addresses", () => {
+    for (const address of ["192.0.2.1", "198.51.100.1", "203.0.113.1", "2001:1ff::1", "2001:0db8::1", "3fff:0fff::1"]) {
+      expect(isPublicAddress(address), address).toBe(false);
+    }
+    for (const address of ["192.0.43.8", "198.51.101.1", "203.0.114.1", "2001:4860:4860::8888"]) {
+      expect(isPublicAddress(address), address).toBe(true);
+    }
+  });
   it("rejects credentials, unsupported schemes and LinkedIn", () => {
     for (const url of ["file:///etc/passwd", "http://127.1", "https://user:secret@example.com", "https://www.linkedin.com/jobs/view/123", "http://example.com:3000"]) expect(() => validateJobUrl(url)).toThrow();
     expect(validateJobUrl("https://example.com/job#apply").href).toBe("https://example.com/job");
+    expect(() => validateJobUrl("https://www.linkedin.com./jobs/view/123")).toThrow();
   });
   it("uses structured job content without page chrome", () => {
     const text = extractPageText(`<nav>Subscribe now</nav><script type="application/ld+json">{"@type":"JobPosting","title":"Developer","description":"<p>Must know TypeScript.</p>"}</script>`);

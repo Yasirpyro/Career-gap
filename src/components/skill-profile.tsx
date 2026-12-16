@@ -38,6 +38,7 @@ function SkillProfileContent({
   const [evidence, setEvidence] = useState<EvidenceEntry[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
   const [message, setMessage] = useState("");
+  const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
@@ -53,10 +54,11 @@ function SkillProfileContent({
           setLoaded(true);
           setEvidence(parsed.evidence);
           setProjects(parsed.projects);
-          setMessage("");
+          setFailed(false);
         }
       })
       .catch((error) => {
+        if (active) setFailed(true);
         if (active)
           setMessage(
             error instanceof Error
@@ -72,6 +74,7 @@ function SkillProfileContent({
     if (!user || busy) return;
     setBusy(true);
     setMessage("");
+    setFailed(false);
     try {
       await profileRequest(user, path, method, body);
       setRevision((value) => value + 1);
@@ -79,6 +82,7 @@ function SkillProfileContent({
       if (method === "POST") setDraft(emptyProject);
       if (path === "/account") await logOut();
     } catch (error) {
+      setFailed(true);
       setMessage(
         error instanceof Error ? error.message : "Update failed. Please retry.",
       );
@@ -275,6 +279,7 @@ function SkillProfileContent({
                 Project title
                 <input
                   className="text-field"
+                  disabled={busy}
                   required
                   maxLength={160}
                   value={draft.title}
@@ -287,6 +292,7 @@ function SkillProfileContent({
                 What did you build?
                 <textarea
                   className="text-field"
+                  disabled={busy}
                   required
                   maxLength={4000}
                   value={draft.description}
@@ -299,6 +305,7 @@ function SkillProfileContent({
                 Project link (optional)
                 <input
                   className="text-field"
+                  disabled={busy}
                   type="url"
                   pattern="https://.*"
                   placeholder="https://"
@@ -312,6 +319,7 @@ function SkillProfileContent({
                 Skills (separate with commas)
                 <input
                   className="text-field"
+                  disabled={busy}
                   required
                   value={draft.skills}
                   onChange={(event) =>
@@ -327,6 +335,7 @@ function SkillProfileContent({
                   <Button
                     type="button"
                     variant="secondary"
+                    disabled={busy}
                     onClick={() => setDraft(emptyProject)}
                   >
                     Cancel editing
@@ -368,11 +377,15 @@ function SkillProfileContent({
               </Button>
             </div>
           </section>
-          <p role="status">{message}</p>
-          {message && (
+          {message && <p role={failed ? "alert" : "status"}>{message}</p>}
+          {failed && (
             <Button
               variant="secondary"
-              onClick={() => setRevision((value) => value + 1)}
+              onClick={() => {
+                setMessage("");
+                setFailed(false);
+                setRevision((value) => value + 1);
+              }}
             >
               Reload profile
             </Button>

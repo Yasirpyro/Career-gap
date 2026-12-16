@@ -1,0 +1,258 @@
+{
+  "main": {
+    "id": "fbcac40fb0302698",
+    "type": "split",
+    "children": [
+      {
+        "id": "34d95022773cdc58",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "94db741497f6db37",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "PRD (3).md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "PRD (3)"
+            }
+          },
+          {
+            "id": "71caa151f4ad26ce",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "b4c1ce66e644d283",
+    "type": "split",
+    "children": [
+      {
+        "id": "5f109595c05fe8e1",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "15c94d26f8231ab7",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "46ad44d149cb7bed",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "e240d4f04c326bec",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "17fe9e07e1bc6940",
+    "type": "split",
+    "children": [
+      {
+        "id": "6c325080fcd293d4",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "f282f717bf6e93d0",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": true,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "8e362502a8cf6b57",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "8622a1d3216f6935",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "dbbbb7e8c8f033f7",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "e5216fc2a0b7fa05",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": true,
+                "showSearch": true,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "71caa151f4ad26ce",
+  "lastOpenFiles": [
+    "tests/e2e/artifacts/ui-refinement-uses-readabl-c1b17-ion-and-direct-PDF-download-desktop-1280/downloaded-report.pdf",
+    "tests/e2e/artifacts/persistence-saves-correcte-0958b-nts-and-deletes-app-storage-desktop-1280/saved-report.pdf",
+    "tests/e2e/artifacts/ui-refinement-uses-readabl-c1b17-ion-and-direct-PDF-download-mobile-360/downloaded-report.pdf",
+    "tests/e2e/artifacts/new-features-profile-offer-bdf90-ps-guest-analysis-available-mobile-360/trace.zip",
+    "tests/e2e/artifacts/new-features-profile-offer-bdf90-ps-guest-analysis-available-mobile-360/error-context.md",
+    "tests/e2e/artifacts/new-features-profile-offer-bdf90-ps-guest-analysis-available-mobile-360",
+    "public/pdfjs/cmaps/Katakana.bcmap",
+    "PRD (3).md",
+    "tests/fixtures/main-navigation.ts",
+    "src/components/readiness-summary.module.css",
+    "src/components/readiness-summary.tsx",
+    "Careergap/Note Template.md",
+    "Careergap/Knowledge Maintenance.md",
+    "Careergap/Decision Log.md",
+    "Careergap/Scalability Roadmap.md",
+    "Careergap/Validation and Release.md",
+    "Careergap/Data and Privacy.md",
+    "Careergap/Readiness Scoring.md",
+    "Careergap/Architecture.md",
+    "Careergap/Feature Map.md",
+    "Careergap/Product Strategy.md",
+    "Careergap/CareerGap Knowledge Hub.md",
+    "docs/design/ui-audit.md",
+    "tests/e2e/artifacts/persistence-saves-correcte-0958b-nts-and-deletes-app-storage-desktop-1280/error-context.md",
+    "tests/e2e/artifacts/persistence-recovers-corru-f7b24-e-without-losing-the-report-mobile-360/error-context.md",
+    "tests/e2e/artifacts/new-features-profile-offer-bdf90-ps-guest-analysis-available-desktop-1280/error-context.md",
+    "tests/e2e/artifacts/foundation-foundation-inpu-1f16f-port-work-without-API-calls-desktop-1280/error-context.md",
+    "next.config.ts",
+    "AGENTS.md",
+    "Careergap/create a link.md",
+    "Careergap/Welcome.md",
+    "Careergap",
+    "test-results/qa-generated/skill-profile-360.png",
+    "test-results/qa-generated/skill-profile-1280.png",
+    "test-results/qa-generated/saved-reports-360.png",
+    "test-results/qa-generated/saved-reports-1280.png",
+    "test-results/qa-generated/saved-detail-360.png",
+    "test-results/qa-generated/saved-detail-1280.png",
+    "test-results/qa-generated/saved-cv-360.png",
+    "test-results/qa-generated/saved-cv-1280.png",
+    "test-results/qa-generated/roadmap-360.png",
+    "test-results/qa-generated/roadmap-1280.png",
+    "Untitled.canvas",
+    "brag-output/composition/CLAUDE.md",
+    "brag-output/composition/AGENTS.md",
+    "README.md",
+    "tests/e2e/artifacts/edge-cases-network-during--306c8--and-offers-sample-fallback-mobile-360/error-context.md"
+  ]
+}

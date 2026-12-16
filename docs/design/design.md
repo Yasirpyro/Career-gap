@@ -13,7 +13,7 @@ The photographed tablet and hands are presentation context. Do not reproduce the
 ## Direction contract
 
 THESIS: CareerGap shows the evidence behind career readiness in the reference's spacious, light dashboard.
-OWN-WORLD: Pale gray canvas, near-black lettering, white cards, vermilion controls, thin rules, and rounded navigation.
+OWN-WORLD: Pale gray canvas, near-black lettering, white cards, teal controls, thin rules, and rounded navigation.
 STORY: Read the promise, supply two documents, then inspect evidence and improvement steps.
 FIRST VIEWPORT: Navigation sits above a left promise and right readiness visualization. Sample evidence appears below.
 FORM: seed: none (pinned). User instruction: "Copy the layout, spacing, type scale, colors, component style, and interaction exactly."
@@ -26,28 +26,29 @@ The Impeccable launcher failed because its engine cache was unavailable. Apply m
 
 | Role | Value |
 |---|---|
-| Canvas | `#ededeb` |
+| Canvas | `#f0f4f3` |
 | Card | `#ffffff` |
 | Secondary surface | `#e5e5e1` |
 | Text | `#171817` |
 | Secondary text | `#60635e` |
 | Rule | `#d2d4ce` |
-| Accent | `#ed4c2e` |
-| Accessible accent text/button | `#bd331c` |
-| Accent tint | `#fbe6df` |
+| Accent | `#0f766e` |
+| Accent hover | `#115e59` |
+| Accent tint | `#e1ebe8` |
+| Field boundary | `#7c8b86` |
 | Matched | `#376447` on `#eaf1e9` |
 | Weak | `#79551d` on `#f7edda` |
 | Missing | `#9e3828` on `#fbe6df` |
 | Unknown | `#60635e` on `#eeeeeb` |
 
 Accent is the single brand color. Status colors communicate evidence, never decoration.
-Use the darker accent for normal text and white button text. Vermilion remains suitable for chart strokes.
+Use teal for primary actions and chart strokes. Use white text on primary buttons.
 
 Use a locally served geometric sans if available. Prefer the supplied application font over external font requests.
 Avenir Next, Century Gothic, and the system sans stack provide resilient fallbacks.
 Hero: 64px desktop, 44px mobile, weight 400, line-height 1.02, tracking -0.04em.
-Page heading: 42px desktop, 34px mobile. Section heading: 25px. Body: 15px, line-height 1.6.
-Small metadata: 12px. Table text: 14px. Score: 56px. Numerals use tabular figures.
+Page heading: 42px desktop, 34px mobile. Section heading: 25px. Body: locally served Inter, 16px, line-height 1.6.
+Small metadata: 14px. Table text: 14px. Score: 56px. Numerals use tabular figures.
 
 Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 80px.
 Cards use 16px radii. Large report summaries use 20px. Small fields use 12px.
@@ -531,3 +532,118 @@ The desktop profile shortcut is separated from report navigation at the viewport
 Mobile retains the header profile link and has no horizontal overflow.
 The favicon endpoint returns the shared vector mark. Two focused browser checks pass.
 Differences from references: teal replaces vermilion by prior user direction, and the new original mark replaces the arrow.
+
+## UI refinement audit pass — 2026-12-14
+
+Mode: Operate for analysis and reports. Preserve the current teal identity and heading family.
+References: original-3b5017d442eb4884fc29f86aa32763d9.jpg and Screenshot 2026-11-29 005602.png.
+Use their spacing and restrained surfaces while improving task access.
+
+### Compact navigation and analysis entry
+
+At widths below 768px, show the brand and a 44px Menu disclosure in the header.
+Hide the full navigation until expanded. Expanded links form a vertical list with 44px targets.
+Expose aria-expanded, aria-controls, current-page state, and keyboard focus. Preserve every destination, including Skill profile.
+Keep desktop navigation and the separate bottom profile shortcut.
+The closed mobile menu must allow the first CV field to begin within 600px at a 360x800 viewport.
+Use one brief context sentence above the form. Remove the duplicate preparatory guidance panel.
+Place Fill example in a compact secondary toolbar. Show Start over only when the current draft contains data.
+Style Start over as a quiet text action with a 44px target and existing confirmation.
+Keep CV and job fields aligned on desktop. Use 320px desktop and 220px mobile textarea minimum heights.
+Keep upload, previous PDF reuse, and job-link controls beneath the corresponding field.
+
+### Readiness summary and actions
+
+Use ReadinessArc consistently in sample and actual report summaries. Keep actual sample values and coverage.
+Place the job title, recommendation, assessed count, and unknown count adjacent to the arc.
+Keep Required and Preferred values visible in the breakdown.
+Move the longer formula explanation into a native details disclosure labeled How this score works.
+Preserve the evidence-readiness qualification and unknown exclusion explanation.
+Use Save report as the primary report action. Use Download PDF report as a secondary action.
+Use Print report and Add to skill profile as tertiary actions. Keep labels explicit.
+At mobile widths, wrap actions with readable spacing and minimum 44px targets.
+
+### Field affordance
+
+Add the semantic token --field-border with value #7c8b86.
+Use this border on white form controls. Its contrast against white is approximately 3.5:1.
+Keep foreground text and existing white field surfaces. Use a 2px brand focus outline with an offset.
+Apply tokens consistently to textareas, inputs, and selects while retaining validation states.
+
+### Acceptance
+
+Verify closed and expanded menus with keyboard navigation at 360px and desktop layout at 1280px.
+Verify draft recovery, reset, PDF reuse, and job importing through their normal entry points.
+Capture sample and actual report summaries to confirm chart and action consistency.
+The scoring engine and evidence provenance remain authoritative.
+
+### First-pass rendered review — 2026-12-14
+
+Reviewed refinement-analyze-360/1280.png and refinement-report-360/1280.png against the first-pass specifications.
+The closed mobile menu brings the CV textarea into the first viewport. The heading, example action, and field form a clear sequence.
+Desktop CV and job textareas align. Stronger borders distinguish field boundaries from surrounding white surfaces.
+The empty analysis state omits Start over. Upload and import shortcuts remain visible beside field labels.
+Sample reports now use the shared readiness arc. Recommendation and assessed coverage precede the chart.
+Required and Preferred values remain visible. How this score works provides a compact disclosure.
+The teal identity, readable body font, and established heading family remain consistent at both widths.
+Verdict: accepted for this pass. No visual blocker appears in the four captured viewport states.
+Follow-up P2: constrain the desktop arc to a moderate maximum width. Its current scale creates a tall summary and substantial empty breakdown space.
+Expanded navigation, disclosure contents, lower report actions, and interactive keyboard behavior require functional checks beyond these screenshots.
+
+## Remaining UI refinement pass — 2026-12-14
+
+### Shared semantic tokens
+
+Keep the current teal brand and established headline family.
+Define --text-muted, --border-subtle, --surface-muted, and --surface-active from the current neutral palette.
+Define warning and error surface/foreground pairs from the existing status colors.
+Use these tokens across forms, report summaries, navigation, and feedback states.
+Maintain AA text contrast and the stronger --field-border control boundary.
+Dark mode is outside this refinement scope.
+
+### Workflow states
+
+Use consistent loading, empty, success, and failure feedback across analysis, saved reports, and profiles.
+A failure includes a concise heading, actionable explanation, and one named retry action.
+Use live announcements for actual state changes. Empty status regions must not occupy layout space.
+Keep valid user input and existing results visible during recoverable failures.
+Explain disabled analysis actions immediately beside the action.
+Show an intentional saved-reports empty state with Analyze your CV as its primary action and sample access secondary.
+Hide Delete saved reports when there are no saved reports.
+Profile loading must remain distinct from an empty profile. Failed reads show retry with retained data when available.
+Show success confirmation without adding an unrelated Reload action.
+
+### Landing hierarchy and summary scale
+
+Preserve the hero promise, example entry, and sample readiness arc.
+Limit large readiness charts to a moderate maximum width of 520px.
+Align report breakdown content to its natural top position rather than stretching an otherwise empty card.
+Remove decorative numbered step badges. Keep the three understandable workflow steps with semantic ordering where appropriate.
+The lower product preview should emphasize actual CV evidence and the resulting next action.
+Use one wider evidence preview and a compact next-step panel rather than three equal promotional cards.
+Avoid repeating the same large readiness score below the hero.
+Preserve fictional sample labeling and the evidence-readiness qualification.
+At mobile widths, stack the evidence preview before the next step with readable spacing.
+
+### Review coverage
+
+Capture landing, saved-reports empty/error, profile signed-out/loading/error, and analysis feedback at 360px and 1280px.
+Check keyboard focus and touch targets on state recovery actions.
+Confirm draft persistence, saved report deletion, PDF actions, and the analysis pipeline remain functional.
+
+### Remaining-pass rendered review — 2026-12-14
+
+Reviewed polish-landing-360/1280.png and polish-empty-reports-360/1280.png.
+Landing accepted at both widths. The simplified workflow steps and evidence-first preview clarify the product sequence.
+The hero chart remains readable with stacked mobile legends. Teal actions and heading typography preserve the established identity.
+The empty reports state provides an understandable next action and omits destructive controls.
+P2 correction required before accepting the empty state: separate primary and sample actions with a 12px flex gap.
+The current mobile secondary link wraps its final word onto a separate line. Use inline-flex with a 44px minimum target, or stack actions.
+Desktop actions also need the same separation. Root received this finding for the frontend correction.
+Visual review covers the four provided captures. Workflow keyboard behavior is verified separately by the root's functional checks.
+
+Empty-state correction reviewed: polish-empty-reports-360/1280.png now separates actions clearly.
+Mobile actions stack with readable full labels. Desktop actions align with a visible gap.
+The root reports both targets measure 44px at each width and six focused checks pass.
+Final verdict: accepted at 360px and 1280px. The prior action-spacing finding is resolved.
+No visual blocker remains in the reviewed landing and empty-report captures.

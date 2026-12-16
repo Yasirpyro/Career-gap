@@ -12,17 +12,17 @@
   --color-popover-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: #ffffff;
-  --color-secondary: #e5e5e1;
+  --color-secondary: var(--surface-secondary);
   --color-secondary-foreground: var(--foreground);
-  --color-muted: #e5e5e1;
-  --color-muted-foreground: #60635e;
-  --color-accent: #d8efea;
-  --color-accent-foreground: #115e59;
-  --color-destructive: #a52d23;
-  --color-border: #d2d4ce;
-  --color-input: #d2d4ce;
-  --color-ring: #0f766e;
-  --color-brand: #0f766e;
+  --color-muted: var(--surface-secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--brand-accent);
+  --color-accent-foreground: var(--brand-hover);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--brand);
+  --color-brand: var(--brand);
   --font-display:
     var(--font-geometric, "Avenir Next"), "Century Gothic", Arial, sans-serif;
   --font-sans: "Inter", Arial, sans-serif;
@@ -36,19 +36,58 @@
   --background: #f0f4f3;
   --foreground: #171817;
   --card: #ffffff;
-  --primary: #0f766e;
+  --primary: var(--brand);
   --brand: #0f766e;
+  --field-border: #7c8b86;
   --brand-tint: #e1ebe8;
   --brand-tint-strong: #478f86;
   --status-matched: #376447;
+  --surface-secondary: #e5e5e1;
+  --muted-foreground: #60635e;
+  --supporting-text: #52635f;
+  --border: #d2d4ce;
+  --brand-hover: #115e59;
+  --brand-accent: #d8efea;
+  --destructive: #a52d23;
+  --surface-legacy: #ededeb;
+  --surface-unknown: #eeeeeb;
+  --status-missing: #9e3828;
+  --status-missing-tint: #fbe6df;
+  --on-brand: #ffffff;
   --radius: 1rem;
+  /* transitions-polish motion tokens */
+  --duration-stagger: 40ms;
+  --duration-micro: 80ms;
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-medium: 350ms;
+  --duration-slow: 400ms;
+  --duration-very-slow: 500ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: ease-in-out;
+  --ease-out: ease-out;
+  --ease-linear: linear;
+  --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --ease-bounce-strong: cubic-bezier(0.34, 3.85, 0.64, 1);
+  --distance-micro: 4px;
+  --distance-small: 6px;
+  --distance-base: 8px;
+  --distance-medium: 12px;
+  --distance-large: 30px;
+  --scale-large: 0.96;
+  --scale-medium: 0.97;
+  --scale-small: 0.98;
+  --scale-tiny: 0.99;
+  --blur-small: 2px;
+  --blur-medium: 3px;
+  --blur-large: 8px;
   color-scheme: light;
 }
 
 @layer base {
   * {
     box-sizing: border-box;
-    border-color: #d2d4ce;
+    border-color: var(--border);
   }
   html {
     scroll-behavior: smooth;
@@ -88,16 +127,16 @@
     text-underline-offset: 4px;
   }
   ::selection {
-    color: #171817;
+    color: var(--foreground);
     background: #c3e8e1;
   }
   :focus-visible {
-    outline: 2px solid #0f766e;
+    outline: 2px solid var(--brand);
     outline-offset: 3px;
   }
   input,
   textarea {
-    caret-color: #0f766e;
+    caret-color: var(--brand);
   }
   textarea {
     resize: vertical;
@@ -148,18 +187,22 @@
   th {
     text-align: left;
     font-weight: 500;
-    color: #60635e;
+    color: var(--muted-foreground);
   }
   th,
   td {
     padding: 16px;
     vertical-align: top;
-    border-bottom: 1px solid #e5e5e1;
+    border-bottom: 1px solid var(--surface-secondary);
   }
   input[type="checkbox"] {
-    accent-color: #0f766e;
+    accent-color: var(--brand);
     width: 18px;
     height: 18px;
+    transition: transform var(--duration-quick) var(--ease-smooth-out);
+  }
+  input[type="checkbox"]:checked {
+    animation: checkbox-pop var(--duration-fast) var(--ease-bounce);
   }
 }
 
@@ -180,12 +223,12 @@
     margin-bottom: 20px;
   }
   .surface {
-    background: #fff;
+    background: var(--card);
     border-radius: 16px;
     padding: 24px;
   }
   .muted-copy {
-    color: #60635e;
+    color: var(--muted-foreground);
   }
   .pill-button {
     display: inline-flex;
@@ -199,19 +242,29 @@
     font-weight: 500;
     text-decoration: none;
     transition:
-      background-color 160ms,
-      color 160ms;
+      background-color var(--duration-quick) var(--ease-smooth-out),
+      color var(--duration-quick) var(--ease-smooth-out),
+      transform var(--duration-quick) var(--ease-smooth-out);
+  }
+  .pill-button svg {
+    transition: transform var(--duration-fast) var(--ease-smooth-out);
+  }
+  .pill-button:hover:not(:disabled) svg {
+    transform: translate(2px, -2px);
+  }
+  .pill-button:active:not(:disabled) {
+    transform: scale(var(--scale-small));
   }
   .pill-primary {
-    background: #0f766e;
-    color: white;
+    background: var(--brand);
+    color: var(--on-brand);
   }
   .pill-primary:hover:not(:disabled) {
-    background: #115e59;
+    background: var(--brand-hover);
   }
   .pill-secondary {
-    background: #fff;
-    color: #171817;
+    background: var(--card);
+    color: var(--foreground);
   }
   .pill-secondary:hover:not(:disabled) {
     background: #e0e2db;
@@ -219,18 +272,19 @@
   .text-field {
     display: block;
     width: 100%;
-    border: 1px solid #d2d4ce;
+    border: 1px solid var(--field-border);
     border-radius: 12px;
-    background: #fff;
+    background: var(--card);
     padding: 16px;
     line-height: 1.6;
-    transition: border-color 160ms;
+    transition: border-color var(--duration-quick) var(--ease-smooth-out);
   }
   .text-field:focus {
-    border-color: #0f766e;
+    border-color: var(--brand);
   }
   .text-field[aria-invalid="true"] {
-    border-color: #a52d23;
+    border-color: var(--destructive);
+    animation: error-shake calc(var(--duration-micro) * 4) var(--ease-smooth-out);
   }
   .status-badge {
     display: inline-flex;
@@ -251,12 +305,12 @@
     background: #f7edda;
   }
   .status-missing {
-    color: #9e3828;
-    background: #fbe6df;
+    color: var(--status-missing);
+    background: var(--status-missing-tint);
   }
   .status-unknown {
-    color: #60635e;
-    background: #eeeeeb;
+    color: var(--muted-foreground);
+    background: var(--surface-unknown);
   }
   .numeric {
     font-variant-numeric: tabular-nums;
@@ -281,12 +335,92 @@
     top: 8px;
     left: 16px;
     transform: translateY(-160%);
-    background: white;
+    background: var(--card);
     padding: 10px 16px;
     border-radius: 8px;
   }
   .skip-link:focus {
     transform: translateY(0);
+  }
+  .shimmer-text {
+    background: linear-gradient(
+      90deg,
+      var(--foreground) 0%,
+      var(--brand) 50%,
+      var(--foreground) 100%
+    );
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: text-shimmer 2.2s var(--ease-linear) infinite;
+  }
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--surface-secondary) 25%,
+      var(--brand-tint) 50%,
+      var(--surface-secondary) 75%
+    );
+    background-size: 200% 100%;
+    animation: surface-shimmer 1.6s var(--ease-linear) infinite;
+  }
+  .reveal-surface {
+    animation: skeleton-reveal var(--duration-slow) var(--ease-in-out) both;
+  }
+}
+
+@keyframes checkbox-pop {
+  0% {
+    transform: scale(0.88);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes error-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(calc(var(--distance-small) * -1));
+  }
+  50% {
+    transform: translateX(var(--distance-base));
+  }
+  75% {
+    transform: translateX(calc(var(--distance-small) * -1));
+  }
+}
+
+@keyframes text-shimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+@keyframes surface-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes skeleton-reveal {
+  from {
+    opacity: 0;
+    filter: blur(var(--blur-small));
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
   }
 }
 
@@ -318,11 +452,11 @@
 
 @media print {
   :root {
-    --background: #fff;
+    --background: var(--card);
   }
   body {
     font-size: 11pt;
-    background: white;
+    background: var(--card);
   }
   nav,
   aside,

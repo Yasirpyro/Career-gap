@@ -3,7 +3,7 @@ import { Button } from "./ui/button";
 export function PrintReport() {
   function printReport() {
     const details = Array.from(
-      document.querySelectorAll<HTMLDetailsElement>("details"),
+      document.querySelectorAll<HTMLDetailsElement>("main details"),
     );
     const states = details.map((detail) => detail.open);
     details.forEach((detail) => {

@@ -106,3 +106,87 @@ it("rejects duplicate input requirement IDs before calling the model", async () 
   expect(r.status).toBe(400);
   expect(upstream).not.toHaveBeenCalled();
 });
+
+it("limits simultaneous generation across routes and releases failed work", async () => {
+  const { acquireGeneration } = await import("../../src/lib/ai/guards");
+  const releases = Array.from({ length: 8 }, () => acquireGeneration());
+  expect(() => acquireGeneration()).toThrow("service is busy");
+  releases[0]();
+  releases[0]();
+  const release = acquireGeneration();
+  expect(() => acquireGeneration()).toThrow("service is busy");
+  release();
+  releases.forEach((finish) => finish());
+  expect(() => acquireGeneration()).not.toThrow();
+});
+
+it("bounds generation starts despite changing client addresses", async () => {
+  const { acquireGeneration } = await import("../../src/lib/ai/guards");
+  for (let index = 0; index < 60; index += 1) acquireGeneration()();
+  expect(() => acquireGeneration()).toThrow("service is busy");
+});
+
+it("cancels a stalled request body within the reading budget", async () => {
+  vi.useFakeTimers();
+  try {
+    const { readJson } = await import("../../src/lib/ai/guards");
+    const cancel = vi.fn();
+    const body = new ReadableStream<Uint8Array>({ cancel });
+    const request = new Request("http://localhost/api/extract", {
+      method: "POST",
+      body,
+      duplex: "half",
+    } as RequestInit);
+    const result = expect(readJson(request)).rejects.toMatchObject({
+      code: "TIMEOUT",
+      status: 408,
+    });
+    await vi.advanceTimersByTimeAsync(10_000);
+    await result;
+    expect(cancel).toHaveBeenCalledOnce();
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it("releases the generation slot after provider failure", async () => {
+  upstream.mockRejectedValue(new TypeError("offline"));
+  const { generateStructured } = await import("../../src/lib/ai/gemini");
+  const { z } = await import("zod");
+  const { acquireGeneration } = await import("../../src/lib/ai/guards");
+  for (let index = 0; index < 10; index += 1) {
+    await expect(generateStructured({
+      system: "Return valid JSON.",
+      input: "data",
+      schema: z.object({ value: z.string() }),
+      jsonSchema: { type: "object" },
+    })).rejects.toMatchObject({ code: "SERVICE_UNAVAILABLE" });
+  }
+  expect(() => acquireGeneration()).not.toThrow();
+});
+
+it("rejects cross-site browser submissions before calling the provider", async () => {
+  const { POST } = await import("../../src/app/api/extract/route");
+  const result = await POST(new Request("http://localhost/api/extract", {
+    method: "POST",
+    headers: { "Sec-Fetch-Site": "cross-site", "Content-Type": "text/plain" },
+    body: JSON.stringify({ jobDescription: sample.jobDescription }),
+  }));
+  expect(result.status).toBe(403);
+  expect(await result.json()).toMatchObject({ code: "INVALID_INPUT" });
+  expect(upstream).not.toHaveBeenCalled();
+});
+
+it("allows same-origin submissions, API clients, and safe cross-site requests", async () => {
+  const { rateLimit } = await import("../../src/lib/ai/guards");
+  for (const site of ["same-origin", "same-site", "none", null]) {
+    const headers = new Headers();
+    if (site) headers.set("Sec-Fetch-Site", site);
+    expect(() => rateLimit(new Request("http://localhost/api/extract", {
+      method: "POST", headers,
+    }), "extract")).not.toThrow();
+  }
+  expect(() => rateLimit(new Request("http://localhost/api/profile", {
+    headers: { "Sec-Fetch-Site": "cross-site" },
+  }), "profile")).not.toThrow();
+});

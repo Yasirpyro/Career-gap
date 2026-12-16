@@ -292,49 +292,53 @@ export function EvidenceReview({
             <h1>{jobTitle}</h1>
             <p>{company}</p>
           </div>
-          <div className={`no-print ${styles.reportActions}`}>
-            <Button onClick={saveCurrentReport}>Save report</Button>
-            <PrintReport />
-            <DownloadReport
-              getReport={() => {
-                if (review.stage !== "success")
-                  throw new Error("Assessment unavailable");
-                return {
-                  id: reportId.current || "download",
-                  createdAt: createdAt.current,
-                  cvText,
-                  jobDescription,
-                  jobTitle,
-                  company,
-                  hoursPerDay,
-                  requirements,
-                  matches: review.result.matches,
-                  effortEstimates: review.result.effortEstimates,
-                  corrections,
-                  roadmap: currentRoadmap,
-                };
-              }}
-            />
-            <Link href="/reports">Saved reports</Link>
-            <p>
-              Save a snapshot of your CV, assessments and plan in this browser.
-              Changes need another save.
-            </p>
-          </div>
-          {saveError && (
-            <p role="alert" className={styles.extractionError}>
-              {saveError}
-            </p>
-          )}
-          <SaveProfileEvidence
-            cvText={cvText}
-            jobTitle={jobTitle}
-            requirements={requirements}
-            matches={review.result.matches.map(
-              (match) => corrections[match.requirementId] ?? match,
-            )}
-          />
           <ReadinessDashboard
+            actions={
+              <>
+                <div className={`no-print ${styles.reportActions}`}>
+                  <Button onClick={saveCurrentReport}>Save report</Button>
+                  <PrintReport />
+                  <DownloadReport
+                    getReport={() => {
+                      if (review.stage !== "success")
+                        throw new Error("Assessment unavailable");
+                      return {
+                        id: reportId.current || "download",
+                        createdAt: createdAt.current,
+                        cvText,
+                        jobDescription,
+                        jobTitle,
+                        company,
+                        hoursPerDay,
+                        requirements,
+                        matches: review.result.matches,
+                        effortEstimates: review.result.effortEstimates,
+                        corrections,
+                        roadmap: currentRoadmap,
+                      };
+                    }}
+                  />
+                  <Link href="/reports">Saved reports</Link>
+                  <p>
+                    Save a snapshot of your CV, assessments and plan in this
+                    browser. Changes need another save.
+                  </p>
+                </div>
+                {saveError && (
+                  <p role="alert" className={styles.extractionError}>
+                    {saveError}
+                  </p>
+                )}
+                <SaveProfileEvidence
+                  cvText={cvText}
+                  jobTitle={jobTitle}
+                  requirements={requirements}
+                  matches={review.result.matches.map(
+                    (match) => corrections[match.requirementId] ?? match,
+                  )}
+                />
+              </>
+            }
             jobTitle={jobTitle}
             initialRoadmap={currentRoadmap}
             onRoadmapChange={(tasks) =>
@@ -352,7 +356,10 @@ export function EvidenceReview({
             Corrections are self-reported and update here without another AI
             request. Readiness and learning gaps update immediately.
           </p>
-          <div className={`surface ${styles.reviewTable}`}>
+          <div
+            id="evidence-assessments"
+            className={`surface ${styles.reviewTable}`}
+          >
             <div className={styles.reviewHeader} aria-hidden="true">
               <span>Requirement</span>
               <span>Assessment</span>

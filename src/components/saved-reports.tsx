@@ -34,6 +34,12 @@ export function SavedReports({ reportId }: { reportId?: string }) {
     return () => window.clearTimeout(timeout);
   }, []);
   function removeReports() {
+    if (
+      !window.confirm(
+        "Delete all saved reports from this browser? This cannot be undone.",
+      )
+    )
+      return;
     try {
       deleteReports();
       setReports([]);
@@ -58,9 +64,11 @@ export function SavedReports({ reportId }: { reportId?: string }) {
             Gemini.
           </p>
         </div>
-        <Button variant="secondary" onClick={removeReports}>
-          Delete saved reports
-        </Button>
+        {(reports.length > 0 || error) && (
+          <Button variant="secondary" onClick={removeReports}>
+            Delete saved reports
+          </Button>
+        )}
       </div>
       <p role="status" aria-live="polite" className="no-print">
         {!loaded ? "Loading saved reports" : message}
@@ -114,9 +122,14 @@ export function SavedReports({ reportId }: { reportId?: string }) {
                   Analyze your CV, then choose Save report to keep your evidence
                   and learning plan here.
                 </p>
-                <Button asChild>
-                  <Link href="/analyze">Start with your CV</Link>
-                </Button>
+                <div className={styles.reportActions}>
+                  <Button asChild>
+                    <Link href="/analyze">Start with your CV</Link>
+                  </Button>
+                  <Button asChild variant="secondary">
+                    <Link href="/report">View sample report</Link>
+                  </Button>
+                </div>
               </div>
             ) : (
               <ul className={styles.savedList}>

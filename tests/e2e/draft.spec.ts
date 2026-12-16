@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { extraction } from "../fixtures/extraction";
 import { cvText, matching } from "../fixtures/matching";
 import { roadmap } from "../fixtures/roadmap";
+import { openMainNavigation } from "../fixtures/main-navigation";
 
 test("keeps an unsaved analysis, corrections, and task progress until Start over", async ({
   page,
@@ -45,12 +46,10 @@ test("keeps an unsaved analysis, corrections, and task progress until Start over
       ),
     )
     .toBe(true);
-  await page
-    .getByRole("navigation", { name: "Main navigation" })
+  await (await openMainNavigation(page))
     .getByRole("link", { name: "Overview" })
     .click();
-  await page
-    .getByRole("navigation", { name: "Main navigation" })
+  await (await openMainNavigation(page))
     .getByRole("link", { name: "Your fit" })
     .click();
   await expect(page.locator("#cv")).toHaveValue(cvText);
@@ -73,4 +72,5 @@ test("keeps an unsaved analysis, corrections, and task progress until Start over
   ).toHaveCount(0);
   await page.reload();
   await expect(page.locator("#cv")).toHaveValue("");
+  await expect(page.getByRole("button", { name: "Start over" })).toHaveCount(0);
 });

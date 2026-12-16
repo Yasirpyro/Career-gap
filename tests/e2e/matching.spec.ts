@@ -57,7 +57,7 @@ test("reviews evidence, corrects locally, restores quotes, and resets edited inp
     await review.getByLabel(`Your assessment for ${name}`, { exact: true }).selectOption("unknown");
   }
   await expect(summary).toContainText("Based on 0 of 3 requirements. 3 unknown.");
-  await expect(summary).toContainText("No requirements can be assessed yet.");
+  await expect(summary).toContainText("Review unknown assessments to add evidence and calculate readiness.");
   await expect(summary.getByText(/^\d+%$/)).toHaveCount(0);
   expect(bodies).toHaveLength(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

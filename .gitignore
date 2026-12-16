@@ -15,7 +15,9 @@ tests/e2e/artifacts-new/
 tests/e2e/artifacts-draft/
 
 # Local video rendering caches, tools, and duplicated assets
-.agents/skills/brag/
+.agents/skills/
+Careergap
+docs/design/screenshots
 brag-output/*
 !brag-output/brag.mp4
 !brag-output/brag.jpg

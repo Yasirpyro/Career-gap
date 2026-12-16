@@ -132,7 +132,7 @@ Firebase Authentication provides optional Google sign-in. Cloud Firestore stores
 
 ## 5. Architecture
 
-### 5.1 Pipeline (client-driven, three routes)
+### 5.1 Pipeline (two AI stages and deterministic planning)
 
 ```
 Client -> POST /api/extract  (JD -> requirements)
@@ -141,7 +141,10 @@ Client -> POST /api/extract  (JD -> requirements)
        -> POST /api/roadmap  (top gaps + hoursPerDay -> 14-day plan)
 ```
 
-- Each route: validate input (Zod), call Gemini with structured output and temperature <= 0.2, validate output (Zod), retry once, return a typed error.
+- Extraction and matching validate input, request structured AI output, and validate the result with Zod.
+- Gemini is primary. Groq provides a bounded fallback on transient provider failures.
+- Public job-page cleanup and roadmap generation run in code.
+- Shared Redis caching encrypts results and deduplicates generation requests when configured.
 - Set `maxDuration = 60` on each route.
 - The UI shows the real stage names: Extracting job requirements, Reviewing CV evidence, Calculating readiness, Building improvement plan. No fake progress.
 - Target total time: 30-60 seconds.
@@ -310,3 +313,12 @@ Support profile clearing and account deletion, including child records.
 Use Firebase emulators for tests. Keep credentials server-only and never log submitted evidence.
 Cloud profiles sync across devices. Reports and PDF files remain in browser storage.
 The user deployed to https://careergapanalyzer.vercel.app. MVP user testing remains separately tracked.
+
+## Approved AI efficiency extension — 2026-12-14
+
+Exactly two stages use AI: requirement interpretation and contextual evidence matching.
+Gemini stays primary. The default Groq fallback is openai/gpt-oss-120b.
+Job-page parsing and 14-day planning are deterministic. Existing scoring and evidence verification remain in code.
+Redis is the shared cache and duplicate-request coordinator. Kafka is unnecessary for this request-response workload.
+Provider failure can still interrupt a request when all configured providers are unavailable.
+Live fallback and Redis verification require server credentials.

@@ -1,13 +1,16 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { EvidenceArc } from "@/components/evidence-arc";
 import { sample } from "@/components/sample";
-import { ScoreRing } from "@/components/score-ring";
 import styles from "@/components/screens.module.css";
+import polish from "@/components/landing.module.css";
 
 export default function Home() {
+  const javascriptEvidence = sample.matches.find(
+    (match) => match.requirementId === "js",
+  )?.evidence;
   return (
     <SiteShell active="home">
       <section className={styles.hero}>
@@ -40,26 +43,23 @@ export default function Home() {
         </div>
         <EvidenceArc />
       </section>
-      <section className={styles.steps} aria-label="How CareerGap works">
-        <div>
-          <span className={styles.stepNumber}>01</span>
+      <ol className={polish.steps} aria-label="How GapLoom works">
+        <li>
           <p>
             Bring your CV<span>And a job you want.</span>
           </p>
-        </div>
-        <div>
-          <span className={styles.stepNumber}>02</span>
+        </li>
+        <li>
           <p>
             See the evidence<span>Every requirement, explained.</span>
           </p>
-        </div>
-        <div>
-          <span className={styles.stepNumber}>03</span>
+        </li>
+        <li>
           <p>
             Build what’s missing<span>A focused 14-day plan.</span>
           </p>
-        </div>
-      </section>
+        </li>
+      </ol>
       <section aria-labelledby="sample-title" className={styles.previewSection}>
         <div className={styles.sectionTop}>
           <h2 id="sample-title">A clearer picture of your fit</h2>
@@ -67,28 +67,7 @@ export default function Home() {
             Explore sample <ArrowUpRight size={16} />
           </Link>
         </div>
-        <div className={styles.previewGrid}>
-          <article className={`surface ${styles.previewCard}`}>
-            <div className={styles.cardTop}>
-              <span>Sample Studio</span>
-              <ArrowUpRight size={18} />
-            </div>
-            <h3>{sample.jobTitle}</h3>
-            <div className={styles.scoreRow}>
-              <ScoreRing score={sample.readinessScore} />
-              <ul className={styles.cleanList}>
-                <li>
-                  <Check size={14} /> HTML &amp; CSS evidence
-                </li>
-                <li>
-                  <Check size={14} /> Relevant degree
-                </li>
-                <li>
-                  <ArrowDown size={14} /> Git evidence to build
-                </li>
-              </ul>
-            </div>
-          </article>
+        <div className={polish.evidenceGrid}>
           <article className={`surface ${styles.previewCard}`}>
             <div className={styles.cardTop}>
               <span>More than a score</span>
@@ -96,7 +75,7 @@ export default function Home() {
             </div>
             <h3>JavaScript</h3>
             <blockquote className="evidence-quote">
-              “Completed introductory JavaScript coursework.”
+              “{javascriptEvidence}”
             </blockquote>
             <p className="muted-copy">
               Coursework shows familiarity. A project would show practical
