@@ -79,7 +79,10 @@ export function SaveProfileEvidence({
         Add to skill profile
       </Button>
       {open && (
-        <div className={`surface ${styles.inputPanel}`} aria-busy={busy}>
+        <div
+          className={`surface ${styles.inputPanel} ${styles.profileEvidencePanel}`}
+          aria-busy={busy}
+        >
           <h3>Choose evidence to keep</h3>
           <p>
             Only selected evidence syncs. Full reports and PDF CVs stay in this
@@ -116,7 +119,14 @@ export function SaveProfileEvidence({
           >
             {busy ? "Saving evidence…" : "Save selected evidence"}
           </Button>
-          {message && <p role={saveFailed ? "alert" : "status"}>{message}</p>}
+          {message && (
+            <p
+              role={saveFailed ? "alert" : "status"}
+              className={styles.profileEvidenceStatus}
+            >
+              {message}
+            </p>
+          )}
         </div>
       )}
     </section>

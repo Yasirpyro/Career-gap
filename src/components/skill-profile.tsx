@@ -49,11 +49,13 @@ function SkillProfileContent({
     if (!user) return;
     profileRequest(user)
       .then((data) => {
-        const parsed = profileSchema.parse(data);
+        const parsed = profileSchema.safeParse(data);
+        if (!parsed.success)
+          throw new Error("Saved profile data could not be loaded. Please retry.");
         if (active) {
           setLoaded(true);
-          setEvidence(parsed.evidence);
-          setProjects(parsed.projects);
+          setEvidence(parsed.data.evidence);
+          setProjects(parsed.data.projects);
           setFailed(false);
         }
       })

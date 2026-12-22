@@ -35,10 +35,25 @@ it("builds deterministic budgeted plans covering one through five gaps", () => {
     }
   }
 });
+it("produces unique progressive days for one through five distinct gaps", () => {
+  const names = ["JavaScript", "SQL", "Git", "Testing", "React"];
+  for (let count = 1; count <= 5; count++) {
+    const gaps = names.slice(0, count).map((name, index) => ({
+      requirementId: `gap-${index}`,
+      name,
+      priority: 3,
+      estimatedHours: 6,
+      provableByProject: true,
+    }));
+    const { roadmap } = buildRoadmap({ gaps, hoursPerDay: 2 });
+    expect(new Set(roadmap.map((task) => task.title)).size).toBe(14);
+    expect(new Set(roadmap.map((task) => task.activity)).size).toBe(14);
+  }
+});
 it("selects known resources and supplies a search query for unfamiliar skills", () => {
   const { roadmap } = buildRoadmap({ gaps: [gap(0), gap(1)], hoursPerDay: 2 });
   expect(roadmap[0].resourceIds).toContain("js");
-  expect(roadmap[1].searchQuery).toContain("Unfamiliar skill");
+  expect(roadmap[7].searchQuery).toContain("Unfamiliar skill");
 });
 it("rejects duplicate and invalid IDs", () => {
   expect(() =>

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { z } from "zod";
 import Link from "next/link";
-import { ArrowUpRight, LoaderCircle } from "lucide-react";
+import { ArrowUpRight, Check, LoaderCircle } from "lucide-react";
 import type { Match, Requirement, RoadmapTask } from "@/lib/schemas";
 import { matchOutputSchema, routeErrorSchema } from "@/lib/schemas/routes";
 import { Button } from "./ui/button";
@@ -64,6 +64,7 @@ export function EvidenceReview({
     initialReport?.createdAt ?? new Date().toISOString(),
   );
   const [saveError, setSaveError] = useState("");
+  const [savedFingerprint, setSavedFingerprint] = useState("");
   const planKey = JSON.stringify({ hoursPerDay, corrections, planRevision });
   const [roadmapSnapshot, setRoadmapSnapshot] = useState<{
     key: string;
@@ -72,6 +73,24 @@ export function EvidenceReview({
   const currentRoadmap =
     roadmapSnapshot.key === planKey ? roadmapSnapshot.tasks : [];
   const currentRoadmapKey = JSON.stringify(currentRoadmap);
+  const reportFingerprint =
+    review.stage === "success"
+      ? JSON.stringify({
+          cvText,
+          jobDescription,
+          jobTitle,
+          company,
+          hoursPerDay,
+          requirements,
+          matches: review.result.matches,
+          effortEstimates: review.result.effortEstimates,
+          corrections,
+          roadmap: currentRoadmap,
+        })
+      : "";
+  const isSaved = Boolean(
+    reportFingerprint && savedFingerprint === reportFingerprint,
+  );
   useEffect(() => {
     if (review.stage !== "success" || !onDraftChange) return;
     onDraftChange({
@@ -119,6 +138,7 @@ export function EvidenceReview({
         roadmap: currentRoadmap,
       });
       reportId.current = id;
+      setSavedFingerprint(reportFingerprint);
       setSaveError("");
       setAnnouncement("Report saved in this browser.");
     } catch (error) {
@@ -296,7 +316,14 @@ export function EvidenceReview({
             actions={
               <>
                 <div className={`no-print ${styles.reportActions}`}>
-                  <Button onClick={saveCurrentReport}>Save report</Button>
+                  <Button
+                    onClick={saveCurrentReport}
+                    disabled={isSaved}
+                    className={isSaved ? styles.saveConfirmed : undefined}
+                  >
+                    {isSaved && <Check size={16} aria-hidden="true" />}
+                    {isSaved ? "Saved" : "Save report"}
+                  </Button>
                   <PrintReport />
                   <DownloadReport
                     getReport={() => {

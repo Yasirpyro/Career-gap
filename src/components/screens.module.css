@@ -1661,10 +1661,69 @@
   align-items: flex-start;
   gap: 12px;
   padding: 16px 0;
+  border-bottom: 1px solid var(--surface-secondary);
+  overflow-wrap: anywhere;
 }
 .profileChoice input {
   margin-top: 5px;
   flex-shrink: 0;
+}
+.profileEvidencePanel {
+  margin-top: 16px;
+}
+.profileEvidencePanel > button {
+  margin-top: 16px;
+}
+.profileEvidenceStatus {
+  margin-top: 12px;
+  margin-bottom: 0;
+  font-size: 14px;
+}
+.saveConfirmed,
+.saveConfirmed:disabled {
+  background: #14532d;
+  color: #ffffff;
+  opacity: 1;
+  cursor: default;
+  animation: save-pop var(--duration-fast) var(--ease-bounce);
+}
+.authControl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.authIdentity {
+  margin: 0;
+  font-size: 14px;
+  color: var(--supporting-text);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.authStatus {
+  margin: 0;
+  font-size: 14px;
+  color: var(--destructive);
+  text-align: right;
+  max-width: 34ch;
+}
+@media (max-width: 767px) {
+  .authControl {
+    align-items: flex-start;
+  }
+  .authIdentity,
+  .authStatus {
+    text-align: left;
+  }
+}
+@keyframes save-pop {
+  from {
+    transform: scale(0.95);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 @media (max-width: 600px) {
   .profileFilters {

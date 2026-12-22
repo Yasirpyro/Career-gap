@@ -7,7 +7,7 @@ export function authErrorMessage(error: unknown): string {
     case "auth/unauthorized-domain":
       return "Google sign-in is not enabled for this website yet. Add this site's domain in Firebase Authentication settings.";
     case "auth/popup-blocked":
-      return "Your browser blocked Google sign-in. Allow popups for this site, then retry.";
+      return "Your browser blocked the Google sign-in popup. Allow popups or site storage for this site, then retry.";
     case "auth/popup-closed-by-user":
     case "auth/cancelled-popup-request":
       return "Google sign-in closed before completion. Select Continue with Google to try again.";

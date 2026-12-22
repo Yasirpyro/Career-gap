@@ -3,8 +3,10 @@ import { getApp, getApps, initializeApp } from "firebase/app";
 import {
   connectAuthEmulator,
   getAuth,
+  getRedirectResult,
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   type User,
 } from "firebase/auth";
@@ -30,8 +32,31 @@ export function clientAuth() {
   initialized = true;
   return auth;
 }
+function shouldFallbackToRedirect(error: unknown) {
+  const code =
+    typeof error === "object" && error !== null && "code" in error
+      ? String(error.code)
+      : "";
+  return (
+    code === "auth/popup-blocked" ||
+    code === "auth/operation-not-supported-in-this-environment"
+  );
+}
 export async function googleSignIn() {
-  return signInWithPopup(clientAuth(), new GoogleAuthProvider());
+  const auth = clientAuth();
+  const provider = new GoogleAuthProvider();
+  try {
+    return await signInWithPopup(auth, provider);
+  } catch (error) {
+    if (shouldFallbackToRedirect(error)) {
+      await signInWithRedirect(auth, provider);
+      return null;
+    }
+    throw error;
+  }
+}
+export async function completeRedirectSignIn() {
+  return getRedirectResult(clientAuth());
 }
 export async function logOut() {
   return signOut(clientAuth());
@@ -51,7 +76,19 @@ export async function profileRequest(
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
-  const data: unknown = await response.json();
+  const text = await response.text();
+  let data: unknown = null;
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new Error(
+        response.ok
+          ? "Your profile service returned an unexpected response. Please retry."
+          : "Your profile service is temporarily unavailable. Please retry.",
+      );
+    }
+  }
   if (!response.ok) {
     const message =
       typeof data === "object" &&
