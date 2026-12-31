@@ -20,6 +20,8 @@ test("extracts JD only, shows loading, and clears edited results", async ({ page
   await expect(page.locator("form")).toHaveAttribute("aria-busy", "true");
   await expect.poll(() => bodies.length).toBe(1);
   expect(bodies).toEqual([{ jobDescription: jd }]);
+  const status = page.getByRole("status").first();
+  await expect(status.locator("canvas")).toHaveAttribute("aria-hidden", "true");
   release();
   const result = page.getByRole("region", { name: "Job requirements" });
   await expect(result).toBeVisible();

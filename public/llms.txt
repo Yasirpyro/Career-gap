@@ -1,0 +1,24 @@
+# GapLoom
+
+> A CV-to-job evidence and readiness app for Pakistani students and fresh graduates.
+
+GapLoom helps people compare a CV with one job description. It shows the evidence behind each requirement, a readiness estimate, priority gaps, and a focused 14-day improvement plan.
+
+The sample report is illustrative. Evidence snippets show text found in a submitted CV. They do not independently verify a person's real-world skills or experience. The readiness estimate is not an ATS score, hiring probability, or hiring decision.
+
+## Start here
+
+- [GapLoom homepage](https://gaploom.online/): Overview of the CV evidence review and next steps.
+- [Sample report](https://gaploom.online/report): Static example of requirement evidence, readiness coverage, priority gaps, and a 14-day plan.
+- [Privacy policy](https://gaploom.online/privacy): How GapLoom handles submitted and saved information.
+- [Terms of use](https://gaploom.online/terms): Eligibility, service limits, and terms for using GapLoom.
+
+## Product scope
+
+- Compare CV evidence with a job description.
+- Review evidence for individual job requirements.
+- Understand readiness coverage and mandatory requirement warnings.
+- Prioritize gaps and plan practical portfolio evidence.
+- Use the static sample report without submitting personal information.
+
+GapLoom does not estimate hiring probability or produce an ATS score. The sample report contains illustrative data, not a real user's assessment.

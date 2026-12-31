@@ -573,5 +573,127 @@
 - Next: Configure Groq and Upstash values in .env.local, rerun checks, and verify shared caching and provider fallback.
 
 ### 2026-12-16 | Two-stage AI resilience | orchestrator | configuration
+
 - Milestone: Set GROQ_MODEL to openai/gpt-oss-120b in the local environment. Groq and Upstash credentials remain private in .env.local.
 - Next: Run the focused and final checks, then verify the live providers and shared cache when credentials are configured.
+
+### 2026-12-24 01:15 | S6 | orchestrator | done
+- Task: Add SEO, AEO, and GEO foundations. Rewrite the landing headline for user outcomes.
+- Milestone: Public pages have canonical metadata and app structured data. Utility pages use noindex. Root crawl files guide discovery.
+- Files: src/app, public/llms.txt, aeo-geo-strategy.md, Careergap/Validation and Release.md.
+- Checks: Typecheck, lint, 115 unit tests, and production build passed.
+- Browser: Crawl routes returned HTTP 200. Noindex tags and JSON-LD were verified locally.
+- Visual: Headline fits at 360px and 1280px without horizontal overflow.
+- Next: Verify live crawl files after an approved release. AI citations remain unmeasured.
+
+### 2026-12-24 02:37 | S6 | orchestrator | done
+- Task: Review the interface for AI-slop patterns and remove redundant internal arrows.
+- Milestone: Internal actions use clear labels. Roadmap disclosure rows use directional chevrons.
+- Files: src/app/(pages)/page.tsx, src/app/(pages)/report/page.tsx, src/components/site-shell.tsx, src/components/input-form.tsx, src/components/evidence-review.tsx, src/components/live-roadmap.tsx.
+- Checks: Typecheck, lint, and 115 unit tests passed. Build not run to protect the active localhost server.
+- Browser: Landing, analysis, and sample report reviewed at 360px and 1280px. Roadmap disclosure opens.
+- QA note: Mobile navigation stays open after Escape. Focus stays on its native disclosure control.
+- Next: Add verified Privacy and Terms content before making Google sign-in available to end users.
+
+### 2026-12-24 03:22 | S6 | orchestrator | done
+- Task: Separate the job URL import button, simplify analysis privacy copy, and add Privacy and Terms pages.
+- Milestone: Import action has an 8px gap from the URL field. The first privacy-copy line was removed. Draft legal pages are linked in the site footer and cross-linked.
+- Files: src/components/job-link-import.tsx, src/components/input-form.tsx, src/components/screens.module.css, src/components/site-shell.tsx, src/components/policy-page.tsx, src/app/(pages)/privacy/page.tsx, src/app/(pages)/terms/page.tsx.
+- Checks: Typecheck, lint, and 115 unit tests passed. `git diff --check` passed. Production build not run to protect the active localhost server.
+- Browser: Import spacing confirmed at 360px and 1280px. Privacy and Terms pages and their links reviewed at both widths.
+- Draft status: Contact email placeholders and legal-review warning remain; intended jurisdiction is Pakistan, Sindh.
+- Next: Add the production contact email and obtain qualified legal review before publishing the policies.
+
+### 2026-12-25 02:37 | S6 | orchestrator | done
+- Task: Add a Libraries.dev Thinking Orb to live AI evidence matching and 14-day plan generation.
+- Milestone: Loading states show a task-specific orb after 2 seconds, avoiding flashes on fast responses. Readiness scoring remains local and immediate.
+- Files: package.json, pnpm-lock.yaml, src/components/thinking-status.tsx, src/components/evidence-review.tsx, src/components/live-roadmap.tsx, tests/e2e/matching.spec.ts, tests/e2e/roadmap.spec.ts.
+- Checks: Typecheck, lint, 115 unit tests, production build, and 4 focused browser tests passed.
+- Browser: Orb was confirmed in matching and plan loading states at 360px and 1280px.
+- Next: None.
+
+### 2026-12-26 17:03 | S6 | orchestrator | done
+- Task: Replace the requirements extraction spinner with the shared Thinking Orb.
+- Milestone: Extraction now uses the same delayed, accessible orb as evidence matching and plan generation.
+- Files: src/components/input-form.tsx, tests/e2e/extraction.spec.ts.
+- Checks: Typecheck, lint, 115 unit tests, 6 extraction browser tests, and `git diff --check` passed.
+- Browser: Orb was confirmed at 360px and 1280px. Production build was not run because the local development server is active.
+- Next: None.
+
+### 2026-12-30 | S6 | orchestrator | audit-incomplete
+- Task: Walk through the live app UX as a Pakistani undergraduate or fresh graduate applying for internships and entry-level roles.
+- Milestone: Visited 8 known live surfaces and retained 37 screenshots. Core analysis, correction, planning, saving, reopening, mobile navigation, profile, and policy-link flows were sampled.
+- Finding: Production `/privacy` and `/terms` links return 404; 5 console errors and 4 raw warnings were recorded. No 5xx responses or visible layout collapse were observed in the tested viewport sweep. axe-core found no Critical or Serious violations.
+- Coverage: The timestamped Interaction Manifest, complete 11-scenario battery, component perfection checklist, and LCP/CLS/INP/TTI measurements remain incomplete or unavailable. The report verdict is Incomplete; no deployment or destructive test was performed.
+- Evidence: `docs/ux-audit-2026-12-30.md` and `.jez/audit-evidence/2026-12-30/`.
+- Next: Complete the missing audit phases and performance measurements; resolve policy placeholders and qualified legal review, then verify localhost end-to-end before any production release.
+
+### 2026-12-30 04:10 | S6 | orchestrator | audit-incomplete
+- Task: Continue the live UX audit with interrupted-flow, media, print, and performance checks.
+- Milestone: A fresh `/analyze` load restored the CV, job text, extracted requirements, score, and task progress. Reduced-motion, forced-colors, and print checks were captured.
+- Finding: Both policy routes still return 404. The latest all-session console capture contains 6 errors and 6 warnings, including audit-instrumentation warnings.
+- Coverage: Four timestamped manifest events cover one surface. CLS was 0.000 and DOM-interactive was 236ms; LCP and INP remain unverified. The audit remains Incomplete.
+- Files: `docs/ux-audit-2026-12-30.md`, `.jez/audit-evidence/2026-12-30/interaction-manifest.md`, `.jez/audit-evidence/2026-12-30/`.
+- Checks: Browser refresh preserved the 337-character CV and 292-character job description. API calls in the retained capture returned HTTP 200. No source code or deployment changed.
+- Next: Complete the remaining interaction, scenario, accessibility, and performance phases; resolve policy placeholders and obtain qualified legal review before localhost release verification.
+
+### 2026-12-30 16:08 | S6 | orchestrator | audit-incomplete
+- Task: Investigate profile console messages and continue route, accessibility, and interaction checks.
+- Milestone: Google popup cancellation returned a clear retry state. Direct `/profile` load reproduced an unused CSS preload warning. Landing, analysis, and signed-out profile axe checks had no violations.
+- Finding: One COOP console error occurred during popup sign-in. The profile stylesheet warning names a preloaded CSS file absent from the applied stylesheet list; exact source remains unconfirmed.
+- Coverage: Fictional apostrophe, accents, Arabic, and script-canary text remained intact. Extraction and matching returned HTTP 200. LCP, INP, remaining routes, and scenario checks remain unfinished.
+- Files: `docs/ux-audit-2026-12-30.md`, `.jez/audit-evidence/2026-12-30/interaction-manifest.md`, `.jez/audit-evidence/2026-12-30/`.
+- Checks: No source code changes or deployment. The user asked to stop before completing the audit.
+- Next: Address the policy-route release blocker and decide whether popup sign-in should use redirect flow. Finish localhost end-to-end verification before any deployment.
+
+### 2026-12-30 16:13 | S6 | orchestrator | active
+- Task: Record the stopped UX audit results and restore arrows and hover motion on the three highlighted landing CTAs.
+- Milestone: `Get started`, `Start with your CV`, and `Try example` show diagonal arrows. Existing hover motion shifts each arrow up and right.
+- Audit: Verdict remains Incomplete. All 8 known surfaces were visited; continuation evidence covers `/`, `/analyze`, and `/profile`. Five surfaces lack continuation entries.
+- Console: Prior capture had 6 errors and 6 warnings. Targeted checks reproduced one popup COOP error and one `/profile` CSS-preload warning.
+- Console detail: Popup cancellation restored retry guidance. No credentials were entered. The preloaded stylesheet returned HTTP 200 but was not applied; its source remains unconfirmed.
+- Accessibility: Targeted axe checks found 0 violations on `/` (39 passes), `/analyze` (41 passes), and signed-out `/profile` (34 passes).
+- Input: Fictional CV and job text measured 439 and 393 characters. Apostrophe, accents, Arabic, and script-canary text remained intact and did not execute.
+- API: Extraction returned 9 requirements; matching reviewed 9. Both requests returned HTTP 200.
+- Performance: CLS measured 0.000 and DOM-interactive 236ms. LCP and INP remain unavailable; no 5xx or tested layout collapse was observed.
+- Coverage: 16 timestamped manifest events span 3 surfaces. Remaining routes, scenarios, and performance measurements are unfinished.
+- Files: `src/app/(pages)/page.tsx`, `src/components/site-shell.tsx`, `progress.md`.
+- Checks: Pending focused lint, typecheck, and visual confirmation.
+- Next: Finish focused checks. Resume the remaining audit only when requested; verify localhost end-to-end before deployment.
+
+### 2026-12-30 16:19 | S6 | orchestrator | done
+- Task: Verify the CTA restoration and preserve the incomplete audit status.
+- Milestone: Each of the three highlighted CTAs renders one arrow. Hover moves each arrow 2px right and 2px up.
+- Motion: The shared icon transition remains 250ms with the existing smooth-out easing.
+- Visual: Local landing screenshots were reviewed at 1280×900 and 360×800. Mobile CTAs fit without horizontal overflow.
+- Checks: `pnpm typecheck`, targeted ESLint, and `git diff --check` passed.
+- Design check: Impeccable alignment found 0 issues across 9 elements at 1440×900.
+- Browser: Playwright logged COOP and HMR WebSocket errors. They were outside CTA scope and remain unresolved.
+- Files: `src/app/(pages)/page.tsx`, `src/components/site-shell.tsx`, `progress.md`.
+- Next: The UX audit remains Incomplete. Resume remaining routes, scenarios, and LCP/INP checks only when requested.
+
+### 2026-12-30 | S6 | orchestrator | done
+- Task: Remove the user-selected Shannon and PentAGI tool installations and related workspace state.
+- Milestone: Removed `.tools/shannon`, `.tools/pentagi`, `.shannon`, and the Shannon-only VS Code setting.
+- Safety: Shannon’s 1,176 package links had no targets outside its folder. No Shannon or PentAGI process was active.
+- References: No project references remained after removing the stale VS Code setting. Audit and E2E evidence remain intact.
+- Checks: Typecheck and all 115 unit tests passed. No remaining `shannon` or `pentagi` references were found.
+- Preserved: The five PDF fixtures remain because E2E tests use them. The scoring diagram remains linked from README and submission docs.
+- Next: Confirm any linked verification artifacts for removal; keep the active local build output untouched.
+
+### 2026-12-30 | S6 | orchestrator | done
+- Task: Delete the selected old launch-video verification note.
+- Milestone: Removed `brag-output/verification.md` and its Git ignore exception.
+- References: No runtime or build references existed. Historical mentions remain in append-only progress entries as requested.
+- Checks: The app suite and typecheck passed after tool cleanup. The document-only removal does not affect runtime behavior.
+- Preserved: Video composition checks and artifacts remain untouched.
+- Next: Linked scoring, audit, and E2E evidence remain unless individually selected for removal.
+
+### 2027-01-01 | S6 | orchestrator | done
+- Task: Complete the active UX audit items from `docs/ux-audit-2026-12-30.md` against the local production build.
+- Milestone: Completed continuation entries, screenshots, overflow checks (360px/1280px), and axe-core 4.10.2 checks across the remaining 5 surfaces (`/report`, `/reports`, saved-report detail, `/privacy`, `/terms`) plus direct `/profile`.
+- Performance: Fresh `/analyze` production load + interaction measured LCP 772ms, CLS 0.023, INP 48ms, TTFB 9ms, DCL 56ms, Load 510ms — all green.
+- Console/Network: 0 console errors, 0 console warnings (no CSS preload warning on `/profile`), 0 HTTP >= 400 responses, 0 horizontal overflows.
+- Fix: Replaced nested `<aside>` inside `<main>` with `<div role="note">` in `src/components/policy-page.tsx` to resolve the moderate `landmark-complementary-is-top-level` axe finding on `/privacy` and `/terms`.
+- Files: `src/components/policy-page.tsx`, `docs/ux-audit-2026-12-30.md`, `.jez/audit-evidence/2026-12-30/interaction-manifest.md`, `.jez/audit-evidence/2026-12-30/audit-continuation-results.json`, `progress.md`.
+- Open before production release: Replace legal contact placeholders, complete legal review, deploy `/privacy` and `/terms` (currently 404 on production), and verify live Google sign-in and student sessions.

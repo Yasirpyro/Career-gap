@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "@/styles/globals.css";
+import { SITE_URL } from "@/lib/site";
+
 export const metadata: Metadata = {
-  title: "GapLoom | CV evidence and job readiness",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "GapLoom | CV evidence and job readiness",
+    template: "%s | GapLoom",
+  },
   description:
-    "Compare CV evidence with a job and build a practical learning plan.",
+    "Compare your CV with a job, review evidence for each requirement, and build a focused improvement plan.",
 };
 export default function RootLayout({
   children,

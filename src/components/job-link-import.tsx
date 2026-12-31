@@ -98,7 +98,9 @@ export function JobLinkImport({
         placeholder="https://company.com/careers/job"
         disabled={busy}
       />
-      <div className={styles.reportActions}>
+      <div
+        className={`${styles.reportActions} ${styles.jobImportActions}`}
+      >
         <Button
           type="button"
           disabled={busy || !url.trim()}

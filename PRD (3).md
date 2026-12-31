@@ -123,7 +123,7 @@ Sections: readiness summary, score breakdown with coverage, eligibility warnings
 | State | React state |
 | Persistence | LocalStorage |
 | Tests | Vitest (unit), Playwright (e2e) |
-| Deploy | Vercel |
+| Deploy | Cloudflare Workers via vinext |
 | Repo | GitHub (public) |
 
 No database. No authentication. Add Supabase only if accounts become necessary.
@@ -254,7 +254,7 @@ Work one sprint at a time. After each sprint, the orchestrator logs it in `progr
 
 | Sprint | Goal | Deliverable |
 |---|---|---|
-| S0 Contract and foundation | Repo, Next.js, Tailwind, shadcn, Vitest, Zod schemas, `engine/config.ts`, `sample-analysis.json`, resource catalog skeleton, pipeline diagram, landing page, input page, report UI shell on sample data, Vercel deploy | Live app. Report UI renders the sample report. |
+| S0 Contract and foundation | Repo, Next.js, Tailwind, shadcn, Vitest, Zod schemas, `engine/config.ts`, `sample-analysis.json`, resource catalog skeleton, pipeline diagram, landing page, input page, report UI shell on sample data, Cloudflare Workers deployment after localhost end-to-end verification | Live app. Report UI renders the sample report. |
 | S1 Extraction | `/api/extract`, Gemini client, prompts, retry, error handling, stage UI | JD in, validated requirements out |
 | S2 Evidence matching | `/api/match`, evidence verification, status correction UI | Evidence table with verified snippets. Corrections work. |
 | S3 Engine | Score, coverage, mandatory warnings, gap ranking, recommendation, unit tests | Full readiness dashboard with instant recompute |

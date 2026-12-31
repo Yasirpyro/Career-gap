@@ -8,9 +8,7 @@ import type { SavedReport } from "@/lib/reports/storage";
 import type { z } from "zod";
 import Link from "next/link";
 import {
-  ArrowUpRight,
   FileText,
-  LoaderCircle,
   TriangleAlert,
 } from "lucide-react";
 import { inputSchema } from "@/lib/schemas";
@@ -18,6 +16,7 @@ import { extractOutputSchema, routeErrorSchema } from "@/lib/schemas/routes";
 import { sample } from "./sample";
 import { Button } from "./ui/button";
 import { EvidenceReview } from "./evidence-review";
+import { ThinkingStatus } from "./thinking-status";
 import styles from "./screens.module.css";
 
 type Extraction = z.infer<typeof extractOutputSchema>;
@@ -250,7 +249,7 @@ export function InputForm() {
             Fill example <FileText size={16} />
           </Button>
           <Link href="/report" className={styles.textLink}>
-            Try example report <ArrowUpRight size={16} />
+            Try example report
           </Link>
           {(cvText || jobDescription || hoursPerDay !== 2 || draftError) && (
             <button
@@ -356,9 +355,8 @@ export function InputForm() {
           })}
         </div>
         <p className={`${styles.privacy} ${styles.extractionHelper}`}>
-          Your job description and CV evidence review use Google Gemini, with
-          Groq as a fallback. Planning runs without AI. Saved reports stay in
-          this browser. Only evidence you choose to save syncs to your account.
+          Saved reports stay in this browser. Only evidence you choose to save
+          syncs to your account.
         </p>
         <div className={styles.formBottom}>
           <label className={styles.hoursLabel} htmlFor="hours">
@@ -389,21 +387,16 @@ export function InputForm() {
               {loading
                 ? "Extracting job requirements"
                 : "Extract job requirements"}
-              {!loading && <ArrowUpRight size={17} />}
             </Button>
           </div>
         </div>
       </form>
       <div role="status" aria-live="polite" className={styles.extractionStatus}>
         {loading && (
-          <>
-            <LoaderCircle
-              size={16}
-              className={styles.extractionSpinner}
-              aria-hidden="true"
-            />
-            Extracting job requirements
-          </>
+          <ThinkingStatus
+            label="Extracting job requirements"
+            state="solving"
+          />
         )}
         {extraction.stage === "success" &&
           `${extraction.result.requirements.length} job requirements extracted.`}
@@ -424,7 +417,7 @@ export function InputForm() {
             </Button>
             <Button variant="secondary" asChild>
               <Link href="/report">
-                View sample report <ArrowUpRight size={16} />
+                View sample report
               </Link>
             </Button>
           </div>

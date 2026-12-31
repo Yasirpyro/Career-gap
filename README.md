@@ -6,7 +6,7 @@ The readiness score is a heuristic, not an ATS score or hiring probability.
 
 ## Live app and product video
 
-[Open CareerGap](https://careergapanalyzer.vercel.app) | [Watch the workflow demo](docs/demo/careergap-demo.webm)
+[GapLoom production domain (Cloudflare cutover pending)](https://gaploom.online) | [Watch the workflow demo](docs/demo/careergap-demo.webm)
 
 The 24-second launch film highlights evidence checking, transparent scoring, and a practical improvement workflow.
 [Download the launch film](brag-output/brag.mp4) | [View the poster](brag-output/brag.jpg)
@@ -136,7 +136,17 @@ These controls use process memory. Restarts clear them; separate instances do no
 IP identification depends on trusted proxy headers. These limits are not a distributed abuse-control service.
 Gemini and Groq process submitted data under their applicable terms.
 
-The user deployed the app to https://careergapanalyzer.vercel.app on 2026-11-30.
+The current production target is https://gaploom.online. Cloudflare Workers deployment and DNS cutover are not yet verified.
+
+## Cloudflare Workers deployment
+
+This app uses server-rendered pages and API routes. Deploy it to Cloudflare Workers with vinext, not as a static Pages export.
+
+Run the app locally with `pnpm run dev:vinext`. Build it with `pnpm run build:vinext`, then preview the Worker with `pnpm run start:vinext`.
+
+Before deployment, set the server-side secrets listed in `.env.example` in Cloudflare. Set every `NEXT_PUBLIC_FIREBASE_*` value at build time. Connect `gaploom.online` to the Worker only after the complete workflow passes locally.
+
+Do not run `pnpm run deploy:vinext` until local end-to-end checks pass. No Cloudflare login, deployment, or DNS change has been performed by this repository change.
 
 ## Recover an unfinished analysis
 
@@ -182,7 +192,7 @@ Profile clearing and account deletion remove cloud profile records. Local browse
 ### Firebase setup
 
 Create a Firebase project, enable Google Authentication, and create a Cloud Firestore database.
-Add localhost, your chosen local development host, and careergapanalyzer.vercel.app to authorized authentication domains.
+Add localhost, your chosen local development host, and gaploom.online to Firebase authorized authentication domains.
 Google popup errors include recovery instructions. Allow popups and site storage when signing in.
 Use the web app configuration for the client. Keep Admin credentials server-only in .env.local.
 

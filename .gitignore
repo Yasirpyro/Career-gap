@@ -1,7 +1,12 @@
 node_modules/
 .next/
 .tools/
-.vercel/
+
+# Local UI audit captures and evidence
+/.jez/
+strix_runs/
+.obsidian/
+.codex/
 .env*
 !.env.example
 *.tsbuildinfo
@@ -16,6 +21,7 @@ tests/e2e/artifacts-draft/
 
 # Local video rendering caches, tools, and duplicated assets
 .agents/skills/
+.agents/skills/impeccable
 Careergap
 docs/design/screenshots
 brag-output/*
@@ -25,4 +31,6 @@ brag-output/*
 !brag-output/composition-brief.md
 !brag-output/share-copy.txt
 !brag-output/credits.md
-!brag-output/verification.md
+/dist/
+.vinext/
+.cloudflare/

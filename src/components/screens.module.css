@@ -145,7 +145,43 @@
   color: var(--supporting-text);
   font-size: 14px;
   display: flex;
-  justify-content: space-between;
+}
+.footer nav {
+  display: flex;
+  gap: 20px;
+}
+.footer a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.policyPage {
+  max-width: 760px;
+}
+.policyStatus {
+  margin: 8px 0 20px;
+  color: var(--supporting-text);
+  font-size: 14px;
+}
+.policyNotice {
+  margin: 20px 0 32px;
+  padding: 16px;
+}
+.policyBody section + section {
+  margin-top: 28px;
+}
+.policyBody h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+.policyBody p,
+.policyBody li {
+  line-height: 1.6;
+}
+.policyBody ul {
+  padding-left: 24px;
+}
+.policyBody li + li {
+  margin-top: 8px;
 }
 .hero {
   display: grid;
@@ -1283,6 +1319,9 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 24px;
+}
+.jobImportActions {
+  margin-top: 8px;
 }
 .reportActions p {
   width: 100%;

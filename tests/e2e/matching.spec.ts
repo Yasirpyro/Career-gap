@@ -19,10 +19,12 @@ test("reviews evidence, corrects locally, restores quotes, and resets edited inp
   await page.getByRole("button", { name: "Extract job requirements", exact: true }).click();
   const review = page.getByRole("region", { name: "See what your CV proves" });
   await review.getByRole("button", { name: "Review CV evidence", exact: true }).click();
-  await expect(review.getByRole("status")).toHaveText("Reviewing CV evidence");
+  const status = review.getByRole("status");
+  await expect(status).toHaveText("Reviewing CV evidence");
   await expect(review.getByRole("button", { name: "Reviewing CV evidence" })).toBeDisabled();
   await expect.poll(() => bodies.length).toBe(1);
   expect(bodies).toEqual([{ cvText, requirements: extraction.requirements }]);
+  await expect(status.locator("canvas")).toHaveAttribute("aria-hidden", "true");
   release();
   const js = review.getByRole("article", { name: "JavaScript evidence assessment" });
   await expect(js.locator("blockquote")).toContainText("Built interactive JavaScript web pages.");

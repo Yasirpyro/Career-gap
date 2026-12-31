@@ -1,10 +1,37 @@
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, CircleHelp } from "lucide-react";
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronRight,
+  CircleHelp,
+} from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { sample, resources } from "@/components/sample";
 import { ReadinessSummary } from "@/components/readiness-summary";
 import { Button } from "@/components/ui/button";
 import styles from "@/components/screens.module.css";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Sample CV-to-job evidence report",
+  description:
+    "Explore a sample CV-to-job report with readiness coverage, evidence by requirement, priority gaps, and a 14-day improvement plan.",
+  alternates: { canonical: "/report" },
+  openGraph: {
+    type: "website",
+    url: "/report",
+    siteName: "GapLoom",
+    title: "Sample CV-to-job evidence report | GapLoom",
+    description:
+      "See how a sample report explains CV evidence, readiness, priority gaps, and next steps.",
+  },
+  twitter: {
+    card: "summary",
+    title: "Sample CV-to-job evidence report | GapLoom",
+    description:
+      "See how a sample report explains CV evidence, readiness, priority gaps, and next steps.",
+  },
+};
 
 export default function ReportPage() {
   const assessed = sample.coverage.total - sample.coverage.unknown;
@@ -155,7 +182,7 @@ export default function ReportPage() {
                     : "Develop this skill with focused practice."}
                 </p>
                 <a className={styles.textLink} href="#roadmap">
-                  Find it in your plan <ArrowUpRight size={16} />
+                  Find it in your plan
                 </a>
               </article>
             );
@@ -186,7 +213,7 @@ export default function ReportPage() {
                 <span className={styles.duration}>
                   {task.durationMinutes} min
                 </span>
-                <ArrowUpRight size={16} />
+                <ChevronRight size={16} />
               </summary>
               <div className={styles.taskBody}>
                 <p>{task.activity}</p>
@@ -231,9 +258,7 @@ export default function ReportPage() {
             </p>
           </div>
           <Button asChild variant="secondary">
-            <Link href="/analyze">
-              Bring your own CV <ArrowUpRight size={16} />
-            </Link>
+            <Link href="/analyze">Bring your own CV</Link>
           </Button>
         </div>
       </section>

@@ -27,10 +27,12 @@ test("builds a budgeted plan, retries, tracks tasks locally, and resets stale pl
   await page.getByRole("button", { name: "Review CV evidence", exact: true }).click();
   const plan = page.getByRole("region", { name: "14 days. More to show.", exact: true });
   await plan.getByRole("button", { name: "Build 14-day plan", exact: true }).click();
-  await expect(plan.getByRole("status")).toHaveText("Building improvement plan");
+  const status = plan.getByRole("status");
+  await expect(status).toHaveText("Building improvement plan");
   await expect(plan.getByRole("button", { name: "Building improvement plan" })).toBeDisabled();
   await expect.poll(() => bodies.length).toBe(1);
   expect(bodies[0]).toEqual({ hoursPerDay: 3, gaps: [{ requirementId: "git", priority: 1.2, estimatedHours: 6, provableByProject: true, name: "Git" }] });
+  await expect(status.locator("canvas")).toHaveAttribute("aria-hidden", "true");
   release();
   await expect(plan.getByRole("alert")).toContainText("Building the plan took too long.");
   await plan.getByRole("button", { name: "Retry improvement plan" }).click();

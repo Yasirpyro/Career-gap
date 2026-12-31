@@ -16,7 +16,7 @@ export function SiteShell({
   active,
 }: {
   children: React.ReactNode;
-  active: "home" | "analyze" | "report" | "reports" | "profile";
+  active: "home" | "analyze" | "report" | "reports" | "profile" | "legal";
 }) {
   const links = [
     { href: "/", label: "Overview", key: "home", icon: House },
@@ -107,6 +107,12 @@ export function SiteShell({
           {children}
         </main>
       </div>
+      <footer className={styles.footer}>
+        <nav aria-label="Legal">
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
+        </nav>
+      </footer>
     </div>
   );
 }

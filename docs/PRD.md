@@ -123,7 +123,7 @@ Sections: readiness summary, score breakdown with coverage, eligibility warnings
 | State | React state |
 | Persistence | LocalStorage reports, IndexedDB PDFs, Cloud Firestore profiles |
 | Tests | Vitest (unit), Playwright (e2e) |
-| Deploy | Vercel |
+| Deploy | Cloudflare Workers via vinext |
 | Repo | GitHub (public) |
 
 Firebase Authentication provides optional Google sign-in. Cloud Firestore stores private skill profiles. See section 13.
@@ -254,7 +254,7 @@ Work one sprint at a time. After each sprint, the orchestrator logs it in `progr
 
 | Sprint | Goal | Deliverable |
 |---|---|---|
-| S0 Contract and foundation | Repo, Next.js, Tailwind, shadcn, Vitest, Zod schemas, `engine/config.ts`, `sample-analysis.json`, resource catalog skeleton, pipeline diagram, landing page, input page, report UI shell on sample data, Vercel deploy | Live app. Report UI renders the sample report. |
+| S0 Contract and foundation | Repo, Next.js, Tailwind, shadcn, Vitest, Zod schemas, `engine/config.ts`, `sample-analysis.json`, resource catalog skeleton, pipeline diagram, landing page, input page, report UI shell on sample data, Cloudflare Workers deployment after localhost end-to-end verification | Live app. Report UI renders the sample report. |
 | S1 Extraction | `/api/extract`, Gemini client, prompts, retry, error handling, stage UI | JD in, validated requirements out |
 | S2 Evidence matching | `/api/match`, evidence verification, status correction UI | Evidence table with verified snippets. Corrections work. |
 | S3 Engine | Score, coverage, mandatory warnings, gap ranking, recommendation, unit tests | Full readiness dashboard with instant recompute |
@@ -312,7 +312,7 @@ Deny direct client Firestore access. Validate requests and enforce ownership ser
 Support profile clearing and account deletion, including child records.
 Use Firebase emulators for tests. Keep credentials server-only and never log submitted evidence.
 Cloud profiles sync across devices. Reports and PDF files remain in browser storage.
-The user deployed to https://careergapanalyzer.vercel.app. MVP user testing remains separately tracked.
+The previous public deployment is historical. The current production target is https://gaploom.online on Cloudflare Workers; cutover is not yet verified. MVP user testing remains separately tracked.
 
 ## Approved AI efficiency extension — 2026-12-14
 

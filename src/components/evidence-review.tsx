@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { z } from "zod";
 import Link from "next/link";
-import { ArrowUpRight, Check, LoaderCircle } from "lucide-react";
+import { Check } from "lucide-react";
 import type { Match, Requirement, RoadmapTask } from "@/lib/schemas";
 import { matchOutputSchema, routeErrorSchema } from "@/lib/schemas/routes";
 import { Button } from "./ui/button";
@@ -12,6 +12,7 @@ import { saveReport, type SavedReport } from "@/lib/reports/storage";
 import { DownloadReport } from "./download-report";
 import { SaveProfileEvidence } from "./save-profile-evidence";
 import { PrintReport } from "./print-report";
+import { ThinkingStatus } from "./thinking-status";
 import styles from "./screens.module.css";
 
 type MatchOutput = z.infer<typeof matchOutputSchema>;
@@ -272,20 +273,12 @@ export function EvidenceReview({
             {review.stage === "loading"
               ? "Reviewing CV evidence"
               : "Review CV evidence"}
-            <ArrowUpRight size={16} />
           </Button>
         )}
       </div>
       <div role="status" aria-live="polite" className={styles.extractionStatus}>
         {review.stage === "loading" ? (
-          <>
-            <LoaderCircle
-              size={16}
-              className={styles.extractionSpinner}
-              aria-hidden="true"
-            />
-            Reviewing CV evidence
-          </>
+          <ThinkingStatus label="Reviewing CV evidence" state="solving" />
         ) : (
           announcement
         )}
@@ -300,7 +293,7 @@ export function EvidenceReview({
             </Button>
             <Button asChild variant="secondary">
               <Link href="/report">
-                View sample report <ArrowUpRight size={16} />
+                View sample report
               </Link>
             </Button>
           </div>

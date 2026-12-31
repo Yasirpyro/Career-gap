@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, LoaderCircle } from "lucide-react";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
 import type { Gap, Requirement, RoadmapTask } from "@/lib/schemas";
 import { roadmapOutputSchema, routeErrorSchema } from "@/lib/schemas/routes";
 import { resources } from "./sample";
+import { ThinkingStatus } from "./thinking-status";
 import { Button } from "./ui/button";
 import styles from "./screens.module.css";
 
@@ -171,14 +172,10 @@ export function LiveRoadmap({
       )}
       <div role="status" aria-live="polite" className={styles.extractionStatus}>
         {plan.stage === "loading" ? (
-          <>
-            <LoaderCircle
-              size={16}
-              className={styles.extractionSpinner}
-              aria-hidden="true"
-            />
-            Building improvement plan
-          </>
+          <ThinkingStatus
+            label="Building improvement plan"
+            state="weaving"
+          />
         ) : plan.stage === "success" ? (
           `${completed} of ${plan.tasks.length} tasks completed.`
         ) : (
@@ -195,7 +192,7 @@ export function LiveRoadmap({
             </Button>
             <Button asChild variant="secondary">
               <Link href="/report">
-                View sample report <ArrowUpRight size={16} />
+                View sample report
               </Link>
             </Button>
           </div>
@@ -222,7 +219,7 @@ export function LiveRoadmap({
                     )}{" "}
                   min
                 </span>
-                <ArrowUpRight size={16} />
+                <ChevronRight size={16} />
               </summary>
               <div className={styles.taskBody}>
                 {plan.tasks.map(
