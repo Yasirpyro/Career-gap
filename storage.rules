@@ -1,0 +1,38 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /users/{userId}/cvs/{slot}/cv.pdf {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      function isCvSlot() {
+        return slot.matches('^[0-9]$');
+      }
+
+      function syncIsEnabled() {
+        return firestore.get(
+          /databases/(default)/documents/profiles/$(userId)/settings/cloudSync
+        ).data.enabled == true;
+      }
+
+      function uploadIsReserved() {
+        return firestore.get(
+          /databases/(default)/documents/profiles/$(userId)/cvs/$(slot)
+        ).data.status == 'pending';
+      }
+
+      allow read, delete: if isOwner() && isCvSlot();
+      allow create, update: if isOwner()
+        && isCvSlot()
+        && syncIsEnabled()
+        && uploadIsReserved()
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType == 'application/pdf';
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

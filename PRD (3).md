@@ -26,14 +26,14 @@ Students apply without knowing how well they match a job. They cannot tell skill
 - Recommendation: Apply Now, Apply While Learning, or Build Evidence First.
 - User can correct a status. Score and gaps update instantly.
 - Example CV and job description. Static sample report.
-- Save reports in LocalStorage. Delete button. Print-to-PDF.
+- Save reports in LocalStorage by default. After explicit one-time account-sync consent, sync saved reports and original PDF CVs to the user's Firebase profile. Keep drafts local. Include delete controls and print-to-PDF.
 - Responsive. Works on mobile and desktop.
 
 ### Stretch (only after MVP is done)
 PDF CV upload, multi-job comparison, CV improvement suggestions, roadmap progress tracking.
 
 ### Out of scope
-Job board, auto-apply, LinkedIn scraping, recruiter marketplace, paid courses, full CV builder, hiring-probability prediction, database, authentication.
+Job board, auto-apply, LinkedIn scraping, recruiter marketplace, paid courses, full CV builder, hiring-probability prediction.
 
 ---
 
@@ -120,13 +120,13 @@ Sections: readiness summary, score breakdown with coverage, eligibility warnings
 | Styling | Tailwind CSS, shadcn/ui |
 | AI | Gemini API (structured output) |
 | Validation | Zod |
-| State | React state |
-| Persistence | LocalStorage |
+| State | React state; optional Firebase Authentication for profile sync |
+| Persistence | LocalStorage and IndexedDB locally; optional Firebase Firestore and Storage sync after explicit consent |
 | Tests | Vitest (unit), Playwright (e2e) |
-| Deploy | Cloudflare Workers via vinext |
+| Deploy | Cloudflare Workers via vinext; Firestore and Firebase Storage for consented account data |
 | Repo | GitHub (public) |
 
-No database. No authentication. Add Supabase only if accounts become necessary.
+Firebase Authentication, Firestore, and Storage are used only for optional account features. Guest analysis remains available.
 
 ---
 
@@ -190,7 +190,7 @@ Analysis:    id, createdAt, cvText, jobDescription, jobTitle, company, hoursPerD
 ## 7. UI / UX
 
 1. **Landing:** one clear promise, three-step explanation, "Start" button, sample report preview. No extra marketing sections.
-2. **Input:** two panels (Your CV, Target Job), `hoursPerDay`, "Try example", "Analyze My Fit". Privacy note: what is sent to Gemini, reports stay in the browser.
+2. **Input:** two panels (Your CV, Target Job), `hoursPerDay`, "Try example", "Analyze My Fit". Privacy note: what is sent to Gemini, with account sync opt-in for saved reports and PDFs.
 3. **Processing:** real stage names only.
 4. **Results:** top = score, coverage, recommendation, summary. Middle = status overview, required vs preferred, evidence table with correction controls. Bottom = priority gaps, 14-day roadmap with check-off, resources, export, "Delete saved reports".
 
@@ -203,7 +203,7 @@ Design: professional career-tech product. Light background, one restrained accen
 ## 8. Non-Functional Requirements
 
 - **Reliability:** validate all AI output, retry once, show useful errors (never a blank screen). Handle timeouts and 429.
-- **Privacy:** no permanent cloud storage. Local reports can be deleted. Explain data handling in the UI. Never expose API keys.
+- **Privacy:** no report or PDF cloud storage before consent. After consent, cloud copies persist until deletion or account deletion. Drafts remain local. Explain data handling in the UI. Never expose API keys.
 - **Accessibility:** AA contrast, keyboard operable, labeled inputs, clear form errors.
 - **Responsive:** test at 360 px and 1280 px.
 

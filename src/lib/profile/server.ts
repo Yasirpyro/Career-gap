@@ -12,8 +12,13 @@ export class ProfileError extends Error {
     super(message);
   }
 }
-export async function profileUser(request: Request, allowDeleting = false) {
-  rateLimit(request, "profile");
+export async function profileUser(
+  request: Request,
+  allowDeleting = false,
+  rateLimitStage = "profile",
+  rateLimitLimit = 10,
+) {
+  rateLimit(request, rateLimitStage, rateLimitLimit);
   const bearer = request.headers.get("authorization");
   if (!bearer?.startsWith("Bearer "))
     throw new ProfileError("Sign in to access your skill profile.", 401);
@@ -36,6 +41,16 @@ export async function profileUser(request: Request, allowDeleting = false) {
     lock,
     root: db.collection("profiles").doc(token.uid),
   };
+}
+export async function requireCloudSync(
+  root: Awaited<ReturnType<typeof profileUser>>["root"],
+) {
+  const consent = await root.collection("settings").doc("cloudSync").get();
+  if (consent.data()?.enabled !== true)
+    throw new ProfileError(
+      "Enable cloud sync before accessing saved reports or PDFs.",
+      403,
+    );
 }
 export function profileError(error: unknown) {
   if (error instanceof ProfileError)

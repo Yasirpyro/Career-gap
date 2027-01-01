@@ -25,12 +25,25 @@ export default function PrivacyPage() {
             settings, analysis results, and corrections you make.
           </li>
           <li>
-            Drafts and saved reports can contain your CV text, job description,
-            evidence, and plan. They stay in this browser&apos;s LocalStorage.
+            Drafts stay in this browser. Saved reports can contain your CV
+            text, job description, evidence, and plan. They stay in this
+            browser unless you enable account sync.
           </li>
           <li>
             Uploaded PDF files and extracted text stay in this browser&apos;s
-            IndexedDB until you remove them or clear site storage.
+            IndexedDB. If you enable account sync, saved reports and up to 10
+            original PDF CVs (50 MB total; 5 MB per file) are also stored in
+            your Firebase profile for use across devices. Drafts are excluded.
+          </li>
+          <li>
+            Existing local reports and PDFs are imported only after you
+            explicitly enable sync. You can continue using local storage
+            without enabling it.
+          </li>
+          <li>
+            The browser keeps an account association for synced items. Items
+            linked to another account are not imported into the signed-in
+            account.
           </li>
           <li>
             If you sign in with Google, Firebase Authentication processes your
@@ -38,8 +51,9 @@ export default function PrivacyPage() {
           </li>
           <li>
             If you save profile items, Firebase Firestore stores the selected
-            evidence, skills, job context, and project notes or links. The
-            profile does not store your complete CV or job description.
+            evidence, skills, job context, and project notes or links. Separately
+            consented report sync can include complete CV and job-description
+            text as described above.
           </li>
           <li>
             The app hashes request IP addresses with SHA-256 in process memory
@@ -86,10 +100,12 @@ export default function PrivacyPage() {
       <section>
         <h2>Security</h2>
         <p>
-          The site and configured AI endpoints use HTTPS. Firestore rules block
-          direct browser access, and profile endpoints verify Firebase account
-          tokens. Rate-limit IP hashes stay in process memory and are not
-          anonymized. No online service can guarantee perfect security.
+          Data sent between your browser and GapLoom uses TLS. Firestore rules
+          block direct browser database access, profile endpoints verify
+          Firebase account tokens, and Storage rules restrict PDF files to
+          their signed-in owner. Rate-limit IP hashes stay in process memory
+          and are not anonymized. No online service can guarantee perfect
+          security.
         </p>
       </section>
 
@@ -124,8 +140,11 @@ export default function PrivacyPage() {
             clear this site&apos;s browser storage.
           </li>
           <li>
-            Cloud profile items remain until you remove them or delete your
-            GapLoom account.
+            Synced reports and PDF CVs remain in your cloud profile until you
+            delete them, clear the cloud profile, or delete your GapLoom
+            account. Deletion runs as part of the successful request; if a
+            deletion fails, the app reports the failure and the cloud copy may
+            remain until you retry.
           </li>
           <li>
             Account deletion runs during your request. After success, the
@@ -144,9 +163,11 @@ export default function PrivacyPage() {
         <h2>How to delete or access your information</h2>
         <p>
           Delete reports, drafts, or saved PDFs using app controls or clear
-          this site&apos;s browser storage. The profile page can remove cloud
-          profile items or delete your GapLoom account. Account deletion does
-          not delete your Google account or browser data.
+          this site&apos;s browser storage. When sync is enabled, deleting saved
+          reports or a PDF also removes its account copy. Clear cloud profile
+          removes all cloud profile data, reports, and PDFs. Account deletion
+          removes cloud profile data but does not delete your Google account or
+          local browser data.
         </p>
         <p>
           Contact us to request access to or correction of cloud profile

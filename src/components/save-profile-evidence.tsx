@@ -85,8 +85,8 @@ export function SaveProfileEvidence({
         >
           <h3>Choose evidence to keep</h3>
           <p>
-            Only selected evidence syncs. Full reports and PDF CVs stay in this
-            browser.
+            Only selected evidence goes to your skill profile. Reports and PDFs
+            sync to your profile only after separate consent.
           </p>
           {!user && <AuthControl />}
           {!entries.length && <p>No supporting evidence is available yet.</p>}

@@ -10,19 +10,32 @@ import {
   signOut,
   type User,
 } from "firebase/auth";
+import {
+  connectStorageEmulator,
+  getStorage,
+  ref,
+  uploadBytes,
+  getBlob,
+  deleteObject,
+} from "firebase/storage";
 let initialized = false;
-export function clientAuth() {
+let storageEmulatorInitialized = false;
+function firebaseApp() {
   const config = {
     apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
     authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
     projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
     appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+    storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
   };
   if (!config.apiKey || !config.projectId)
     throw new Error(
       "Sign-in is temporarily unavailable. You can still analyze your CV.",
     );
-  const auth = getAuth(getApps().length ? getApp() : initializeApp(config));
+  return getApps().length ? getApp() : initializeApp(config);
+}
+export function clientAuth() {
+  const auth = getAuth(firebaseApp());
   if (!initialized && process.env.NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_URL)
     connectAuthEmulator(
       auth,
@@ -32,6 +45,26 @@ export function clientAuth() {
   initialized = true;
   return auth;
 }
+export function clientStorage() {
+  if (!process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET)
+    throw new Error(
+      "Cloud PDF sync is unavailable until Firebase Storage is configured.",
+    );
+  const storage = getStorage(firebaseApp());
+  const emulator = process.env.NEXT_PUBLIC_FIREBASE_STORAGE_EMULATOR_URL;
+  if (!storageEmulatorInitialized && emulator) {
+    const address = new URL(emulator);
+    connectStorageEmulator(storage, address.hostname, Number(address.port));
+    storageEmulatorInitialized = true;
+  }
+  return storage;
+}
+export const cloudFile = {
+  ref,
+  uploadBytes,
+  getBlob,
+  deleteObject,
+};
 function shouldFallbackToRedirect(error: unknown) {
   const code =
     typeof error === "object" && error !== null && "code" in error

@@ -697,3 +697,31 @@
 - Fix: Replaced nested `<aside>` inside `<main>` with `<div role="note">` in `src/components/policy-page.tsx` to resolve the moderate `landmark-complementary-is-top-level` axe finding on `/privacy` and `/terms`.
 - Files: `src/components/policy-page.tsx`, `docs/ux-audit-2026-12-30.md`, `.jez/audit-evidence/2026-12-30/interaction-manifest.md`, `.jez/audit-evidence/2026-12-30/audit-continuation-results.json`, `progress.md`.
 - Open before production release: Replace legal contact placeholders, complete legal review, deploy `/privacy` and `/terms` (currently 404 on production), and verify live Google sign-in and student sessions.
+
+### 2027-01-01 20:32 | S6 | orchestrator | blocked
+- Task: Diagnose the Cloudflare deployment failure after repairing the frozen lockfile.
+- Milestone: The frozen install and application build pass. Deployment stops because Worker `career-gap` lacks its Firebase service-account secrets.
+- Files: `README.md`, `progress.md`.
+- Checks: The supplied Cloudflare log confirms deploy rejects missing `FIREBASE_CLIENT_EMAIL` and `FIREBASE_PRIVATE_KEY`. No secret values were accessed.
+- Next: Add both secrets to the Worker in Cloudflare, then retry deployment. Production deployment remains unverified.
+
+### 2027-01-01 20:36 | S6 | orchestrator | blocked
+- Task: Recheck the missing-secret deployment error against the Cloudflare settings screenshot.
+- Milestone: The screenshot shows `FIREBASE_CLIENT_EMAIL` and `FIREBASE_PRIVATE_KEY` configured as Variables, not Secrets. This explains the deploy error.
+- Files: `README.md`, `progress.md`.
+- Checks: Screenshot confirms the binding type mismatch. No secret values were accessed.
+- Next: Change both Firebase entries to Secret and retry deployment. Rotate sensitive credentials stored as plain Variables before production use.
+
+### 2027-01-01 21:05 | S6 | orchestrator | blocked
+- Task: Diagnose the repeated deploy rejection after runtime secret updates.
+- Milestone: Cloudflare separates Workers Builds secrets from Worker runtime secrets. The CI deploy command needs Firebase credentials in the Build secrets scope.
+- Files: `README.md`, `progress.md`.
+- Checks: Latest log still reports missing Firebase secrets. Cloudflare documentation confirms build and runtime settings are separate.
+- Next: Add both Firebase values as Build secrets and keep them as Worker Secrets. Retry deployment. No secret values were accessed.
+
+### 2027-01-01 22:37 | S6 | orchestrator | active
+- Task: Sync saved reports and original PDFs to consented Firebase profiles, with account isolation.
+- Milestone: Added one-time opt-in, authenticated report/PDF endpoints, automatic sync, file caps and integrity checks, deletion handling, and account ownership isolation.
+- Files: `src/app/api/profile/`, `src/lib/profile/cloud-sync.ts`, `src/components/profile-data-sync.tsx`, Firebase Storage rules, browser stores, tests, and product docs.
+- Checks: 123 tests and lint passed. The Cloudflare-target build completed. Next typecheck and build stop on existing errors outside this change.
+- Next: Validate Storage rules with Firebase emulators and run localhost sign-in/sync end to end. Do not deploy before that verification.

@@ -44,7 +44,11 @@ export function hashInput(stage: string, input: unknown): string {
     .digest("hex");
 }
 
-export function rateLimit(request: Request, stage: string): void {
+export function rateLimit(
+  request: Request,
+  stage: string,
+  limit = LIMIT,
+): void {
   if (
     !["GET", "HEAD", "OPTIONS"].includes(request.method.toUpperCase()) &&
     request.headers.get("sec-fetch-site") === "cross-site"
@@ -64,7 +68,7 @@ export function rateLimit(request: Request, stage: string): void {
     "local";
   const key = hashInput(stage, address);
   const bucket = buckets.get(key);
-  if (bucket && bucket.count >= LIMIT) {
+  if (bucket && bucket.count >= limit) {
     throw new RouteError(
       "RATE_LIMITED",
       "Too many requests. Please wait one minute.",
@@ -101,8 +105,11 @@ export function cacheOutput(key: string, value: unknown): void {
   cache.set(key, { value, expires: Date.now() + CACHE_TTL });
 }
 
-export async function readJson(request: Request): Promise<unknown> {
-  if (Number(request.headers.get("content-length")) > 80_000) {
+export async function readJson(
+  request: Request,
+  maxBytes = 80_000,
+): Promise<unknown> {
+  if (Number(request.headers.get("content-length")) > maxBytes) {
     throw new RouteError("INVALID_INPUT", "The request is too large.", 400);
   }
   const reader = request.body?.getReader();
@@ -126,7 +133,7 @@ export async function readJson(request: Request): Promise<unknown> {
         );
       if (done) break;
       size += value.byteLength;
-      if (size > 80_000) {
+      if (size > maxBytes) {
         await reader.cancel();
         throw new RouteError("INVALID_INPUT", "The request is too large.", 400);
       }

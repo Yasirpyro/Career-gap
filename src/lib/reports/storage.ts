@@ -14,6 +14,7 @@ export const savedReportSchema = inputSchema
   .extend({
     id: z.string().min(1),
     createdAt: z.iso.datetime(),
+    updatedAt: z.iso.datetime().optional(),
     jobTitle: z.string(),
     company: z.string(),
     requirements: z.array(requirementSchema).min(1),
@@ -87,10 +88,31 @@ export const savedReportSchema = inputSchema
   });
 export type SavedReport = z.infer<typeof savedReportSchema>;
 export const REPORTS_KEY = "careergap.reports.v1";
+const REPORT_SYNC_OWNERS_KEY = "careergap.report-sync-owners.v1";
+export const REPORTS_SYNC_REQUEST_EVENT = "careergap:reports-sync-request";
+export const REPORTS_UPDATED_EVENT = "careergap:reports-updated";
+export const REPORTS_DELETED_EVENT = "careergap:reports-deleted";
+function dispatchReportEvent(name: string): void {
+  if (typeof window !== "undefined" && typeof window.dispatchEvent === "function")
+    window.dispatchEvent(new Event(name));
+}
 const envelope = z.object({
   version: z.literal(1),
   reports: z.array(savedReportSchema),
 });
+const reportOwnersSchema = z.record(z.string(), z.string().min(1));
+
+function loadReportOwners(): Record<string, string> {
+  const text = window.localStorage.getItem(REPORT_SYNC_OWNERS_KEY);
+  if (text === null) return {};
+  try {
+    return reportOwnersSchema.parse(JSON.parse(text));
+  } catch {
+    throw new Error(
+      "Saved report account ownership could not be read. Resolve this before syncing to another account.",
+    );
+  }
+}
 
 export function loadReports(): SavedReport[] {
   const text = window.localStorage.getItem(REPORTS_KEY);
@@ -104,20 +126,71 @@ export function loadReports(): SavedReport[] {
   }
 }
 export function saveReport(report: SavedReport): void {
-  const validated = savedReportSchema.parse(report);
+  const validated = savedReportSchema.parse({
+    ...report,
+    updatedAt: new Date().toISOString(),
+  });
   const existing = loadReports();
-  const reports = [validated, ...existing.filter((r) => r.id !== validated.id)];
+  saveReports(
+    [validated, ...existing.filter((r) => r.id !== validated.id)],
+    false,
+  );
+  dispatchReportEvent(REPORTS_SYNC_REQUEST_EVENT);
+}
+export function saveReports(
+  reports: SavedReport[],
+  notify = true,
+): void {
+  const validated = reports.map((report) => savedReportSchema.parse(report));
   try {
     window.localStorage.setItem(
       REPORTS_KEY,
-      JSON.stringify({ version: 1, reports }),
+      JSON.stringify({ version: 1, reports: validated }),
     );
   } catch {
     throw new Error(
       "This browser could not save the report. Free browser storage or allow local storage, then retry.",
     );
   }
+  if (notify) dispatchReportEvent(REPORTS_UPDATED_EVENT);
+}
+export function mergeSavedReports(
+  local: SavedReport[],
+  cloud: SavedReport[],
+): SavedReport[] {
+  const merged = new Map<string, SavedReport>();
+  for (const report of [...cloud, ...local]) {
+    const previous = merged.get(report.id);
+    const reportTime = report.updatedAt || report.createdAt;
+    const previousTime = previous
+      ? previous.updatedAt || previous.createdAt
+      : "";
+    if (!previous || reportTime >= previousTime) merged.set(report.id, report);
+  }
+  return [...merged.values()].sort((a, b) =>
+    b.createdAt.localeCompare(a.createdAt),
+  );
+}
+export function reportsForSync(
+  reports: SavedReport[],
+  uid: string,
+): SavedReport[] {
+  const owners = loadReportOwners();
+  return reports.filter((report) => !owners[report.id] || owners[report.id] === uid);
+}
+export function markReportsSynced(reports: SavedReport[], uid: string): void {
+  const owners = loadReportOwners();
+  for (const report of reports) owners[report.id] = uid;
+  try {
+    window.localStorage.setItem(REPORT_SYNC_OWNERS_KEY, JSON.stringify(owners));
+  } catch {
+    throw new Error(
+      "Report sync ownership could not be saved. Retry before using another account.",
+    );
+  }
 }
 export function deleteReports(): void {
   window.localStorage.removeItem(REPORTS_KEY);
+  window.localStorage.removeItem(REPORT_SYNC_OWNERS_KEY);
+  dispatchReportEvent(REPORTS_DELETED_EVENT);
 }

@@ -7,6 +7,10 @@ import {
   type Project,
 } from "@/lib/profile/schema";
 import { logOut, profileRequest } from "@/lib/auth/client";
+import {
+  deleteAllCloudCvs,
+  PROFILE_CLEARED_EVENT,
+} from "@/lib/profile/cloud-sync";
 import { AuthControl, useProfileAuth } from "./profile-auth";
 import { Button } from "./ui/button";
 import styles from "./screens.module.css";
@@ -78,7 +82,19 @@ function SkillProfileContent({
     setMessage("");
     setFailed(false);
     try {
+      if (path === "/account") {
+        const token = await user.getIdTokenResult(true);
+        const authTime = Number(token.claims.auth_time);
+        if (!Number.isFinite(authTime) || Date.now() / 1000 - authTime > 300)
+          throw new Error(
+            "Sign in again before deleting your account. Your cloud data was not changed.",
+          );
+      }
+      if (path === "" || path === "/account")
+        await deleteAllCloudCvs(user);
       await profileRequest(user, path, method, body);
+      if (path === "")
+        window.dispatchEvent(new Event(PROFILE_CLEARED_EVENT));
       setRevision((value) => value + 1);
       setMessage("Profile updated.");
       if (method === "POST") setDraft(emptyProject);
@@ -349,19 +365,24 @@ function SkillProfileContent({
           <section className={styles.reportSection}>
             <h2>Manage your data</h2>
             <p>
-              These actions affect your cloud profile. Local reports and PDF CVs
-              stay in this browser.
+              Clear cloud profile removes saved reports, PDF CVs, evidence, and
+              projects from your account. Local copies of reports and PDFs stay
+              in this browser.
             </p>
             <div className={styles.reportActions}>
               <Button
                 variant="secondary"
                 disabled={busy}
                 onClick={() => {
-                  if (confirm("Delete all profile evidence and projects?"))
+                  if (
+                    confirm(
+                      "Delete all cloud profile data, saved reports, and PDF CVs?",
+                    )
+                  )
                     void mutate("", "DELETE");
                 }}
               >
-                Clear skill profile
+                Clear cloud profile
               </Button>
               <Button
                 variant="secondary"
@@ -369,7 +390,7 @@ function SkillProfileContent({
                 onClick={() => {
                   if (
                     confirm(
-                      "Delete your account and all cloud profile data? Sign in again first if requested.",
+                      "Delete your account and all cloud profile data, saved reports, and PDFs? Local browser copies will remain. Sign in again first if requested.",
                     )
                   )
                     void mutate("/account", "DELETE");

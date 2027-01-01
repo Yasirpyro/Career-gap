@@ -4,6 +4,7 @@ import Link from "next/link";
 import {
   loadReports,
   deleteReports,
+  REPORTS_UPDATED_EVENT,
   type SavedReport,
 } from "@/lib/reports/storage";
 import { EvidenceReview } from "./evidence-review";
@@ -31,12 +32,16 @@ export function SavedReports({ reportId }: { reportId?: string }) {
   }
   useEffect(() => {
     const timeout = window.setTimeout(reload, 0);
-    return () => window.clearTimeout(timeout);
+    window.addEventListener(REPORTS_UPDATED_EVENT, reload);
+    return () => {
+      window.clearTimeout(timeout);
+      window.removeEventListener(REPORTS_UPDATED_EVENT, reload);
+    };
   }, []);
   function removeReports() {
     if (
       !window.confirm(
-        "Delete all saved reports from this browser? This cannot be undone.",
+        "Delete all saved reports from this browser? If you are signed in with sync enabled, account copies will also be deleted. This cannot be undone.",
       )
     )
       return;
@@ -44,7 +49,9 @@ export function SavedReports({ reportId }: { reportId?: string }) {
       deleteReports();
       setReports([]);
       setError("");
-      setMessage("Saved reports deleted from this browser.");
+      setMessage(
+        "Saved reports deleted from this browser. Any enabled account copy will be removed.",
+      );
     } catch (error) {
       setError(
         error instanceof Error
@@ -60,8 +67,8 @@ export function SavedReports({ reportId }: { reportId?: string }) {
         <div>
           <h1 className="page-heading">Your saved reports</h1>
           <p className="muted-copy">
-            Private snapshots on this browser. Opening a report sends nothing to
-            Gemini.
+            Saved on this browser and, when enabled, your account. Opening a
+            report sends nothing to Gemini.
           </p>
         </div>
         {(reports.length > 0 || error) && (

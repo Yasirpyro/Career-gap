@@ -440,6 +440,27 @@
   margin: 4px 0 10px;
   color: var(--supporting-text);
 }
+.syncNotice {
+  margin-bottom: 24px;
+  padding: 18px 22px;
+  border: 1px solid #cdd0c6;
+  border-radius: 16px;
+}
+.syncNotice h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+.syncNotice p {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--supporting-text);
+}
+.syncActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
 .inputGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;

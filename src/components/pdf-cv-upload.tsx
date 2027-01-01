@@ -7,6 +7,7 @@ import {
   saveCv,
   getSavedCv,
   removeSavedCv,
+  CVS_UPDATED_EVENT,
   type SavedCvSummary,
 } from "@/lib/pdf/library";
 import { Button } from "./ui/button";
@@ -40,24 +41,33 @@ export function PdfCvUpload({
   const active = useRef<AbortController | null>(null);
   useEffect(() => {
     mounted.current = true;
-    const token = ++operation.current;
-    void listSavedCvs()
-      .then((items) => {
-        if (!mounted.current || operation.current !== token) return;
-        setSaved(items);
-        setSelected(items[0]?.id ?? "");
-      })
-      .catch(() => {
-        if (mounted.current && operation.current === token)
-          setLibraryError(
-            "Saved PDF CVs could not be loaded. Retry or upload a PDF.",
+    const refresh = () => {
+      const token = ++operation.current;
+      void listSavedCvs()
+        .then((items) => {
+          if (!mounted.current || operation.current !== token) return;
+          setSaved(items);
+          setSelected((current) =>
+            items.some((item) => item.id === current)
+              ? current
+              : (items[0]?.id ?? ""),
           );
-      })
-      .finally(() => {
-        if (mounted.current) setLoadingLibrary(false);
-      });
+        })
+        .catch(() => {
+          if (mounted.current && operation.current === token)
+            setLibraryError(
+              "Saved PDF CVs could not be loaded. Retry or upload a PDF.",
+            );
+        })
+        .finally(() => {
+          if (mounted.current) setLoadingLibrary(false);
+        });
+    };
+    refresh();
+    window.addEventListener(CVS_UPDATED_EVENT, refresh);
     return () => {
       mounted.current = false;
+      window.removeEventListener(CVS_UPDATED_EVENT, refresh);
       active.current?.abort();
       active.current = null;
     };
@@ -86,7 +96,7 @@ export function PdfCvUpload({
         await saveCv(snapshot.file, snapshot.text);
         if (!mounted.current || operation.current !== token) return;
         pendingSave.current = null;
-        setNotice("PDF CV saved in this browser for reuse.");
+        setNotice("PDF CV saved in this browser. Account sync runs when enabled.");
       } else if (action === "remove") {
         await removeSavedCv(selected);
         if (!mounted.current || operation.current !== token) return;
@@ -94,7 +104,9 @@ export function PdfCvUpload({
           previewFile.current = null;
           previewId.current = null;
         }
-        setNotice("Saved PDF CV removed from this browser.");
+        setNotice(
+          "PDF CV removed from this browser. Any enabled account copy will also be removed.",
+        );
       }
       if (action !== "load") {
         const items = await listSavedCvs();
@@ -197,7 +209,7 @@ export function PdfCvUpload({
         }}
       />
       <p id="pdf-help" className={styles.pdfHelp}>
-        Text PDFs · 5 MB · 20 pages. Saved locally for reuse.
+        Text PDFs · 5 MB · 20 pages. Saved in this browser; account sync is optional.
       </p>
       {saved.length > 0 ? (
         <div className={styles.pdfLibrary}>

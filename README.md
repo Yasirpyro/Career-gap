@@ -123,11 +123,11 @@ Live extraction sends the job description to Gemini through the server.
 Matching sends the CV and requirements. Gemini is primary; Groq can receive these inputs when fallback is needed.
 Public job-page cleanup and roadmap scheduling run in code. They make no AI generation requests.
 The application does not log CV or job text.
-Optional Google accounts store private skill evidence profiles in Firebase. Full reports and PDFs stay local.
+Optional Google accounts store private skill evidence profiles in Firebase. Saved reports and original PDFs stay local unless you explicitly enable account sync.
 
 Saved reports include CV text, job text, evidence, corrections, and roadmap progress.
-They remain in this browser's LocalStorage under `careergap.reports.v1`.
-Use “Delete saved reports” to remove them. Browser storage can fail or be cleared.
+They remain in this browser's LocalStorage under `careergap.reports.v1`. With account sync enabled, they are also stored in your private Firebase profile and sync on sign-in.
+Use “Delete saved reports” to remove local and enabled account copies. Browser storage can fail or be cleared.
 Print report opens the browser print dialog. Download PDF report generates a paginated PDF locally with current corrections and progress.
 
 The server temporarily caches validated results by an input hash for 15 minutes, with at most 100 entries.
@@ -146,7 +146,15 @@ Run the app locally with `pnpm run dev:vinext`. Build it with `pnpm run build:vi
 
 The Worker enables `nodejs_compat` so server routes can read configured variables and secrets.
 
-Before deployment, set the server-side secrets listed in `.env.example` in Cloudflare. Set every `NEXT_PUBLIC_FIREBASE_*` value at build time. Connect `gaploom.online` to the Worker only after the complete workflow passes locally.
+Cloudflare separates Workers Builds secrets from Worker runtime secrets. Add both Firebase values as **Build secrets** under `career-gap` → Settings → Build → Build variables and secrets. The deploy command needs them in its CI environment.
+
+- `FIREBASE_CLIENT_EMAIL`
+- `FIREBASE_PRIVATE_KEY`
+
+Also add both as **Worker Secrets** under Settings → Variables and Secrets for runtime access. Select **Secret**, not **Variable**.
+Use the Firebase service-account credentials for the configured project. Add them for each deployed environment. Never commit or share the private key.
+Store `GEMINI_API_KEY`, `GROQ_API_KEY`, `UPSTASH_REDIS_REST_TOKEN`, and `CACHE_ENCRYPTION_KEY` as Worker Secrets. Public Firebase config and model names can remain variables.
+Set every `NEXT_PUBLIC_FIREBASE_*` value at build time. Connect `gaploom.online` to the Worker only after the complete workflow passes locally.
 
 Do not run `pnpm run deploy:vinext` until local end-to-end checks pass. No Cloudflare login, deployment, or DNS change has been performed by this repository change.
 
@@ -164,14 +172,14 @@ Review and edit the preview, then choose Use extracted text to replace the CV fi
 Limits are 5 MB, 20 pages, and 12,000 extracted characters. Scanned PDFs require OCR outside this app.
 For password-protected PDFs, use an unlocked copy or paste the text.
 Installation, development, and production builds prepare the PDF worker, character maps, and fonts automatically.
-The raw PDF is not uploaded. Analysis sends the confirmed text through the existing Gemini matching route.
+The raw PDF is never sent to an AI provider. Analysis sends the confirmed text through the existing Gemini matching route. Original PDFs are uploaded to Firebase Storage only after you explicitly enable account sync.
 
 ## Reuse uploaded CVs
 
-After Use extracted text, the PDF and confirmed text are remembered in this browser's IndexedDB.
+After Use extracted text, the PDF and confirmed text are remembered in this browser's IndexedDB. Account sync can copy them to your Firebase profile after one-time consent.
 On the analysis page, choose a Previous PDF CV and select Load selected CV.
 Review the saved text, then confirm it for the current job. Identical PDF files share one entry.
-Remove saved CV deletes the selected PDF from this browser. Manage saved reports separately on the reports page.
+Remove saved CV deletes the selected local PDF and its account copy when sync is enabled. Manage saved reports separately on the reports page.
 PDFs uploaded before this feature must be uploaded once to enter the library.
 
 
@@ -188,12 +196,12 @@ Choose Add to skill profile on a report, select evidence, and explicitly save it
 Visit /profile to search skill history and manage project notes or links.
 Found in CV means the snippet occurs in submitted CV text. It does not certify proficiency.
 Project notes and user corrections are self-reported. Profile evidence never changes current readiness scores.
-Only selected evidence and project records sync. Full reports, job descriptions, and PDF CVs remain local.
-Profile clearing and account deletion remove cloud profile records. Local browser data remains separately managed.
+Selected evidence and projects sync to your profile. Saved reports and PDF CVs sync only after explicit consent; drafts never sync. Account sync supports up to 10 PDFs or 50 MB total, with a 5 MB per-file limit.
+Clearing the cloud profile and account deletion remove cloud reports, PDFs, evidence, and projects. Local browser data remains separately managed.
 
 ### Firebase setup
 
-Create a Firebase project, enable Google Authentication, and create a Cloud Firestore database.
+Create a Firebase project, enable Google Authentication, create a Cloud Firestore database, and enable Firebase Storage.
 Add localhost, your chosen local development host, and gaploom.online to Firebase authorized authentication domains.
 Google popup errors include recovery instructions. Allow popups and site storage when signing in.
 Use the web app configuration for the client. Keep service-account credentials server-only in .env.local.
@@ -205,8 +213,9 @@ FIREBASE_PRIVATE_KEY="your-private-key-with-escaped-newlines"
 ```
 
 Cloudflare Worker deployments require both server credentials. Set `FIREBASE_CLIENT_EMAIL` and `FIREBASE_PRIVATE_KEY` as Worker secrets. Application Default Credentials are not available in Workers.
-Deploy firestore.rules before using real cloud data. The rules deny direct client access.
-All profile access passes through authenticated server endpoints, which enforce ownership and validate submitted evidence.
+Deploy `firestore.rules` and `storage.rules` before using real cloud data. Firestore rules deny direct client access. Storage rules restrict each user to ten 5 MB PDF slots. When prompted, allow Cloud Storage to check Firestore consent and upload reservations.
+Configure bucket CORS for `https://gaploom.online` and local development with `gsutil cors set storage.cors.json gs://your-storage-bucket`.
+All profile access passes through authenticated server endpoints, which enforce ownership and validate submitted data. `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET` is a public build-time setting; never expose service-account credentials.
 
 For local emulator development, use a demo project and no production credentials:
 
@@ -214,9 +223,11 @@ For local emulator development, use a demo project and no production credentials
 FIREBASE_PROJECT_ID=demo-careergap
 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099
 FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=demo-careergap.appspot.com
+NEXT_PUBLIC_FIREBASE_STORAGE_EMULATOR_URL=http://127.0.0.1:9199
 ```
 
-Start the Auth and Firestore emulators with Firebase CLI using the repository firebase.json configuration.
+Start the Auth, Firestore, and Storage emulators with Firebase CLI using the repository firebase.json configuration.
 Emulators require their runtime dependencies, including Java for Firestore.
 Never set emulator variables in production. Live Google sign-in requires real Firebase configuration.
 See the interactive [job import and profile flow](docs/diagrams/job-import-profile.html).
@@ -228,8 +239,10 @@ NEXT_PUBLIC_FIREBASE_API_KEY=your-web-app-api-key
 NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your-project-id.firebaseapp.com
 NEXT_PUBLIC_FIREBASE_PROJECT_ID=your-project-id
 NEXT_PUBLIC_FIREBASE_APP_ID=your-web-app-id
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your-storage-bucket-name
 # Local emulator only:
 # NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_URL=http://127.0.0.1:9099
+# NEXT_PUBLIC_FIREBASE_STORAGE_EMULATOR_URL=http://127.0.0.1:9199
 ```
 
 Use demo-careergap for both client and server project IDs when running emulators.

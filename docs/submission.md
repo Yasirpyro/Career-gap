@@ -25,7 +25,7 @@ Use the extended outline below for a three-to-five-minute presentation. Use fict
 6. Show ranked gaps, free resources, portfolio deliverables, and Day 14's CV update.
 7. Mark a roadmap task complete. Save and reopen the report.
 8. Open print preview and demonstrate PDF export.
-9. Delete saved reports and explain browser storage.
+9. Delete saved reports and explain local storage plus optional account sync.
 10. Demonstrate live analysis with fictional inputs when Gemini is configured.
 11. Show the retry and sample fallback when the service fails.
 

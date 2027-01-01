@@ -6,8 +6,12 @@ import {
   deleteReports,
   REPORTS_KEY,
   savedReportSchema,
+  mergeSavedReports,
+  markReportsSynced,
+  reportsForSync,
   type SavedReport,
 } from "../../src/lib/reports/storage";
+import { cvsForSync } from "../../src/lib/pdf/library";
 
 const report: SavedReport = savedReportSchema.parse({
   ...sample,
@@ -78,6 +82,54 @@ it("reports storage quota errors", () => {
     throw new Error("QuotaExceededError");
   };
   expect(() => saveReport(report)).toThrow("could not save");
+});
+
+it("merges account reports by latest edit while preserving independent reports", () => {
+  const cloud = {
+    ...report,
+    company: "Cloud copy",
+    updatedAt: "2026-01-01T00:00:00.000Z",
+  };
+  const local = {
+    ...report,
+    company: "Local edit",
+    updatedAt: "2026-01-02T00:00:00.000Z",
+  };
+  const other = { ...report, id: "another-report" };
+  expect(mergeSavedReports([local, other], [cloud])).toEqual([local, other]);
+});
+
+it("keeps reports synced to another account out of this account's import", () => {
+  const accountAReport = { ...report, id: "account-a-report" };
+  markReportsSynced([accountAReport], "account-a");
+  expect(reportsForSync([report, accountAReport], "account-b")).toEqual([
+    report,
+  ]);
+  expect(reportsForSync([report, accountAReport], "account-a")).toEqual([
+    report,
+    accountAReport,
+  ]);
+});
+
+it("clears report ownership when saved reports are explicitly deleted", () => {
+  markReportsSynced([report], "account-a");
+  deleteReports();
+  expect(reportsForSync([report], "account-b")).toEqual([report]);
+});
+
+it("does not import PDFs previously synced to another account", () => {
+  const cvs = [
+    { id: "guest-cv", name: "guest.pdf", size: 10, savedAt: report.createdAt },
+    {
+      id: "account-a-cv",
+      name: "account-a.pdf",
+      size: 10,
+      savedAt: report.createdAt,
+      syncOwnerUid: "account-a",
+    },
+  ];
+  expect(cvsForSync(cvs, "account-b")).toEqual([cvs[0]]);
+  expect(cvsForSync(cvs, "account-a")).toEqual(cvs);
 });
 
 it("reads existing sample tasks and retains completion snapshots", () => {

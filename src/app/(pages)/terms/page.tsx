@@ -31,8 +31,9 @@ export default function TermsPage() {
           GapLoom compares CV text with one job description. It shows
           requirement evidence, a readiness estimate, priority gaps, and a
           14-day learning plan. Analysis works without an account. Google
-          sign-in is optional and saves selected information to your skill
-          profile.
+          sign-in is optional. Your skill profile stores selected information;
+          saved reports and PDF CVs sync only after you explicitly enable
+          account sync.
         </p>
       </section>
 
@@ -109,10 +110,12 @@ export default function TermsPage() {
       <section>
         <h2>Accounts and stored information</h2>
         <p>
-          Reports and PDFs are stored in your browser. Your optional cloud
-          profile stores information you choose to save. You can delete local
-          items, remove profile items, or delete your GapLoom account. Account
-          deletion does not delete your Google account or browser data.
+          Drafts and local copies of reports and PDFs are stored in your
+          browser. If you enable account sync, saved reports and PDF CVs are
+          also stored in your Firebase profile until you delete them, clear the
+          cloud profile, or delete your GapLoom account. Sync supports up to 10
+          PDFs or 50 MB total, with a 5 MB per-file limit. Account deletion
+          does not delete your Google account or browser data.
         </p>
         <p>
           Read the <Link href="/privacy">Privacy policy</Link> for data uses,

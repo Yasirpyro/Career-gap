@@ -9,6 +9,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { BrandMark } from "./brand-mark";
+import { ProfileDataSync } from "./profile-data-sync";
 import styles from "./screens.module.css";
 
 export function SiteShell({
@@ -104,6 +105,7 @@ export function SiteShell({
           </Link>
         </aside>
         <main id="main" className={styles.main}>
+          <ProfileDataSync />
           {children}
         </main>
       </div>
