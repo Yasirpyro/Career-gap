@@ -16,7 +16,10 @@ export const extractOutputSchema = z.object({
 });
 export const matchInputSchema = inputSchema
   .pick({ cvText: true })
-  .extend({ requirements });
+  .extend({
+    requirements,
+    consentToAiProcessing: z.literal(true),
+  });
 export const matchOutputSchema = z.object({
   matches: z.array(matchSchema).min(1),
   effortEstimates: z.array(

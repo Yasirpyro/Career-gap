@@ -162,10 +162,6 @@
   color: var(--supporting-text);
   font-size: 14px;
 }
-.policyNotice {
-  margin: 20px 0 32px;
-  padding: 16px;
-}
 .policyBody section + section {
   margin-top: 28px;
 }
@@ -1054,6 +1050,27 @@
   color: var(--supporting-text);
   font-size: 14px;
   margin-bottom: 28px;
+}
+.aiConsent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 76ch;
+  margin: 18px 0 24px;
+  color: var(--supporting-text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.aiConsent input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin: 2px 0 0;
+  accent-color: var(--brand);
+}
+.aiConsent a {
+  color: var(--foreground);
+  text-underline-offset: 3px;
 }
 .requirementGroup + .requirementGroup {
   margin-top: 32px;

@@ -14,16 +14,8 @@ export function PolicyPage({
       <article className={styles.policyPage}>
         <h1 className="page-heading">{title}</h1>
         <p className={styles.policyStatus}>
-          Last updated January 1, 2027
+          Effective January 1, 2027 · Last updated January 1, 2027
         </p>
-        <div
-          role="note"
-          aria-label="Publication status"
-          className={`surface ${styles.policyNotice}`}
-        >
-          These draft policies are for review before final publication. Obtain a
-          qualified legal review as needed.
-        </div>
         <div className={styles.policyBody}>{children}</div>
       </article>
     </SiteShell>

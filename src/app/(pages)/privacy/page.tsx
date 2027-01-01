@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       </p>
 
       <section>
-        <h2>Information the app processes</h2>
+        <h2>Information GapLoom processes</h2>
         <ul>
           <li>
             CV text, job-description text, imported public job URLs, study-time
@@ -42,27 +42,27 @@ export default function PrivacyPage() {
             profile does not store your complete CV or job description.
           </li>
           <li>
-            API rate limits use the request IP address. The app keeps a hashed
-            value in process memory for the 60-second rate-limit window.
+            The app hashes request IP addresses with SHA-256 in process memory
+            for rate limiting. This is pseudonymous data, not anonymous data.
           </li>
         </ul>
       </section>
 
       <section>
-        <h2>When information is sent to service providers</h2>
+        <h2>When information is sent to providers</h2>
         <ul>
           <li>
             Requirement extraction sends the job description to Google Gemini.
-            Evidence matching sends the CV text and extracted requirements to
-            Gemini.
+            Evidence review sends your CV and job requirements to Gemini only
+            after you check the consent box.
           </li>
           <li>
-            If the first Gemini request fails and Groq is configured, a retry
-            may send the same request data to Groq.
+            If Gemini fails, GapLoom may retry evidence review with Groq. The
+            retry sends the same CV and job requirement data.
           </li>
           <li>
-            GapLoom calculates readiness and builds the plan in application
-            code. It does not send roadmap requests to an AI provider.
+            GapLoom calculates readiness and builds the learning plan in code.
+            It does not send roadmap requests to an AI provider.
           </li>
           <li>
             Job-link import fetches the public page on the app server. It does
@@ -71,15 +71,48 @@ export default function PrivacyPage() {
           <li>
             Generated results can be cached for up to 15 minutes. A configured
             Upstash shared cache stores encrypted results, which can include
-            evidence snippets. The app does not intentionally write CV or job
-            description text to its application logs.
+            evidence snippets. GapLoom does not intentionally write CV or job
+            text to its application logs.
           </li>
         </ul>
         <p>
-          Cloudflare hosts the application. Cloudflare, Google, Groq, Firebase,
-          and Upstash may process data to provide their services. Their
+          Cloudflare hosts GapLoom. Cloudflare, Google, Groq, Firebase, and
+          Upstash may process information to provide their services. Their
           retention and processing locations depend on their terms and account
           settings. GapLoom does not enforce a Pakistan-only processing region.
+        </p>
+      </section>
+
+      <section>
+        <h2>Security</h2>
+        <p>
+          The site and configured AI endpoints use HTTPS. Firestore rules block
+          direct browser access, and profile endpoints verify Firebase account
+          tokens. Rate-limit IP hashes stay in process memory and are not
+          anonymized. No online service can guarantee perfect security.
+        </p>
+      </section>
+
+      <section>
+        <h2>Analytics and cookies</h2>
+        <p>
+          Cloudflare Web Analytics is enabled. Its browser beacon collects
+          page-performance metrics. Cloudflare states that Web Analytics does
+          not collect or use visitors&apos; personal data and does not track
+          visitors across customer sites. GapLoom does not use advertising
+          analytics, cross-site ad tracking, or advertising cookies. Cloudflare
+          may process connection and security information to deliver the site.
+        </p>
+        <p>
+          See{" "}
+          <a href="https://developers.cloudflare.com/web-analytics/about/">
+            Cloudflare Web Analytics data details
+          </a>{" "}
+          and the{" "}
+          <a href="https://www.cloudflare.com/privacypolicy/">
+            Cloudflare privacy policy
+          </a>
+          .
         </p>
       </section>
 
@@ -95,6 +128,12 @@ export default function PrivacyPage() {
             GapLoom account.
           </li>
           <li>
+            Account deletion runs during your request. After success, the
+            Firebase account and profile are deleted. A minimal Firestore
+            deletion marker remains to block stale writes. It has no automatic
+            expiry.
+          </li>
+          <li>
             Generated results expire from the app cache within 15 minutes.
             Provider-side retention follows each provider&apos;s terms.
           </li>
@@ -102,13 +141,49 @@ export default function PrivacyPage() {
       </section>
 
       <section>
-        <h2>How to delete your information</h2>
+        <h2>How to delete or access your information</h2>
         <p>
-          Delete reports, drafts, or saved PDFs using the app controls or clear
-          this site&apos;s storage in your browser. The profile page can remove
-          saved profile items or delete your GapLoom account and its Firebase
-          profile. Deleting your GapLoom account does not delete your Google
-          account or browser data.
+          Delete reports, drafts, or saved PDFs using app controls or clear
+          this site&apos;s browser storage. The profile page can remove cloud
+          profile items or delete your GapLoom account. Account deletion does
+          not delete your Google account or browser data.
+        </p>
+        <p>
+          Contact us to request access to or correction of cloud profile
+          information. Provider-held data follows the providers&apos; terms and
+          retention rules.
+        </p>
+      </section>
+
+      <section>
+        <h2>EU and UK visitors</h2>
+        <p>
+          Where GDPR or UK GDPR applies, GapLoom relies on your consent before
+          sending CV and job requirement data to AI providers for evidence
+          review. You can refuse consent, but CV evidence review will not run.
+          You can withdraw consent before a later request. Withdrawal does not
+          undo processing completed before withdrawal.
+        </p>
+        <p>
+          Subject to applicable law, you may request access, correction,
+          deletion, restriction, portability, or object to processing. You may
+          also complain to your local data protection authority. Send requests
+          to{" "}
+          <a href="mailto:yasir@gaploom.online">yasir@gaploom.online</a>.
+        </p>
+        <p>
+          Information may be processed outside your country by the providers
+          listed here. Their transfer terms and safeguards apply to their
+          processing.
+        </p>
+      </section>
+
+      <section>
+        <h2>Sale and sharing</h2>
+        <p>
+          GapLoom does not sell personal information or share it for targeted
+          advertising. It shares data with the providers listed above only to
+          operate requested features.
         </p>
       </section>
 
@@ -123,9 +198,6 @@ export default function PrivacyPage() {
       <section>
         <h2>Provider privacy information</h2>
         <ul>
-          <li>
-            <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>
-          </li>
           <li>
             <a href="https://policies.google.com/privacy">Google</a> and{" "}
             <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>
@@ -150,7 +222,7 @@ export default function PrivacyPage() {
           <a href="mailto:yasir@gaploom.online">yasir@gaploom.online</a>
         </p>
         <p>
-          See the <Link href="/terms">Terms of use</Link> for service terms.
+          See the <Link href="/terms">Terms of use</Link>.
         </p>
       </section>
     </PolicyPage>

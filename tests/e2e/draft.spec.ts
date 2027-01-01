@@ -24,6 +24,10 @@ test("keeps an unsaved analysis, corrections, and task progress until Start over
     .getByRole("button", { name: "Extract job requirements", exact: true })
     .click();
   await page
+    .getByRole("region", { name: "See what your CV proves" })
+    .getByRole("checkbox")
+    .check();
+  await page
     .getByRole("button", { name: "Review CV evidence", exact: true })
     .click();
   await page

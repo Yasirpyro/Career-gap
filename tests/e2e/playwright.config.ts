@@ -1,5 +1,8 @@
 import { defineConfig } from "@playwright/test";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const configDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   testDir: ".",
@@ -10,7 +13,7 @@ export default defineConfig({
     ? undefined
     : {
         command: "node node_modules/next/dist/bin/next dev -H 127.0.0.1 -p 3122",
-        cwd: path.resolve(__dirname, "../.."),
+        cwd: path.resolve(configDir, "../.."),
         url: "http://127.0.0.1:3122",
         reuseExistingServer: true,
       },

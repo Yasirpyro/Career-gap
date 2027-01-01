@@ -144,6 +144,8 @@ This app uses server-rendered pages and API routes. Deploy it to Cloudflare Work
 
 Run the app locally with `pnpm run dev:vinext`. Build it with `pnpm run build:vinext`, then preview the Worker with `pnpm run start:vinext`.
 
+The Worker enables `nodejs_compat` so server routes can read configured variables and secrets.
+
 Before deployment, set the server-side secrets listed in `.env.example` in Cloudflare. Set every `NEXT_PUBLIC_FIREBASE_*` value at build time. Connect `gaploom.online` to the Worker only after the complete workflow passes locally.
 
 Do not run `pnpm run deploy:vinext` until local end-to-end checks pass. No Cloudflare login, deployment, or DNS change has been performed by this repository change.
@@ -194,7 +196,7 @@ Profile clearing and account deletion remove cloud profile records. Local browse
 Create a Firebase project, enable Google Authentication, and create a Cloud Firestore database.
 Add localhost, your chosen local development host, and gaploom.online to Firebase authorized authentication domains.
 Google popup errors include recovery instructions. Allow popups and site storage when signing in.
-Use the web app configuration for the client. Keep Admin credentials server-only in .env.local.
+Use the web app configuration for the client. Keep service-account credentials server-only in .env.local.
 
 ```dotenv
 FIREBASE_PROJECT_ID=your-project-id
@@ -202,7 +204,7 @@ FIREBASE_CLIENT_EMAIL=your-service-account-email
 FIREBASE_PRIVATE_KEY="your-private-key-with-escaped-newlines"
 ```
 
-Application Default Credentials can replace the service-account email and private key.
+Cloudflare Worker deployments require both server credentials. Set `FIREBASE_CLIENT_EMAIL` and `FIREBASE_PRIVATE_KEY` as Worker secrets. Application Default Credentials are not available in Workers.
 Deploy firestore.rules before using real cloud data. The rules deny direct client access.
 All profile access passes through authenticated server endpoints, which enforce ownership and validate submitted evidence.
 

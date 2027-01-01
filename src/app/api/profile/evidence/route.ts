@@ -27,7 +27,9 @@ export async function POST(request: Request) {
       const references = entries.map((entry) =>
         root.collection("evidence").doc(entry.id),
       );
-      const snapshots = await transaction.getAll(...references);
+      const snapshots = await Promise.all(
+        references.map((reference) => transaction.get(reference)),
+      );
       entries.forEach((entry, index) => {
         if (!snapshots[index].exists) transaction.set(references[index], entry);
       });

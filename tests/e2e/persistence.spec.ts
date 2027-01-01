@@ -15,6 +15,7 @@ async function prepare(page: Page) {
   await page.getByRole("button", { name: "Fill example" }).click();
   await page.getByRole("textbox", { name: "Your CV", exact: true }).fill(cvText);
   await page.getByRole("button", { name: "Extract job requirements", exact: true }).click();
+  await page.getByRole("region", { name: "See what your CV proves" }).getByRole("checkbox").check();
   await page.getByRole("button", { name: "Review CV evidence", exact: true }).click();
   await page.getByLabel("Your assessment for JavaScript", { exact: true }).selectOption("weak");
   await page.getByRole("button", { name: "Build 14-day plan", exact: true }).click();

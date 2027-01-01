@@ -62,6 +62,10 @@ test("imports a PDF locally after editable preview and keeps normal analysis ent
     .getByRole("button", { name: "Extract job requirements", exact: true })
     .click();
   await page
+    .getByRole("region", { name: "See what your CV proves" })
+    .getByRole("checkbox")
+    .check();
+  await page
     .getByRole("button", { name: "Review CV evidence", exact: true })
     .click();
   await expect
@@ -69,6 +73,7 @@ test("imports a PDF locally after editable preview and keeps normal analysis ent
     .toEqual({
       cvText: await cv.inputValue(),
       requirements: extraction.requirements,
+      consentToAiProcessing: true,
     });
   expect(errors).toEqual([]);
 });

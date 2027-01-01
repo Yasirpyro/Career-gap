@@ -56,6 +56,7 @@ export function EvidenceReview({
         }
       : { stage: "idle" },
   );
+  const [consentToAiProcessing, setConsentToAiProcessing] = useState(false);
   const [corrections, setCorrections] = useState<Record<string, Match>>(
     initialReport?.corrections ?? {},
   );
@@ -160,7 +161,7 @@ export function EvidenceReview({
   );
 
   async function reviewEvidence() {
-    if (request.current) return;
+    if (request.current || !consentToAiProcessing) return;
     const controller = new AbortController();
     request.current = controller;
     setReview({ stage: "loading" });
@@ -176,7 +177,11 @@ export function EvidenceReview({
       const response = await fetch("/api/match", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cvText, requirements }),
+        body: JSON.stringify({
+          cvText,
+          requirements,
+          consentToAiProcessing: true,
+        }),
         signal: controller.signal,
       });
       const body: unknown = await response.json().catch(() => null);
@@ -267,7 +272,7 @@ export function EvidenceReview({
         </div>
         {review.stage !== "success" && (
           <Button
-            disabled={review.stage === "loading"}
+            disabled={review.stage === "loading" || !consentToAiProcessing}
             onClick={() => void reviewEvidence()}
           >
             {review.stage === "loading"
@@ -276,6 +281,23 @@ export function EvidenceReview({
           </Button>
         )}
       </div>
+      {review.stage !== "success" && (
+        <label className={styles.aiConsent}>
+          <input
+            type="checkbox"
+            checked={consentToAiProcessing}
+            onChange={(event) =>
+              setConsentToAiProcessing(event.target.checked)
+            }
+            disabled={review.stage === "loading"}
+          />
+          <span>
+            I agree to send my CV and job requirements to Google Gemini for
+            evidence review. If Gemini fails, GapLoom may retry with Groq. Read
+            the <Link href="/privacy">Privacy policy</Link>.
+          </span>
+        </label>
+      )}
       <div role="status" aria-live="polite" className={styles.extractionStatus}>
         {review.stage === "loading" ? (
           <ThinkingStatus label="Reviewing CV evidence" state="solving" />
@@ -288,7 +310,10 @@ export function EvidenceReview({
           <h3>CV evidence couldn’t be reviewed</h3>
           <p>{review.message}</p>
           <div className={styles.extractionErrorActions}>
-            <Button onClick={() => void reviewEvidence()}>
+            <Button
+              onClick={() => void reviewEvidence()}
+              disabled={!consentToAiProcessing}
+            >
               Retry evidence review
             </Button>
             <Button asChild variant="secondary">

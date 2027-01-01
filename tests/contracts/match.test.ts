@@ -51,6 +51,7 @@ async function run(invented = false) {
       body: JSON.stringify({
         cvText: sample.cvText,
         requirements: sample.requirements,
+        consentToAiProcessing: true,
       }),
     }),
   );

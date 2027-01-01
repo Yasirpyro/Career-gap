@@ -9,6 +9,8 @@ strix_runs/
 .codex/
 .env*
 !.env.example
+/.dev.vars
+/.dev.vars.*
 *.tsbuildinfo
 test-results/
 playwright-report/

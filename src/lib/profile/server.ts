@@ -17,8 +17,9 @@ export async function profileUser(request: Request, allowDeleting = false) {
   const bearer = request.headers.get("authorization");
   if (!bearer?.startsWith("Bearer "))
     throw new ProfileError("Sign in to access your skill profile.", 401);
+  const idToken = bearer.slice(7);
   const { auth, db } = adminServices();
-  const token = await auth.verifyIdToken(bearer.slice(7), true).catch(() => {
+  const token = await auth.verifyIdToken(idToken, true).catch(() => {
     throw new ProfileError("Your session expired. Sign in again.", 401);
   });
   const lock = db.collection("profileLocks").doc(token.uid);
@@ -31,6 +32,7 @@ export async function profileUser(request: Request, allowDeleting = false) {
     auth,
     db,
     token,
+    idToken,
     lock,
     root: db.collection("profiles").doc(token.uid),
   };

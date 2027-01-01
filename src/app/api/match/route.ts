@@ -70,7 +70,7 @@ export async function POST(request: Request): Promise<Response> {
     if (!parsed.success) {
       throw new RouteError(
         "INVALID_INPUT",
-        "Send valid requirements and a CV between 200 and 12,000 characters.",
+        "Confirm consent to AI processing and send a valid CV and requirements.",
         400,
       );
     }

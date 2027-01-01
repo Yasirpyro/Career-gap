@@ -24,6 +24,7 @@ test("builds a budgeted plan, retries, tracks tasks locally, and resets stale pl
   await page.getByRole("textbox", { name: "Your CV", exact: true }).fill(cvText);
   await page.getByLabel("Daily learning time").selectOption("3");
   await page.getByRole("button", { name: "Extract job requirements", exact: true }).click();
+  await page.getByRole("region", { name: "See what your CV proves" }).getByRole("checkbox").check();
   await page.getByRole("button", { name: "Review CV evidence", exact: true }).click();
   const plan = page.getByRole("region", { name: "14 days. More to show.", exact: true });
   await plan.getByRole("button", { name: "Build 14-day plan", exact: true }).click();

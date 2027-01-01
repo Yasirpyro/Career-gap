@@ -96,7 +96,7 @@ describe("profile authentication and ownership", () => {
     expect((await DELETE(request())).status).toBe(503);
     expect(mocks.deleteUser).not.toHaveBeenCalled();
     expect((await DELETE(request())).status).toBe(200);
-    expect(mocks.deleteUser).toHaveBeenCalledWith("owner-a");
+    expect(mocks.deleteUser).toHaveBeenCalledWith("valid");
   });
 });
 
@@ -147,6 +147,7 @@ describe("profile mutation isolation", () => {
       deleting: true,
       account: true,
     });
+    expect(mocks.deleteUser).toHaveBeenCalledWith("valid");
     expect(mocks.lockSet.mock.invocationCallOrder[0]).toBeLessThan(
       mocks.recursiveDelete.mock.invocationCallOrder[0],
     );
