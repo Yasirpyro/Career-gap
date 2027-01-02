@@ -449,18 +449,25 @@
   color: var(--supporting-text);
 }
 .syncDialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
   width: min(560px, calc(100vw - 32px));
   max-height: min(90vh, 760px);
   overflow: auto;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 20px;
   background: var(--card);
   color: var(--foreground);
+  box-shadow:
+    0 24px 64px rgb(23 24 23 / 0.18),
+    0 4px 16px rgb(23 24 23 / 0.08);
 }
 .syncDialog::backdrop {
-  background: rgb(23 24 23 / 0.48);
-  animation: sync-backdrop-in var(--duration-quick) var(--ease-out) both;
+  background: rgb(23 24 23 / 0.42);
+  backdrop-filter: blur(4px);
+  animation: sync-backdrop-in var(--duration-fast) var(--ease-smooth-out) both;
 }
 .syncDialog[open] {
   animation: sync-dialog-in var(--duration-fast) var(--ease-smooth-out) both;
@@ -1878,17 +1885,19 @@
 @keyframes sync-dialog-in {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.985);
+    transform: translateY(var(--distance-medium)) scale(var(--scale-large));
+    filter: blur(var(--blur-small));
   }
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+    filter: blur(0);
   }
 }
 @keyframes sync-dialog-out {
   to {
     opacity: 0;
-    transform: translateY(6px) scale(0.99);
+    transform: translateY(var(--distance-small)) scale(var(--scale-tiny));
   }
 }
 @keyframes sync-backdrop-in {
