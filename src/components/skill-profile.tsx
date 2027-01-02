@@ -7,10 +7,7 @@ import {
   type Project,
 } from "@/lib/profile/schema";
 import { logOut, profileRequest } from "@/lib/auth/client";
-import {
-  deleteAllCloudCvs,
-  PROFILE_CLEARED_EVENT,
-} from "@/lib/profile/cloud-sync";
+import { PROFILE_CLEARED_EVENT } from "@/lib/profile/cloud-sync";
 import { AuthControl, useProfileAuth } from "./profile-auth";
 import { Button } from "./ui/button";
 import styles from "./screens.module.css";
@@ -90,8 +87,6 @@ function SkillProfileContent({
             "Sign in again before deleting your account. Your cloud data was not changed.",
           );
       }
-      if (path === "" || path === "/account")
-        await deleteAllCloudCvs(user);
       await profileRequest(user, path, method, body);
       if (path === "")
         window.dispatchEvent(new Event(PROFILE_CLEARED_EVENT));
@@ -365,9 +360,9 @@ function SkillProfileContent({
           <section className={styles.reportSection}>
             <h2>Manage your data</h2>
             <p>
-              Clear cloud profile removes saved reports, PDF CVs, evidence, and
-              projects from your account. Local copies of reports and PDFs stay
-              in this browser.
+              Clear cloud profile removes saved reports, evidence, and projects
+              from your account. PDF files stay in this browser. Older PDF
+              uploads, if any, must be removed from Firebase Storage separately.
             </p>
             <div className={styles.reportActions}>
               <Button
@@ -376,7 +371,7 @@ function SkillProfileContent({
                 onClick={() => {
                   if (
                     confirm(
-                      "Delete all cloud profile data, saved reports, and PDF CVs?",
+                      "Delete all cloud profile data, saved reports, evidence, and projects?",
                     )
                   )
                     void mutate("", "DELETE");
@@ -390,7 +385,7 @@ function SkillProfileContent({
                 onClick={() => {
                   if (
                     confirm(
-                      "Delete your account and all cloud profile data, saved reports, and PDFs? Local browser copies will remain. Sign in again first if requested.",
+                      "Delete your account and its cloud profile data, reports, evidence, and projects? Local browser data will remain. Older PDF uploads, if any, must be removed from Firebase Storage separately. Sign in again first if requested.",
                     )
                   )
                     void mutate("/account", "DELETE");

@@ -48,7 +48,7 @@ export async function requireCloudSync(
   const consent = await root.collection("settings").doc("cloudSync").get();
   if (consent.data()?.enabled !== true)
     throw new ProfileError(
-      "Enable cloud sync before accessing saved reports or PDFs.",
+      "Enable report sync before accessing saved reports.",
       403,
     );
 }

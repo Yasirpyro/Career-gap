@@ -32,8 +32,8 @@ export default function TermsPage() {
           requirement evidence, a readiness estimate, priority gaps, and a
           14-day learning plan. Analysis works without an account. Google
           sign-in is optional. Your skill profile stores selected information;
-          saved reports and PDF CVs sync only after you explicitly enable
-          account sync.
+          saved reports sync only after you explicitly enable report sync.
+          Original PDF files stay in your browser and are not uploaded.
         </p>
       </section>
 
@@ -110,12 +110,13 @@ export default function TermsPage() {
       <section>
         <h2>Accounts and stored information</h2>
         <p>
-          Drafts and local copies of reports and PDFs are stored in your
-          browser. If you enable account sync, saved reports and PDF CVs are
-          also stored in your Firebase profile until you delete them, clear the
-          cloud profile, or delete your GapLoom account. Sync supports up to 10
-          PDFs or 50 MB total, with a 5 MB per-file limit. Account deletion
-          does not delete your Google account or browser data.
+          Drafts, reports, and PDF files are stored in your browser. If you
+          enable report sync, saved reports are also stored in your Firebase
+          profile until you delete them, clear the cloud profile, or delete
+          your GapLoom account. Original PDF files are not uploaded. PDF files
+          uploaded by an earlier version, if any, are not removed by this
+          version. Account deletion does not delete your Google account or
+          browser data.
         </p>
         <p>
           Read the <Link href="/privacy">Privacy policy</Link> for data uses,

@@ -725,3 +725,45 @@
 - Files: `src/app/api/profile/`, `src/lib/profile/cloud-sync.ts`, `src/components/profile-data-sync.tsx`, Firebase Storage rules, browser stores, tests, and product docs.
 - Checks: 123 tests and lint passed. The Cloudflare-target build completed. Next typecheck and build stop on existing errors outside this change.
 - Next: Validate Storage rules with Firebase emulators and run localhost sign-in/sync end to end. Do not deploy before that verification.
+
+### 2027-01-02 00:43 | S6 | orchestrator | done
+- Task: Show sync consent only after Google sign-in, persist each account's choice, and correct the privacy policy.
+- Milestone: Removed consent UI from the shared shell. Successful popup and redirect sign-ins can show it once; Saved reports and Skill profile offer manual enablement.
+- Files: `src/components/profile-auth.tsx`, `src/components/profile-data-sync.tsx`, `src/components/saved-reports.tsx`, `src/components/skill-profile.tsx`, `src/lib/auth/client.ts`, `src/lib/profile/sync-choice.ts`, `src/app/(pages)/privacy/page.tsx`, and focused tests.
+- Checks: 127 tests, lint, Cloudflare build, and desktop/mobile route captures passed. Typecheck still reports existing errors outside this change.
+- Next: Exercise Google sign-in and the consent choices against localhost with Firebase configured.
+
+### 2027-01-02 00:46 | S6 | orchestrator | done
+- Task: Persist the dismissed sync choice in the Firebase account and cover cross-device preference behavior.
+- Milestone: The sync preference route stores `dismissed` per account and does not overwrite sync enabled elsewhere.
+- Files: `src/app/api/profile/sync/route.ts`, `src/lib/profile/cloud-sync.ts`, `src/components/profile-auth.tsx`, and `tests/profile/sync-preference-route.test.ts`.
+- Checks: 130 tests, lint, and Cloudflare-target build passed. Typecheck reports only existing errors outside this change.
+- Next: Exercise real Google sign-in and consent choices against localhost with Firebase configured.
+
+### 2027-01-02 01:26 | S6 | orchestrator | done
+- Task: Consolidate sync consent into a one-time modal and keep account controls in the shared sidebar menu.
+- Milestone: Sync progress and retry remain in the modal, page-level banners and duplicate account controls are removed, and the Skill profile menu link is full-width and accessible on desktop and mobile.
+- Files: `src/components/profile-auth.tsx`, `src/components/profile-data-sync.tsx`, `src/components/site-shell.tsx`, `src/components/screens.module.css`, related account-control components, sync coordination, privacy policy, and focused tests.
+- Checks: 133 tests, lint, Cloudflare-target build, and `git diff --check` passed. The localhost dev page measured the mobile Skill profile link at about 283px with no viewport clipping. Typecheck remains blocked by existing errors in `src/components/download-report.tsx` and unrelated tests.
+- Next: Exercise Google sign-in and authenticated sync against localhost with Firebase configured before production deployment. The 4173 preview continued to serve an older stylesheet during this check; the current dev server showed the corrected menu layout.
+
+### 2027-01-02 01:31 | S6 | orchestrator | done
+- Task: Keep the shared account menu visible above the local Next development badge.
+- Milestone: The sidebar trigger now sits above the badge; signed-in identity and sign-out remain inside the account menu.
+- Files: `src/components/screens.module.css`.
+- Checks: `git diff --check` passed. Captured 1280×720 and 360×800 views; the mobile menu and trigger stayed inside the viewport.
+- Next: Sign in to see the account name and sign-out action.
+
+### 2027-01-02 01:38 | S6 | orchestrator | done
+- Task: Restore account controls to the Skill profile page and remove them from the sidebar.
+- Milestone: The sidebar has its original Skill profile navigation link. Sign-in, user identity, sync status, sync enablement, and sign-out render on Skill profile.
+- Files: `src/components/profile-auth.tsx`, `src/components/screens.module.css`, `src/components/save-profile-evidence.tsx`, `src/components/site-shell.tsx`, and `src/components/skill-profile.tsx`.
+- Checks: Lint, 133 tests, Cloudflare-target build, `git diff --check`, and 1280×720/360×800 captures passed. Reports route has no account buttons. Typecheck still reports existing errors.
+- Next: Sign in with Google to verify the authenticated name and sign-out state.
+
+### 2027-01-02 02:15 | S6 | orchestrator | done
+- Task: Keep uploaded CV PDFs local and fix saved-PDF controls remaining disabled after a save.
+- Milestone: PDF files and extracted text stay in browser storage. Removed a redundant update event that invalidated the save operation and left the picker busy.
+- Files: `src/lib/pdf/library.ts`, `src/components/pdf-cv-upload.tsx`, and saved-CV screenshots.
+- Checks: 130 unit tests, lint, Cloudflare-target build, 6 saved-CV browser tests at 360px and 1280px, and `git diff --check` passed. Typecheck remains blocked by existing errors in `src/components/download-report.tsx` and unrelated test types.
+- Next: Verify Google sign-in and report sync on localhost before deployment.

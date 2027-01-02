@@ -11,21 +11,8 @@ const metaSchema = z.object({
     .positive()
     .max(5 * 1024 * 1024),
   savedAt: z.iso.datetime(),
-  syncOwnerUid: z.string().min(1).optional(),
 });
 export type SavedCvSummary = z.infer<typeof metaSchema>;
-export const CVS_UPDATED_EVENT = "careergap:cvs-updated";
-export const CV_SYNC_REQUEST_EVENT = "careergap:cv-sync-request";
-export const CV_DELETE_REQUEST_EVENT = "careergap:cv-delete-request";
-function dispatchCvEvent(name: string, detail?: { id: string }): void {
-  if (typeof window === "undefined" || typeof window.dispatchEvent !== "function")
-    return;
-  window.dispatchEvent(
-    detail
-      ? new CustomEvent(name, { detail })
-      : new Event(name),
-  );
-}
 const recordSchema = metaSchema.extend({
   text: z.string().trim().min(1).max(12000),
   file: z.custom<Blob>((value) => value instanceof Blob),
@@ -109,17 +96,7 @@ export async function listSavedCvs(): Promise<SavedCvSummary[]> {
     .map((value) => metaSchema.parse(value))
     .sort((a, b) => b.savedAt.localeCompare(a.savedAt));
 }
-export function cvsForSync(
-  cvs: SavedCvSummary[],
-  uid: string,
-): SavedCvSummary[] {
-  return cvs.filter((cv) => !cv.syncOwnerUid || cv.syncOwnerUid === uid);
-}
-export async function saveCv(
-  file: File,
-  text: string,
-  options: { savedAt?: string; notify?: boolean; syncOwnerUid?: string } = {},
-): Promise<SavedCvSummary> {
+export async function saveCv(file: File, text: string): Promise<SavedCvSummary> {
   if (
     !file.name.toLowerCase().endsWith(".pdf") ||
     file.size === 0 ||
@@ -134,23 +111,12 @@ export async function saveCv(
     id,
     name: file.name,
     size: file.size,
-    savedAt: options.savedAt || new Date().toISOString(),
-    syncOwnerUid: options.syncOwnerUid,
+    savedAt: new Date().toISOString(),
     text,
     file,
   });
   await run("readwrite", (s) => s.put(record));
-  if (options.notify !== false) dispatchCvEvent(CV_SYNC_REQUEST_EVENT);
   return metaSchema.parse(record);
-}
-export async function markCvSynced(id: string, uid: string): Promise<void> {
-  const value: unknown = await run("readonly", (store) => store.get(id));
-  if (value === undefined)
-    throw new Error("This saved PDF was removed before sync could finish.");
-  const record = recordSchema.parse(value);
-  await run("readwrite", (store) =>
-    store.put({ ...record, syncOwnerUid: uid }),
-  );
 }
 export async function getSavedCv(
   id: string,
@@ -170,10 +136,6 @@ export async function getSavedCv(
     text: record.text,
   };
 }
-export async function removeSavedCv(
-  id: string,
-  notify = true,
-): Promise<void> {
+export async function removeSavedCv(id: string): Promise<void> {
   await run("readwrite", (s) => s.delete(id));
-  if (notify) dispatchCvEvent(CV_DELETE_REQUEST_EVENT, { id });
 }

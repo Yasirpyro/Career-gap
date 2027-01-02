@@ -113,6 +113,14 @@
   flex-shrink: 0;
   box-shadow: 0 4px 14px rgb(23 24 23 / 0.06);
 }
+.profileSyncStatus {
+  color: var(--supporting-text);
+  font-size: 14px;
+}
+.profileSyncError {
+  display: grid;
+  gap: 10px;
+}
 .rail a {
   color: var(--foreground);
   width: 44px;
@@ -440,20 +448,67 @@
   margin: 4px 0 10px;
   color: var(--supporting-text);
 }
-.syncNotice {
-  margin-bottom: 24px;
-  padding: 18px 22px;
-  border: 1px solid #cdd0c6;
+.syncDialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(90vh, 760px);
+  overflow: auto;
+  padding: 0;
+  border: 1px solid var(--border);
   border-radius: 16px;
+  background: var(--card);
+  color: var(--foreground);
 }
-.syncNotice h2 {
-  margin: 0 0 8px;
-  font-size: 20px;
+.syncDialog::backdrop {
+  background: rgb(23 24 23 / 0.48);
+  animation: sync-backdrop-in var(--duration-quick) var(--ease-out) both;
 }
-.syncNotice p {
-  max-width: 72ch;
+.syncDialog[open] {
+  animation: sync-dialog-in var(--duration-fast) var(--ease-smooth-out) both;
+}
+.syncDialog[data-closing="true"] {
+  animation: sync-dialog-out var(--duration-quick) var(--ease-out) both;
+}
+.syncDialog[data-closing="true"]::backdrop {
+  animation: sync-backdrop-out var(--duration-quick) var(--ease-out) both;
+}
+.syncDialogContent {
+  padding: 24px;
+}
+.syncDialog h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  line-height: 1.25;
+}
+.syncDialog p {
   margin: 0;
   color: var(--supporting-text);
+}
+.syncDialog ul {
+  margin: 14px 0 0;
+  padding-left: 20px;
+  color: var(--supporting-text);
+}
+.syncDialog li + li {
+  margin-top: 6px;
+}
+.syncDialogProgress {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px !important;
+  color: var(--foreground) !important;
+}
+.syncDialogProgress svg {
+  flex: 0 0 auto;
+  animation: sync-spinner 900ms linear infinite;
+}
+.syncDialogError {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+.syncDialogError p {
+  color: var(--destructive);
 }
 .syncActions {
   display: flex;
@@ -1818,5 +1873,49 @@
     opacity: 1;
     transform: translateY(0) scale(1);
     filter: blur(0);
+  }
+}
+@keyframes sync-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes sync-dialog-out {
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+}
+@keyframes sync-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sync-backdrop-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sync-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .syncDialog[open],
+  .syncDialog::backdrop,
+  .syncDialogProgress svg {
+    animation-duration: 1ms !important;
+  }
+  .syncDialog[data-closing="true"] {
+    animation-duration: 1ms !important;
   }
 }

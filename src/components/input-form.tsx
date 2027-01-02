@@ -355,8 +355,8 @@ export function InputForm() {
           })}
         </div>
         <p className={`${styles.privacy} ${styles.extractionHelper}`}>
-          Saved reports and PDFs stay in this browser unless you enable account
-          sync. Only evidence you choose to save syncs to your account.
+          Saved reports sync only after you enable it. Original PDF files stay
+          in this browser. Only selected evidence syncs to your skill profile.
         </p>
         <div className={styles.formBottom}>
           <label className={styles.hoursLabel} htmlFor="hours">

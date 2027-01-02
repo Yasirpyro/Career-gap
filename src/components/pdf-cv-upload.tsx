@@ -7,7 +7,6 @@ import {
   saveCv,
   getSavedCv,
   removeSavedCv,
-  CVS_UPDATED_EVENT,
   type SavedCvSummary,
 } from "@/lib/pdf/library";
 import { Button } from "./ui/button";
@@ -64,10 +63,8 @@ export function PdfCvUpload({
         });
     };
     refresh();
-    window.addEventListener(CVS_UPDATED_EVENT, refresh);
     return () => {
       mounted.current = false;
-      window.removeEventListener(CVS_UPDATED_EVENT, refresh);
       active.current?.abort();
       active.current = null;
     };
@@ -96,7 +93,7 @@ export function PdfCvUpload({
         await saveCv(snapshot.file, snapshot.text);
         if (!mounted.current || operation.current !== token) return;
         pendingSave.current = null;
-        setNotice("PDF CV saved in this browser. Account sync runs when enabled.");
+        setNotice("PDF CV saved in this browser.");
       } else if (action === "remove") {
         await removeSavedCv(selected);
         if (!mounted.current || operation.current !== token) return;
@@ -104,9 +101,7 @@ export function PdfCvUpload({
           previewFile.current = null;
           previewId.current = null;
         }
-        setNotice(
-          "PDF CV removed from this browser. Any enabled account copy will also be removed.",
-        );
+        setNotice("PDF CV removed from this browser.");
       }
       if (action !== "load") {
         const items = await listSavedCvs();
@@ -209,7 +204,7 @@ export function PdfCvUpload({
         }}
       />
       <p id="pdf-help" className={styles.pdfHelp}>
-        Text PDFs · 5 MB · 20 pages. Saved in this browser; account sync is optional.
+        Text PDFs · 5 MB · 20 pages. Saved in this browser; PDF files are never uploaded.
       </p>
       {saved.length > 0 ? (
         <div className={styles.pdfLibrary}>

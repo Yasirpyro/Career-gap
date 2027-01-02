@@ -9,24 +9,27 @@ import {
   signInWithRedirect,
   signOut,
   type User,
+  type UserCredential,
 } from "firebase/auth";
-import {
-  connectStorageEmulator,
-  getStorage,
-  ref,
-  uploadBytes,
-  getBlob,
-  deleteObject,
-} from "firebase/storage";
 let initialized = false;
-let storageEmulatorInitialized = false;
+let redirectSignInPromise: Promise<UserCredential | null> | null = null;
+export const GOOGLE_SIGN_IN_COMPLETED_EVENT = "careergap:google-sign-in-completed";
+
+function announceGoogleSignIn(user: User): void {
+  window.dispatchEvent(
+    new CustomEvent(GOOGLE_SIGN_IN_COMPLETED_EVENT, {
+      detail: { user },
+      cancelable: true,
+    }),
+  );
+}
+
 function firebaseApp() {
   const config = {
     apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
     authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
     projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
     appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-    storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
   };
   if (!config.apiKey || !config.projectId)
     throw new Error(
@@ -45,26 +48,6 @@ export function clientAuth() {
   initialized = true;
   return auth;
 }
-export function clientStorage() {
-  if (!process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET)
-    throw new Error(
-      "Cloud PDF sync is unavailable until Firebase Storage is configured.",
-    );
-  const storage = getStorage(firebaseApp());
-  const emulator = process.env.NEXT_PUBLIC_FIREBASE_STORAGE_EMULATOR_URL;
-  if (!storageEmulatorInitialized && emulator) {
-    const address = new URL(emulator);
-    connectStorageEmulator(storage, address.hostname, Number(address.port));
-    storageEmulatorInitialized = true;
-  }
-  return storage;
-}
-export const cloudFile = {
-  ref,
-  uploadBytes,
-  getBlob,
-  deleteObject,
-};
 function shouldFallbackToRedirect(error: unknown) {
   const code =
     typeof error === "object" && error !== null && "code" in error
@@ -79,7 +62,9 @@ export async function googleSignIn() {
   const auth = clientAuth();
   const provider = new GoogleAuthProvider();
   try {
-    return await signInWithPopup(auth, provider);
+    const result = await signInWithPopup(auth, provider);
+    announceGoogleSignIn(result.user);
+    return result;
   } catch (error) {
     if (shouldFallbackToRedirect(error)) {
       await signInWithRedirect(auth, provider);
@@ -89,7 +74,18 @@ export async function googleSignIn() {
   }
 }
 export async function completeRedirectSignIn() {
-  return getRedirectResult(clientAuth());
+  if (!redirectSignInPromise) {
+    redirectSignInPromise = getRedirectResult(clientAuth())
+      .then((result) => {
+        if (result) announceGoogleSignIn(result.user);
+        return result;
+      })
+      .catch((error: unknown) => {
+        redirectSignInPromise = null;
+        throw error;
+      });
+  }
+  return redirectSignInPromise;
 }
 export async function logOut() {
   return signOut(clientAuth());

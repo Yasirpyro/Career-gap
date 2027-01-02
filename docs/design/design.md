@@ -102,7 +102,7 @@ References: both files. Inherit navigation, white panels, spacing, and large lig
 Use heading and brief instruction, then two equal input panels with a 24px gutter.
 Name panels Your CV and Target Job. Each needs a persistent label and character counter.
 Put Try example near the heading. Put hours per day and Analyze My Fit below the panels.
-Show privacy text beside the submission area: CV and job text go to Gemini. Saved reports and PDFs sync across devices only after explicit consent; drafts stay in this browser.
+Show privacy text beside the submission area: CV and job text go to Gemini. Saved reports sync across devices only after explicit consent; original PDF files and drafts stay in this browser.
 Disable analysis until both fields contain 200–12,000 characters. Explain limits before submission.
 Processing shows the four actual stage names. Avoid invented percentages and countdowns.
 Errors offer retry and View sample report. Empty states explain the next action.
@@ -469,7 +469,7 @@ Verdict: accepted at both widths. No source changes or additional test runs were
 The CV and Target Job text boxes share the same top edge and height on desktop.
 PDF upload, preview, and reuse controls sit below the CV text field.
 PDF guidance is one line: Text PDFs · 5 MB · 20 pages. Saved locally for reuse.
-Saved reports and PDFs sync across devices only after explicit consent; drafts stay in the browser.
+Saved reports sync across devices only after explicit consent; original PDF files and drafts stay in the browser.
 The orchestrator checked alignment before and after PDF confirmation at 360px and 1280px.
 
 The CV heading now includes an Upload / reuse PDF shortcut to the controls below the field.
@@ -501,7 +501,7 @@ Keep Google sign-in optional and preserve analysis state during authentication.
 Add Add to skill profile to report actions. Show an inline selectable evidence preview.
 Save only after explicit confirmation. Announce cloud success only after server acknowledgement.
 Include loading, empty, expired-session, save failure, retry, and deletion confirmation states.
-Use: Drafts stay in your browser. Saved reports and PDFs sync to your account only after explicit consent.
+Use: Drafts and original PDF files stay in your browser. Saved reports sync to your account only after explicit consent.
 Keep minimum 44px touch targets, visible keyboard focus, and accessible status announcements.
 At 360px, actions wrap without overflow. At 1280px, avoid narrow evidence columns.
 Screenshot review remains pending implementation captures.

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { AuthControl, useProfileAuth } from "./profile-auth";
+import { useProfileAuth } from "./profile-auth";
 import { profileRequest } from "@/lib/auth/client";
 import type { Match, Requirement } from "@/lib/schemas";
 import { Button } from "./ui/button";
@@ -85,10 +85,15 @@ export function SaveProfileEvidence({
         >
           <h3>Choose evidence to keep</h3>
           <p>
-            Only selected evidence goes to your skill profile. Reports and PDFs
-            sync to your profile only after separate consent.
+            Only selected evidence goes to your skill profile. Saved reports
+            sync separately after consent. Original PDF files stay in this
+            browser.
           </p>
-          {!user && <AuthControl />}
+          {!user && (
+            <p>
+              Sign in on the Skill profile page to save evidence here.
+            </p>
+          )}
           {!entries.length && <p>No supporting evidence is available yet.</p>}
           {entries.map(({ requirement, match }) => (
             <label key={requirement.id} className={styles.profileChoice}>

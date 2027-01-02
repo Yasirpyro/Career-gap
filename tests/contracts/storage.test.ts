@@ -11,7 +11,6 @@ import {
   reportsForSync,
   type SavedReport,
 } from "../../src/lib/reports/storage";
-import { cvsForSync } from "../../src/lib/pdf/library";
 
 const report: SavedReport = savedReportSchema.parse({
   ...sample,
@@ -115,21 +114,6 @@ it("clears report ownership when saved reports are explicitly deleted", () => {
   markReportsSynced([report], "account-a");
   deleteReports();
   expect(reportsForSync([report], "account-b")).toEqual([report]);
-});
-
-it("does not import PDFs previously synced to another account", () => {
-  const cvs = [
-    { id: "guest-cv", name: "guest.pdf", size: 10, savedAt: report.createdAt },
-    {
-      id: "account-a-cv",
-      name: "account-a.pdf",
-      size: 10,
-      savedAt: report.createdAt,
-      syncOwnerUid: "account-a",
-    },
-  ];
-  expect(cvsForSync(cvs, "account-b")).toEqual([cvs[0]]);
-  expect(cvsForSync(cvs, "account-a")).toEqual(cvs);
 });
 
 it("reads existing sample tasks and retains completion snapshots", () => {

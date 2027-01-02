@@ -27,23 +27,30 @@ export default function PrivacyPage() {
           <li>
             Drafts stay in this browser. Saved reports can contain your CV
             text, job description, evidence, and plan. They stay in this
-            browser unless you enable account sync.
+            browser by default.
           </li>
           <li>
             Uploaded PDF files and extracted text stay in this browser&apos;s
-            IndexedDB. If you enable account sync, saved reports and up to 10
-            original PDF CVs (50 MB total; 5 MB per file) are also stored in
-            your Firebase profile for use across devices. Drafts are excluded.
+            IndexedDB by default. Drafts are not uploaded.
           </li>
           <li>
-            Existing local reports and PDFs are imported only after you
-            explicitly enable sync. You can continue using local storage
-            without enabling it.
+            Existing local reports are imported only after you explicitly
+            enable report sync. PDF files are never imported or uploaded.
           </li>
           <li>
-            The browser keeps an account association for synced items. Items
-            linked to another account are not imported into the signed-in
-            account.
+            By default, your cloud skill profile stores only evidence you
+            select, skills, job context, and project notes or links. It does not
+            store your complete CV or job description. If you separately
+            enable saved-report sync, your Firebase profile also stores full
+            saved report data, including CV text, job-description text,
+            evidence, and your plan. Original PDF files stay in this browser
+            and are not uploaded. Synced reports remain until you delete them
+            or your account.
+          </li>
+          <li>
+            The browser keeps an account association for synced reports.
+            Reports linked to another account are not imported into the
+            signed-in account.
           </li>
           <li>
             If you sign in with Google, Firebase Authentication processes your
@@ -51,9 +58,7 @@ export default function PrivacyPage() {
           </li>
           <li>
             If you save profile items, Firebase Firestore stores the selected
-            evidence, skills, job context, and project notes or links. Separately
-            consented report sync can include complete CV and job-description
-            text as described above.
+            evidence, skills, job context, and project notes or links.
           </li>
           <li>
             The app hashes request IP addresses with SHA-256 in process memory
@@ -101,11 +106,10 @@ export default function PrivacyPage() {
         <h2>Security</h2>
         <p>
           Data sent between your browser and GapLoom uses TLS. Firestore rules
-          block direct browser database access, profile endpoints verify
-          Firebase account tokens, and Storage rules restrict PDF files to
-          their signed-in owner. Rate-limit IP hashes stay in process memory
-          and are not anonymized. No online service can guarantee perfect
-          security.
+          block direct browser database access and profile endpoints verify
+          Firebase account tokens. Uploaded PDF files stay in browser storage.
+          Rate-limit IP hashes stay in process memory and are not anonymized.
+          No online service can guarantee perfect security.
         </p>
       </section>
 
@@ -140,11 +144,16 @@ export default function PrivacyPage() {
             clear this site&apos;s browser storage.
           </li>
           <li>
-            Synced reports and PDF CVs remain in your cloud profile until you
-            delete them, clear the cloud profile, or delete your GapLoom
-            account. Deletion runs as part of the successful request; if a
-            deletion fails, the app reports the failure and the cloud copy may
-            remain until you retry.
+            Synced reports remain in your cloud profile until you delete them,
+            clear the cloud profile, or delete your GapLoom account. Deletion
+            runs as part of the successful request; if it fails, the app
+            reports the failure and the cloud copy may remain until you retry.
+          </li>
+          <li>
+            This version does not upload or manage PDF files in Firebase
+            Storage. Any PDF copies uploaded by an earlier version are not
+            removed automatically. Delete those files in Firebase Storage if
+            any exist.
           </li>
           <li>
             Account deletion runs during your request. After success, the
@@ -163,11 +172,13 @@ export default function PrivacyPage() {
         <h2>How to delete or access your information</h2>
         <p>
           Delete reports, drafts, or saved PDFs using app controls or clear
-          this site&apos;s browser storage. When sync is enabled, deleting saved
-          reports or a PDF also removes its account copy. Clear cloud profile
-          removes all cloud profile data, reports, and PDFs. Account deletion
-          removes cloud profile data but does not delete your Google account or
-          local browser data.
+          this site&apos;s browser storage. When report sync is enabled,
+          deleting a saved report also removes its account copy. PDF deletion
+          removes only the local file. Clear cloud profile and account deletion
+          remove Firestore profile data and saved reports. They do not remove
+          any PDF copies uploaded by an earlier version; delete those files in
+          Firebase Storage. Account deletion does not delete your Google
+          account or local browser data.
         </p>
         <p>
           Contact us to request access to or correction of cloud profile

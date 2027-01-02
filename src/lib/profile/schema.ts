@@ -39,20 +39,8 @@ export const projectSchema = projectInputSchema.extend({
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
 });
-export const cloudCvInputSchema = z.object({
-  id: z.string().regex(/^[0-9a-f]{64}$/),
-  name: text.max(255),
-  size: z.number().int().positive().max(5 * 1024 * 1024),
-  savedAt: z.iso.datetime(),
-  text: text.max(12000),
-});
-export const cloudCvSchema = cloudCvInputSchema.extend({
-  slot: z.number().int().min(0).max(9),
-  status: z.enum(["pending", "ready"]),
-});
 export type EvidenceEntry = z.infer<typeof evidenceEntrySchema>;
 export type Project = z.infer<typeof projectSchema>;
-export type CloudCv = z.infer<typeof cloudCvSchema>;
 export const profileSchema = z.object({
   evidence: z.array(evidenceEntrySchema),
   projects: z.array(projectSchema),

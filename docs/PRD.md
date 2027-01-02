@@ -190,7 +190,7 @@ Analysis:    id, createdAt, cvText, jobDescription, jobTitle, company, hoursPerD
 ## 7. UI / UX
 
 1. **Landing:** one clear promise, three-step explanation, "Start" button, sample report preview. No extra marketing sections.
-2. **Input:** two panels (Your CV, Target Job), `hoursPerDay`, "Try example", "Analyze My Fit". Explain AI processing and that report/PDF account sync is optional and requires separate consent.
+2. **Input:** two panels (Your CV, Target Job), `hoursPerDay`, "Try example", "Analyze My Fit". Explain AI processing and that saved-report sync is optional and requires separate consent. Original PDF files stay local.
 3. **Processing:** real stage names only.
 4. **Results:** top = score, coverage, recommendation, summary. Middle = status overview, required vs preferred, evidence table with correction controls. Bottom = priority gaps, 14-day roadmap with check-off, resources, export, "Delete saved reports".
 
@@ -203,7 +203,7 @@ Design: professional career-tech product. Light background, one restrained accen
 ## 8. Non-Functional Requirements
 
 - **Reliability:** validate all AI output, retry once, show useful errors (never a blank screen). Handle timeouts and 429.
-- **Privacy:** saved reports and PDFs remain local unless the user separately consents to account sync. Drafts never sync. Users can delete local and cloud copies. Explain data handling in the UI. Never expose API keys.
+- **Privacy:** saved reports remain local unless the user separately consents to report sync. Original PDF files and drafts stay local. Users can delete local files and cloud report copies. Explain data handling in the UI. Never expose API keys.
 - Keep account ownership for locally cached synced items. Never copy one account's cloud data into another account.
 - **Accessibility:** AA contrast, keyboard operable, labeled inputs, clear form errors.
 - **Responsive:** test at 360 px and 1280 px.
@@ -312,7 +312,7 @@ Verify Firebase ID tokens for all profile endpoints. Derive ownership from authe
 Deny direct client Firestore access. Validate requests and enforce ownership server-side.
 Support profile clearing and account deletion, including child records.
 Use Firebase emulators for tests. Keep credentials server-only and never log submitted evidence.
-Selected evidence and projects sync to cloud profiles. Saved reports (including CV and job text) and original PDF CVs sync only after explicit one-time consent; drafts remain local. Firebase Storage enforces up to 10 PDFs, 50 MB total, 5 MB each. Profile clearing and account deletion remove cloud documents and stored PDFs.
+Selected evidence and projects sync to cloud profiles. Saved reports (including CV and job text) sync only after explicit one-time consent. Original PDF files and drafts remain local. Profile clearing and account deletion remove Firestore profile documents and saved reports.
 The previous public deployment is historical. The current production target is https://gaploom.online on Cloudflare Workers; cutover is not yet verified. MVP user testing remains separately tracked.
 
 ## Approved AI efficiency extension — 2026-12-14
